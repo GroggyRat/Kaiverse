@@ -56,21 +56,22 @@ module.exports = async function handler(req, res) {
   if (!(await passesTurnstile(clean(b['cf-turnstile-response'], 4096), ip))) return send(400, { error: 'Please complete the check above the button, then send again.' });
 
   const url = process.env.SUPABASE_URL, key = process.env.SUPABASE_KEY;
-  if (!url || !key) { console.error('demo: SUPABASE_URL or SUPABASE_KEY is not set'); return send(503, { error: 'The form is not switched on yet.' }); }
-
-  try {
+  // Save to Supabase. If that fails, the request is still emailed below, so a lead is only lost if both fail.
+  let saved = false;
+  if (!url || !key) console.error('demo: SUPABASE_URL or SUPABASE_KEY is not set');
+  else try {
     const r = await fetch(url.replace(/\/$/, '') + '/rest/v1/demo_requests', {
       method: 'POST',
       headers: Object.assign({ apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, key.startsWith('eyJ') ? { Authorization: 'Bearer ' + key } : {}),
       body: JSON.stringify(row),
       signal: AbortSignal.timeout(8000),
     });
-    if (!r.ok) { console.error('demo: Supabase said', r.status, await r.text()); return send(502, { error: 'We could not save your request.' }); }
-  } catch (e) { console.error('demo: Supabase unreachable', e); return send(502, { error: 'We could not save your request.' }); }
+    if (r.ok) saved = true; else console.error('demo: Supabase said', r.status, (await r.text()).slice(0, 500));
+  } catch (e) { console.error('demo: Supabase unreachable', e && (e.name + ' ' + e.message)); }
 
-  // The request is saved. The email is a courtesy to KaiTech, so a failure here does not fail the request.
+  // The notification email to KaiTech. When the save failed, this email is the only copy, and says so.
   const mail = {
-    subject: 'Demo request: ' + row.product + ' (' + row.business + ')',
+    subject: (saved ? '' : '[NOT SAVED IN SUPABASE] ') + 'Demo request: ' + row.product + ' (' + row.business + ')',
     text: ['Name: ' + row.name, 'Business: ' + row.business, 'Email: ' + row.email, 'Phone: ' + (row.phone || 'not given'),
       'Product: ' + row.product, '', row.message || '(no message)', '', 'Reply to this email to answer ' + row.name + ' directly.'].join('\n'),
   };
@@ -78,7 +79,7 @@ module.exports = async function handler(req, res) {
   const gmailUser = process.env.GMAIL_USER, gmailPass = process.env.GMAIL_APP_PASSWORD;
   const resend = process.env.RESEND_API_KEY, from = process.env.DEMO_FROM_EMAIL;
   // The visitor waits while these send, and a phone gives up on a request after about 60 seconds,
-  // so the emails get 9 seconds in all. The request is already saved, so a slow email never loses it.
+  // so the emails get 9 seconds in all.
   const t0 = Date.now();
   let emails = null;
   if (gmailUser && gmailPass) {
@@ -101,7 +102,8 @@ module.exports = async function handler(req, res) {
       }
       const out = await Promise.allSettled(jobs);
       out.forEach((o, i) => { if (o.status === 'rejected') console.error('demo: Gmail could not send', i ? 'the visitor reply' : 'the notification', o.reason && o.reason.message); });
-    })().catch(e => console.error('demo: Gmail could not send', e && e.message));
+      return out[0].status === 'fulfilled';
+    })().catch(e => { console.error('demo: Gmail could not send', e && e.message); return false; });
   } else if (resend && from && process.env.DEMO_NOTIFY_EMAIL) {
     emails = (async () => {
       const r = await fetch('https://api.resend.com/emails', {
@@ -111,12 +113,16 @@ module.exports = async function handler(req, res) {
         signal: AbortSignal.timeout(8000),
       });
       if (!r.ok) console.error('demo: Resend said', r.status, await r.text());
-    })().catch(e => console.error('demo: Resend unreachable', e));
+      return r.ok;
+    })().catch(e => { console.error('demo: Resend unreachable', e); return false; });
   }
+  let notified = false;
   if (emails) {
-    const late = await Promise.race([emails.then(() => false), new Promise(r => setTimeout(() => r(true), 9000))]);
-    if (late) console.error('demo: email still sending after 9 s; answering the visitor anyway');
-    console.log('demo: saved, emails took', Date.now() - t0, 'ms');
+    const got = await Promise.race([emails, new Promise(r => setTimeout(() => r('late'), 9000))]);
+    if (got === 'late') console.error('demo: email still sending after 9 s; answering the visitor anyway');
+    notified = got === true;
+    console.log('demo: saved', saved, 'notified', notified, 'in', Date.now() - t0, 'ms');
   }
+  if (!saved && !notified) return send(502, { error: 'We could not save your request.', reason: url && key ? 'save_failed' : 'not_configured' });
   return send(200, { ok: true });
 };
