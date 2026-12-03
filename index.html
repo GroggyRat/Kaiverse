@@ -1192,17 +1192,34 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     function success(){ busy(false); form.reset(); done.classList.remove("show"); void done.offsetWidth; done.classList.add("show"); done.scrollIntoView({behavior: reduce ? "auto" : "smooth", block: "nearest"}); }
     if (body.website || (performance.now() - formOpened) < 2500) { busy(true); setTimeout(success, 600); return; }   // a bot: look done, send nothing
     busy(true);
-    fetch("/api/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
-      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); })
+    // Give up after 30 seconds with a clear message, rather than waiting for the phone to drop the request.
+    var ctl = window.AbortController ? new AbortController() : null, timedOut = false;
+    var timer = setTimeout(function(){ timedOut = true; if (ctl) ctl.abort(); }, 30000);
+    fetch("/api/demo", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), signal: ctl ? ctl.signal : undefined })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(d){ return { ok: r.ok, status: r.status, d: d }; }); },
+            function(e){
+              // No answer from the server at all. Say which kind, and log it for debugging.
+              clearTimeout(timer); busy(false); console.error("demo form: no answer", e);
+              if (timedOut) bad(null, "This is taking longer than it should. Your request may still have reached us. If you don't hear back today, email bula@kaitechfj.com or call 999 1115.");
+              else if (navigator.onLine === false) bad(null, "You're offline. Reconnect and try again, or call 999 1115.");
+              else bad(null, "We couldn't reach our server. Try again, or email bula@kaitechfj.com or call 999 1115.");
+              return null;
+            })
       .then(function(res){
-        if (res.ok && res.d && res.d.ok) return success();
+        if (!res) return;
+        clearTimeout(timer);
+        if (res.ok && res.d && res.d.ok) {
+          // Saved. A slip in the thank-you animation must not turn into an error message.
+          try { success(); } catch (x) { console.error("demo form: thank-you display", x); busy(false); err.textContent = "Thanks, we have your request and will be in touch."; }
+          return;
+        }
         busy(false);
         if (window.turnstile && tsWidget !== null) { try { window.turnstile.reset(tsWidget); } catch (x) {} tsToken = ""; }
         var f = res.d && res.d.field && form[res.d.field];
         if (res.status === 400 || res.status === 429) return bad(f || null, (res.d && res.d.error) || "Something in the form needs another look.");
         bad(null, "We couldn't send your request just now. Email bula@kaitechfj.com or call 999 1115, and we'll sort it out.");
       })
-      .catch(function(){ busy(false); bad(null, "You might be offline. Try again, or email bula@kaitechfj.com or call 999 1115."); });
+      .catch(function(x){ clearTimeout(timer); busy(false); console.error("demo form: page error", x); bad(null, "Something went wrong on our side. Email bula@kaitechfj.com or call 999 1115, and we'll sort it out."); });
   });
 
   frame();
