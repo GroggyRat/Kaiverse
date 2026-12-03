@@ -24,6 +24,7 @@ async function passesTurnstile(token, ip) {
     const r = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', {
       method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
       body: new URLSearchParams({ secret, response: token, remoteip: ip || '' }),
+      signal: AbortSignal.timeout(5000),
     });
     return !!(await r.json()).success;
   } catch (e) { console.error('demo: Turnstile unreachable', e); return true; }   // do not lose a real request if Cloudflare is down
@@ -62,6 +63,7 @@ module.exports = async function handler(req, res) {
       method: 'POST',
       headers: Object.assign({ apikey: key, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, key.startsWith('eyJ') ? { Authorization: 'Bearer ' + key } : {}),
       body: JSON.stringify(row),
+      signal: AbortSignal.timeout(8000),
     });
     if (!r.ok) { console.error('demo: Supabase said', r.status, await r.text()); return send(502, { error: 'We could not save your request.' }); }
   } catch (e) { console.error('demo: Supabase unreachable', e); return send(502, { error: 'We could not save your request.' }); }
@@ -75,33 +77,46 @@ module.exports = async function handler(req, res) {
   const PUBLIC_EMAIL = process.env.PUBLIC_EMAIL || 'bula@kaitechfj.com';
   const gmailUser = process.env.GMAIL_USER, gmailPass = process.env.GMAIL_APP_PASSWORD;
   const resend = process.env.RESEND_API_KEY, from = process.env.DEMO_FROM_EMAIL;
+  // The visitor waits while these send, and a phone gives up on a request after about 60 seconds,
+  // so the emails get 9 seconds in all. The request is already saved, so a slow email never loses it.
+  const t0 = Date.now();
+  let emails = null;
   if (gmailUser && gmailPass) {
     // Through the Gmail account itself: sent from that address to DEMO_NOTIFY_EMAIL, or to itself.
-    try {
+    emails = (async () => {
       const nodemailer = require('nodemailer');
-      const t = nodemailer.createTransport({ service: 'gmail', auth: { user: gmailUser, pass: gmailPass.replace(/\s+/g, '') } });
-      await t.sendMail({ from: 'KaiTech website <' + gmailUser + '>', to: process.env.DEMO_NOTIFY_EMAIL || gmailUser, replyTo: row.name + ' <' + row.email + '>', ...mail });
+      const t = nodemailer.createTransport({ service: 'gmail', auth: { user: gmailUser, pass: gmailPass.replace(/\s+/g, '') },
+        connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000 });
+      const jobs = [t.sendMail({ from: 'KaiTech website <' + gmailUser + '>', to: process.env.DEMO_NOTIFY_EMAIL || gmailUser, replyTo: row.name + ' <' + row.email + '>', ...mail })];
       // A short confirmation to the visitor, so they know it arrived. Turn off with DEMO_AUTO_REPLY=off.
       if (process.env.DEMO_AUTO_REPLY !== 'off') {
         const what = row.product === 'Not sure yet' ? 'our software' : row.product;
-        await t.sendMail({
+        jobs.push(t.sendMail({
           // Shown as bula@kaitechfj.com once it is added under Gmail's "Send mail as"; until then Gmail sends it from gmailUser.
           from: 'KaiTech <' + PUBLIC_EMAIL + '>', to: row.name + ' <' + row.email + '>', replyTo: PUBLIC_EMAIL,
           subject: 'Your KaiTech demo request',
           text: ['Hi ' + row.name + ',', '', 'Thank you for asking about ' + what + '. We have your request and will be in touch to arrange a time for the demo.',
             '', 'If anything is urgent, reply to this email or call +679 756 9670.', '', 'Kartik Nand', 'KaiTech', 'Software that keeps Fiji business moving'].join('\n'),
-        });
+        }));
       }
-    } catch (e) { console.error('demo: Gmail could not send', e && e.message); }
+      const out = await Promise.allSettled(jobs);
+      out.forEach((o, i) => { if (o.status === 'rejected') console.error('demo: Gmail could not send', i ? 'the visitor reply' : 'the notification', o.reason && o.reason.message); });
+    })().catch(e => console.error('demo: Gmail could not send', e && e.message));
   } else if (resend && from && process.env.DEMO_NOTIFY_EMAIL) {
-    try {
+    emails = (async () => {
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: 'Bearer ' + resend, 'Content-Type': 'application/json' },
         body: JSON.stringify({ from, to: [process.env.DEMO_NOTIFY_EMAIL], reply_to: row.email, ...mail }),
+        signal: AbortSignal.timeout(8000),
       });
       if (!r.ok) console.error('demo: Resend said', r.status, await r.text());
-    } catch (e) { console.error('demo: Resend unreachable', e); }
+    })().catch(e => console.error('demo: Resend unreachable', e));
+  }
+  if (emails) {
+    const late = await Promise.race([emails.then(() => false), new Promise(r => setTimeout(() => r(true), 9000))]);
+    if (late) console.error('demo: email still sending after 9 s; answering the visitor anyway');
+    console.log('demo: saved, emails took', Date.now() - t0, 'ms');
   }
   return send(200, { ok: true });
 };
