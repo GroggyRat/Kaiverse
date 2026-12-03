@@ -1217,7 +1217,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
         if (window.turnstile && tsWidget !== null) { try { window.turnstile.reset(tsWidget); } catch (x) {} tsToken = ""; }
         var f = res.d && res.d.field && form[res.d.field];
         if (res.status === 400 || res.status === 429) return bad(f || null, (res.d && res.d.error) || "Something in the form needs another look.");
-        bad(null, "We couldn't send your request just now. Email bula@kaitechfj.com or call 999 1115, and we'll sort it out.");
+        bad(null, "We couldn't send your request just now. Email bula@kaitechfj.com or call 999 1115, and we'll sort it out." + " (ref " + res.status + ((res.d && res.d.reason) ? " " + res.d.reason : "") + ")");
       })
       .catch(function(x){ clearTimeout(timer); busy(false); console.error("demo form: page error", x); bad(null, "Something went wrong on our side. Email bula@kaitechfj.com or call 999 1115, and we'll sort it out."); });
   });
