@@ -13,6 +13,8 @@ KaiTech was started by Kartik Nand to give Fiji businesses software they can aff
 
 ## Services
 
+- [ERP for Fiji businesses](https://kaitechfj.com/erp): KaiTech sets up ERPNext, the open-source business system, with its own Fiji Pack: VAT at 12.5% with zero-rated items, a VAT return report, payroll with Fiji PAYE and FNPF, and payslips. Covers accounts, sales, purchasing, stock and HR in one system with no software licence fees. Most businesses go live in 4 to 6 weeks.
+
 - [Websites, apps and custom software](https://kaitechfj.com/#websites): Websites for Fiji businesses (shops and food, tourism, trades and services) on a domain registered in the client's name; ordering portals, staff tools and dashboards; and moving records between systems or connecting them. KaiTech also builds for overseas clients, including an inspection platform for a cleaning company in Vancouver, Canada.
 
 ## Company

@@ -629,6 +629,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     <button class="logo" id="logo" aria-label="KaiTech, back to top"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/><rect x="8" y="12.2" width="14" height="5.6" rx="2.8" fill="#0A63FF"/><rect x="2" y="20.4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/></svg><b>Kai<span>Tech</span></b></button>
     <div class="nav-links" id="navLinks">
       <a href="#products">Products</a>
+      <a href="/erp">ERP</a>
       <a href="#websites">Websites</a>
       <a href="#about">About</a>
       <a href="#faq">FAQ</a>
@@ -859,6 +860,19 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
 </section>
 
 
+<!-- ERP -->
+<section id="erp" aria-label="ERP for Fiji businesses">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker">New: ERP for Fiji businesses</span>
+      <h2>Need everything in one system?</h2>
+      <p>We set up ERPNext with our Fiji Pack: accounts, VAT, stock, sales, purchasing and payroll with PAYE and FNPF. No software licence fees.</p>
+      <p style="margin-top:26px"><a class="btn btn-blue" href="/erp">See ERP for Fiji</a></p>
+    </div>
+  </div>
+</section>
+
+
 <!-- WEBSITES -->
 <section class="grey" id="websites">
   <div class="wrap">
@@ -977,6 +991,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
           <input type="radio" id="o-bz" name="interest" value="BillZilla"><label for="o-bz">BillZilla</label>
           <input type="radio" id="o-ki" name="interest" value="KaiInspect"><label for="o-ki">KaiInspect</label>
           <input type="radio" id="o-dr" name="interest" value="Drivo"><label for="o-dr">Drivo</label>
+          <input type="radio" id="o-erp" name="interest" value="ERP (all-in-one)"><label for="o-erp">ERP (all-in-one)</label>
           <input type="radio" id="o-web" name="interest" value="A website"><label for="o-web">A website</label>
           <input type="radio" id="o-cus" name="interest" value="Something custom"><label for="o-cus">Something custom</label>
           <input type="radio" id="o-ns" name="interest" value="Not sure yet"><label for="o-ns">Not sure yet</label>
@@ -1004,7 +1019,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   <div class="wrap">
     <div class="cols">
       <div><p class="tagl" style="margin-top:0">Software that keeps Fiji business moving.</p></div>
-      <div><h2 class="fh">Products</h2><a href="#billzilla">BillZilla</a><a href="#kaiworkforce">KaiWorkforce</a><a href="#drivo">Drivo</a><a href="#kaiinspect">KaiInspect</a></div>
+      <div><h2 class="fh">Products</h2><a href="#billzilla">BillZilla</a><a href="#kaiworkforce">KaiWorkforce</a><a href="#drivo">Drivo</a><a href="#kaiinspect">KaiInspect</a><a href="/erp">ERP for Fiji</a></div>
       <div><h2 class="fh">KaiTech</h2><a href="#websites">Websites</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
     </div>
     <div class="legalrow">
@@ -1156,6 +1171,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   var form = document.getElementById("demoForm"), err = document.getElementById("formErr"), done = document.getElementById("formDone");
   var submitBtn = form.querySelector('button[type="submit"]'), lbl = submitBtn.querySelector(".lbl");
   var FIELDS = ["name", "business", "email", "phone"], PRODUCTS = ["KaiWorkforce", "BillZilla", "KaiInspect", "Drivo"];
+  (function(){ try { var want = new URLSearchParams(location.search).get("interest"); if (want) { var r = want === "ERP" ? document.getElementById("o-erp") : null; if (r) r.checked = true; } } catch (e) {} })();
   var tsToken = "", tsWidget = null;
   function bad(field, msg){ err.textContent = msg; if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); } }
   function busy(on){ if (on) { submitBtn.setAttribute("aria-busy", "true"); lbl.textContent = "Sending"; } else { submitBtn.removeAttribute("aria-busy"); lbl.textContent = "Request a demo"; } }
