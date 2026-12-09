@@ -68,6 +68,11 @@
       "source": "/next",
       "destination": "/",
       "permanent": true
+    },
+    {
+      "source": "/kaierp",
+      "destination": "/erp",
+      "permanent": true
     }
   ],
   "headers": [
