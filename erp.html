@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KaiERP · ERP for Fiji businesses · KaiTech</title>
-<meta name="description" content="KaiERP by KaiTech, built on ERPNext for Fiji businesses: accounts, VAT, stock, sales, purchasing and payroll with PAYE and FNPF, in one system with no licence fees.">
+<meta name="description" content="KaiERP by KaiTech: accounts, VAT, stock, sales, buying, HR and payroll with PAYE and FNPF, in one system set up for Fiji. Book a free 15-minute demo.">
 <link rel="canonical" href="https://kaitechfj.com/erp">
 <meta property="og:url" content="https://kaitechfj.com/erp">
 <meta property="og:type" content="website">
@@ -24,181 +24,1082 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--text:#1D1D1F;--muted:#6E6E73;--navy:#0B1A4A;--blue:#0A63FF;--green:#127A50;--line:#E2E2E7;--bg2:#F5F5F7;--font:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter Tight","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+/* Layout idea: Apple-style product showcase. White and light grey bands, centred headlines, real-looking product screens as the hero images. */
+:root{
+  --bg:#FFFFFF;
+  --bg2:#F5F5F7;
+  --text:#1D1D1F;
+  --muted:#6E6E73;
+  --navy:#0B1A4A;
+  --blue:#0A63FF;
+  --line:#E2E2E7;
+  --good:#127A50;
+  --warn:#A35A00;
+  --font:-apple-system, BlinkMacSystemFont, "SF Pro Display", "Inter Tight", "Helvetica Neue", Arial, sans-serif;
+  --speed:1;
+  color-scheme:light;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#fff;color:var(--text);font-family:var(--font);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
-a{color:var(--blue)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--font);font-size:17px;line-height:1.47;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.025em}
+p{margin:0;text-wrap:pretty}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .wrap{width:min(1080px,100% - 40px);margin-inline:auto}
-.narrow{width:min(760px,100% - 40px);margin-inline:auto}
-.nav{position:sticky;top:0;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06);z-index:5}
-.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:16px}
-.logo{display:flex;align-items:center;gap:8px;text-decoration:none;color:var(--navy);font-weight:700;font-size:19px;letter-spacing:-.03em}
-.logo span{color:var(--blue)}
-.nav-r{display:flex;align-items:center;gap:20px;font-size:14px}
-.nav-r a{text-decoration:none}
-.nav-r .plain{color:var(--text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 22px;border-radius:999px;font:500 17px/1.1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:background .2s}
+.center{text-align:center}
+.grad{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 22px;border-radius:999px;font:500 17px/1.1 var(--font);text-decoration:none;border:0;cursor:pointer;transition:background .2s, transform .2s}
 .btn-blue{background:var(--blue);color:#fff}
 .btn-blue:hover{background:#0050DB}
 .btn-dark{background:var(--text);color:#fff}
 .btn-dark:hover{background:#000}
+.lnk{color:var(--blue);text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:4px;min-height:24px;min-width:24px}
+.lnk:hover{text-decoration:underline}
+.lnk::after{content:"\203A";font-size:1.25em;line-height:1}
+.ctas{display:flex;gap:26px;align-items:center;justify-content:center;flex-wrap:wrap}
+
+/* NAV */
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.8);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-bottom:1px solid rgba(0,0,0,.06)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:20px}
+.logo{display:flex;align-items:center;gap:8px;background:none;border:0;padding:0;cursor:pointer;color:var(--navy);user-select:none;-webkit-user-select:none}
+.logo b{font:700 19px var(--font);letter-spacing:-.04em}
+.logo b span{color:var(--blue)}
+.logo b{letter-spacing:-.03em}
+.nav-links{display:flex;gap:30px;align-items:center}
+.nav-links a{text-decoration:none;color:#424245;font-size:13px}
+.nav-links a:hover{color:var(--text)}
+.nav-links a.btn,.nav-links a.btn:hover{color:#fff}
 .nav .btn{padding:7px 14px;font-size:13px}
-section{padding:72px 0}
-@media (max-width:820px){section{padding:52px 0}}
+.menu-btn{display:none;background:none;border:0;cursor:pointer;padding:7px;margin-right:-7px;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.menu-btn svg{display:block;overflow:visible}
+.menu-btn rect{transform-box:fill-box;transform-origin:center;transition:transform .45s cubic-bezier(.2,.9,.3,1.2), opacity .25s}
+.menu-btn[aria-expanded="true"] .b1{transform:translateY(8.2px) rotate(45deg)}
+.menu-btn[aria-expanded="true"] .b3{transform:translateY(-8.2px) rotate(-45deg)}
+.menu-btn[aria-expanded="true"] .b2{transform:scaleX(0);opacity:0}
+.menu-btn:active svg{transform:scale(.92)}
+@media (max-width:820px){
+  .nav-links{display:none;position:absolute;top:52px;left:0;right:0;flex-direction:column;align-items:flex-start;gap:22px;padding:26px 24px 32px;background:rgba(255,255,255,.98);border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:24px;font-weight:600;color:var(--text)}
+  .nav-links .btn{font-size:17px;padding:12px 22px}
+  .menu-btn{display:block}
+  .logo svg{display:none}
+  .nav-links.open{animation:menuIn .35s cubic-bezier(.2,.8,.2,1)}
+  .nav-links.open a{animation:menuItem .45s cubic-bezier(.2,.8,.2,1) both}
+  .nav-links.open a:nth-child(2){animation-delay:.04s}.nav-links.open a:nth-child(3){animation-delay:.08s}.nav-links.open a:nth-child(4){animation-delay:.12s}.nav-links.open a:nth-child(5){animation-delay:.16s}
+}
+
+/* HERO */
+.hero{padding:80px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(44px,7.4vw,88px);line-height:1.04;letter-spacing:-.04em;font-weight:700;max-width:14ch;margin:0 auto}
+.hero h1 .move{display:inline-block}
+.hero h1 .move.drive{animation:driveoff calc(2.4s * var(--speed)) ease-in-out}
+@keyframes driveoff{0%{transform:translateX(0)}40%{transform:translateX(120vw)}41%{transform:translateX(-120vw)}100%{transform:translateX(0)}}
+.hero .sub{font-size:clamp(19px,2.2vw,24px);color:var(--muted);max-width:34ch;margin:22px auto 30px;line-height:1.35;font-weight:400}
+.stage{position:relative;margin:28px auto 0;width:min(1000px,100%);padding:0 0 36px}
+.stage{text-align:left}
+.ui-side{text-align:left}
+.stage::before{content:"";position:absolute;left:10%;right:10%;top:20%;bottom:-10%;background:radial-gradient(closest-side, rgba(10,99,255,.22), transparent);filter:blur(30px);z-index:0}
+
+/* Laptop */
+.laptop{position:relative;z-index:1;width:88%;margin:0 auto}
+.lid{background:#1D1D1F;border-radius:18px 18px 6px 6px;padding:1.6%;box-shadow:0 30px 80px rgba(11,26,74,.18)}
+.screen{container-type:inline-size;background:#fff;border-radius:6px;aspect-ratio:16/10;overflow:hidden;display:grid;grid-template-columns:19% 1fr}
+.base{height:16px;background:linear-gradient(#E6E6EA,#C9C9CF);border-radius:0 0 18px 18px;width:108%;margin-left:-4%;position:relative}
+.base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:6px;background:#B4B4BA;border-radius:0 0 8px 8px}
+.ui{font-size:1.12cqw;color:var(--text)}
+.ui-side{background:#F7F8FB;border-right:1px solid #ECEDF2;padding:1.6em 1.1em;display:flex;flex-direction:column;gap:.55em;font-size:1.05cqw;color:var(--muted)}
+.ui-side b{color:var(--navy);font-size:1.2em;margin-bottom:1em;letter-spacing:-.03em}
+.ui-side span{padding:.5em .7em;border-radius:.5em}
+.ui-side span.on{background:#E7EEFF;color:var(--blue);font-weight:600}
+.ui-main{padding:1.8em 2.2em;display:grid;gap:1.3em;align-content:start}
+.ui-head{display:flex;justify-content:space-between;align-items:center}
+.ui-head h4{margin:0;font-size:1.5em;letter-spacing:-.02em}
+.ui-head i{font-style:normal;background:var(--blue);color:#fff;padding:.45em .9em;border-radius:99em;font-size:.8em;font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:1em}
+.kpi{border:1px solid #ECEDF2;border-radius:.8em;padding:1em 1.1em}
+.kpi small{display:block;color:var(--muted);font-size:.75em}
+.kpi b{font-size:1.55em;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:.72em;color:var(--good);font-weight:600}
+.kpi em.late{color:var(--warn)}
+.chart{display:flex;align-items:flex-end;gap:.6em;height:6.2em;padding:0 .2em;border-bottom:1px solid #ECEDF2}
+.chart span{flex:1;background:#D9E5FF;border-radius:.35em .35em 0 0}
+.chart span.hi{background:var(--blue)}
+.tbl{display:grid;font-size:.86em}
+.tbl div{display:grid;grid-template-columns:1.1fr 1.6fr 1fr .9fr;padding:.65em 0;border-bottom:1px solid #F0F1F5;align-items:center;font-variant-numeric:tabular-nums}
+.tbl div:first-child{color:var(--muted);font-size:.85em}
+.st{justify-self:start;align-self:center;white-space:nowrap;font-size:.78em;font-weight:600;padding:.2em .7em;border-radius:99em}
+.st.ok{background:#E3F6EE;color:var(--good)}
+.st.due{background:#EAF0FF;color:#0049C9}
+.st.late{background:#FFF2E0;color:var(--warn)}
+
+/* Phone */
+.phone{position:absolute;z-index:2;right:0;bottom:40px;width:23%;background:#1D1D1F;border-radius:15% / 7.2%;padding:2.2%;box-shadow:0 30px 70px rgba(11,26,74,.28)}
+.phone-screen{container-type:inline-size;background:#fff;border-radius:12% / 5.8%;aspect-ratio:9/19.5;overflow:hidden;position:relative}
+.pui{font-size:5.4cqw;padding:16% 9% 0;display:grid;gap:.9em;text-align:center}
+.pui .notch{position:absolute;top:2.5%;left:50%;transform:translateX(-50%);width:32%;height:3.4%;background:#1D1D1F;border-radius:99em}
+.pui small{color:var(--muted);font-size:.78em;display:block}
+.pui .time{font-size:2.6em;font-weight:600;letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.pui .place{background:#E3F6EE;color:var(--good);border-radius:.8em;padding:.6em;font-size:.8em;font-weight:600}
+.pui .clock{margin:.4em auto 0;width:68%;aspect-ratio:1;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:600;font-size:1.05em;border:0;cursor:pointer;box-shadow:0 0 0 .55em #E7EEFF;font-family:var(--font)}
+.pui .clock.in{background:var(--good);box-shadow:0 0 0 .55em #E3F6EE}
+.pui .brand{font-size:.7em;color:var(--muted);margin-top:.4em}
+@media (max-width:640px){
+  .laptop{width:100%}
+  .phone{width:31%;right:-1%;bottom:30px}
+  .base{height:10px}
+}
+
+/* CLIENT */
+.client{padding:40px 0 0;text-align:center;color:var(--muted);font-size:15px}
+.client b{display:block;margin-top:10px;color:var(--navy);font-size:26px;letter-spacing:.2em;font-weight:700}
+
+/* SECTIONS */
+section{padding:76px 0}
+@media (max-width:820px){section{padding:56px 0}}
 .grey{background:var(--bg2)}
-.kicker{display:block;font-size:17px;font-weight:600;color:var(--blue);margin-bottom:10px}
-.hero{padding:88px 0 64px;text-align:center}
-.hero h1{font-size:clamp(40px,6.4vw,72px);letter-spacing:-.045em;line-height:1.04;margin:0 auto 20px;font-weight:700;max-width:16ch;text-wrap:balance}
-.hero p{font-size:clamp(19px,2.1vw,23px);color:var(--muted);max-width:40ch;margin:0 auto 30px;line-height:1.4;text-wrap:pretty}
-.ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.facts{display:flex;justify-content:center;gap:40px;flex-wrap:wrap;margin-top:44px;color:var(--muted);font-size:15px}
-.facts b{display:block;color:var(--navy);font-size:28px;letter-spacing:-.03em}
-h2{font-size:clamp(32px,4.6vw,52px);line-height:1.06;letter-spacing:-.035em;font-weight:700;margin:0 0 14px;text-wrap:balance}
-.head{text-align:center;max-width:720px;margin:0 auto 40px}
-.head p{font-size:20px;color:var(--muted);margin:0;line-height:1.4}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:900px){.grid{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.grid{grid-template-columns:1fr}}
-.card{background:#fff;border-radius:22px;padding:28px 26px;border:1px solid var(--line)}
-.grey .card{border-color:transparent}
-.card h3{margin:0 0 8px;font-size:21px;letter-spacing:-.02em;color:var(--navy)}
-.card p{margin:0;color:#3A3A3F;font-size:16px}
-.fiji{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
-@media (max-width:820px){.fiji{grid-template-columns:1fr;gap:28px}}
-.fiji ul{list-style:none;padding:0;margin:0}
-.fiji li{padding:16px 0;border-bottom:1px solid var(--line)}
-.fiji li:first-child{border-top:1px solid var(--line)}
-.fiji li b{display:block;color:var(--navy);font-size:18px}
-.fiji li span{color:#3A3A3F;font-size:16px}
-.slip{background:#fff;border-radius:22px;padding:26px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 12px 40px rgba(11,26,74,.08);font-size:15px}
-.slip .top{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
-.slip .top b{color:var(--navy);font-size:17px}
-.slip .top small{color:var(--muted)}
-.slip table{width:100%;border-collapse:collapse}
-.slip td{padding:9px 0;border-bottom:1px solid var(--line)}
-.slip td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.slip tr.total td{border-bottom:0;font-weight:700;color:var(--navy);font-size:17px;padding-top:12px}
-.slip .note{margin:12px 0 0;color:var(--muted);font-size:13px}
-.pk{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:900px){.pk{grid-template-columns:1fr}}
-.pk .card{display:flex;flex-direction:column}
-.pk .card.main{border:2px solid var(--blue)}
-.pk ul{padding-left:18px;margin:14px 0 0;color:#3A3A3F;font-size:16px}
-.pk li{margin:4px 0}
-.pilot{margin:28px auto 0;max-width:720px;text-align:center;background:#EEF4FF;border-radius:18px;padding:18px 22px;color:var(--navy);font-size:17px}
-.steps{list-style:none;padding:0;margin:0;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:52px 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
-.steps li::before{content:counter(s);width:40px;height:40px;border-radius:50%;background:var(--bg2);color:var(--navy);font-weight:700;display:grid;place-items:center}
-.grey .steps li::before{background:#fff}
-.steps b{display:block;color:var(--navy);font-size:18px}
-.steps span{color:#3A3A3F;font-size:16px}
-.faq details{border-bottom:1px solid var(--line);padding:16px 0}
-.faq summary{cursor:pointer;font-weight:600;font-size:18px;color:var(--navy);list-style:none}
+.head{text-align:center;max-width:780px;margin:0 auto 36px}
+.head h2{font-size:clamp(36px,5.4vw,64px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.head p{margin-top:18px;font-size:clamp(19px,2vw,22px);color:var(--muted);line-height:1.4}
+.kicker{display:block;font-size:17px;font-weight:600;color:var(--blue);margin-bottom:10px;letter-spacing:-.01em}
+
+/* TILES */
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.tile{background:var(--bg2);border-radius:28px;padding:40px 36px 0;text-align:center;overflow:hidden;display:flex;flex-direction:column;min-height:480px}
+.tile.white{background:#fff}
+.tile h3{font-size:clamp(30px,3.6vw,42px);letter-spacing:-.035em;font-weight:700;color:var(--navy)}
+.tile p{font-size:19px;color:var(--text);margin:8px auto 18px;max-width:28ch;line-height:1.35}
+.tile .ctas{gap:22px}
+.tile .ctas .btn{padding:9px 18px;font-size:15px}
+.tile .ctas .lnk{font-size:15px}
+.tile .art{margin-top:auto;padding-top:24px;display:flex;justify-content:center;align-items:flex-end}
+@media (max-width:820px){.tiles{grid-template-columns:1fr}.tile{min-height:0;padding:40px 22px 0}}
+
+/* tile art */
+.card{background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -1px 0 #E9E9EE, 0 20px 50px rgba(11,26,74,.10);width:min(380px,100%);padding:22px 22px 26px;text-align:left;font-size:14px}
+.tile.white .card{background:var(--bg2);box-shadow:none}
+.card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.card .top b{font-size:15px}
+.card .row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #EFEFF3;font-variant-numeric:tabular-nums}
+.tile.white .card .row{border-color:#E4E4EA}
+.card .row span:last-child{font-variant-numeric:tabular-nums}
+.card .row small{display:block;color:var(--muted);font-size:12px}
+.card .tot{display:flex;justify-content:space-between;padding-top:12px;margin-top:4px;border-top:1.5px solid var(--text);font-weight:700;font-size:18px;font-variant-numeric:tabular-nums}
+.ring-btn{background:none;border:0;padding:0;cursor:pointer}
+
+/* MADE FOR FIJI */
+.specs{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.spec{padding:32px 16px;text-align:center}
+.spec+.spec{border-left:1px solid var(--line)}
+.spec b{display:block;white-space:nowrap;font-size:clamp(30px,4.4vw,58px);font-weight:700;letter-spacing:-.05em;line-height:1}
+.spec span{display:block;margin-top:12px;color:var(--muted);font-size:15px;max-width:20ch;margin-inline:auto}
+@media (max-width:720px){.specs{grid-template-columns:1fr 1fr}.spec:nth-child(3){border-left:0}.spec:nth-child(n+3){border-top:1px solid var(--line)}}
+.together{margin-top:40px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.together div{background:#fff;border-radius:22px;padding:30px}
+.grey .together div{background:#fff}
+.together .n{font-size:13px;font-weight:600;color:var(--blue)}
+.together h3{font-size:21px;margin:8px 0 6px}
+.together p{color:var(--muted);font-size:16px}
+@media (max-width:820px){.together{grid-template-columns:1fr}}
+
+/* PRODUCT DETAIL */
+.detail{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:start;padding:70px 0;border-top:1px solid var(--line)}
+.detail:first-of-type{border-top:0}
+.detail h3{font-size:clamp(28px,3.4vw,40px);letter-spacing:-.035em;line-height:1.08;font-weight:700}
+.detail .who{font-size:17px;font-weight:600;color:var(--blue);display:block;margin-bottom:10px}
+.detail > div > p{margin-top:14px;color:var(--muted);font-size:18px;max-width:36ch}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:28px 34px}
+.feats div{border-top:1.5px solid var(--text);padding-top:14px}
+.feats b{display:block;font-size:17px;margin-bottom:4px;letter-spacing:-.015em}
+.feats span{color:var(--muted);font-size:15px}
+@media (max-width:820px){.detail{grid-template-columns:1fr;gap:30px}.feats{grid-template-columns:1fr}}
+
+/* WEBSITES */
+.sites{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.site{border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 1px 0 #E9E9EE, 0 20px 50px rgba(11,26,74,.08)}
+.site .bar{display:flex;gap:6px;padding:12px 14px;background:#F1F1F4}
+.site .bar i{width:9px;height:9px;border-radius:50%;background:#D3D3D9}
+.site .pg{aspect-ratio:4/3.3;padding:20px;display:flex;flex-direction:column}
+.site .pg nav{display:flex;justify-content:space-between;font-size:11px;opacity:.85}
+.site .pg nav b{font-size:13px;letter-spacing:-.02em}
+.site .pg .ph{margin:auto 0 8px;font-size:clamp(20px,2.3vw,28px);line-height:1.02;letter-spacing:-.04em;font-weight:700}
+.site .pg p{font-size:12px;opacity:.8;max-width:26ch}
+.site .pg span{display:inline-block;margin-top:12px;font-size:11px;font-weight:600;padding:7px 12px;border-radius:99px;width:fit-content}
+.site .cap{padding:16px 18px;font-size:14px;color:var(--muted)}
+.site .cap b{color:var(--text);display:block;font-size:15px}
+@media (max-width:820px){.sites{grid-template-columns:repeat(3,78%);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 20px}.site{scroll-snap-align:start}}
+.offers{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.offers h3{font-size:22px;margin-bottom:8px}
+.offers p{color:var(--muted);font-size:16px}
+@media (max-width:820px){.offers{grid-template-columns:1fr;gap:28px}}
+.process{margin-top:36px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.process span{background:#fff;border-radius:99px;padding:10px 18px;font-size:15px;font-weight:500}
+.process span i{font-style:normal;color:var(--blue);margin-right:6px;font-weight:600}
+.overseas{margin-top:40px;text-align:center;color:var(--muted);font-size:16px}
+
+/* ABOUT */
+.about .wrap{display:grid;grid-template-columns:320px 1fr;gap:56px;align-items:center}
+.portrait{aspect-ratio:4/5;border-radius:28px;background:linear-gradient(160deg,#EAF0FF,#D5E1FF);display:grid;place-items:center;position:relative;overflow:hidden}
+.portrait .ini{font-size:96px;font-weight:700;letter-spacing:-.06em;color:var(--navy);opacity:.85}
+.portrait .ph{position:absolute;bottom:16px;left:0;right:0;text-align:center;font-size:13px;color:var(--muted)}
+.about blockquote{margin:0;font-size:clamp(28px,3.6vw,42px);font-weight:700;letter-spacing:-.035em;line-height:1.12;color:var(--navy)}
+.about .story{margin-top:24px;color:var(--muted);font-size:19px;display:grid;gap:12px;max-width:52ch}
+.sig{margin-top:26px}
+.sig b{display:block;font-size:17px}
+.ceo{background:none;border:0;padding:0;color:var(--blue);font:400 15px var(--font);cursor:pointer}
+@media (max-width:820px){.about .wrap{grid-template-columns:1fr;gap:36px}.portrait{max-width:300px}}
+
+/* TIKTOK */
+.tt{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.vid{aspect-ratio:9/16;border-radius:26px;position:relative;overflow:hidden;text-decoration:none;display:block;padding:26px 24px}
+.vid h4{font-size:clamp(22px,2.4vw,30px);line-height:1.05;letter-spacing:-.04em;font-weight:700;margin:0}
+.vid .pl{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+.vid .pl i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+@media (max-width:820px){.tt{grid-template-columns:repeat(3,72%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px}.vid{scroll-snap-align:start}}
+
+/* FAQ */
+.faq{max-width:820px;margin:0 auto}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;padding:18px 0;font-size:20px;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;gap:20px}
 .faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";float:right;color:var(--muted);font-weight:400}
-.faq details[open] summary::after{content:"\2212"}
-.faq p{margin:10px 0 0;color:#3A3A3F}
-.end{text-align:center}
-.end p{font-size:20px;color:var(--muted);margin:0 auto 28px;max-width:36ch}
-.end .meta{margin-top:22px;font-size:15px;color:var(--muted)}
-footer{background:var(--bg2);border-top:1px solid var(--line);padding:24px 0;color:var(--muted);font-size:13px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-footer a{color:var(--muted);text-decoration:none}
-footer a:hover{color:var(--text)}
-@media (max-width:600px){.nav-r .plain{display:none}}
+.faq summary::after{content:"+";color:var(--blue);font-size:28px;font-weight:300;line-height:.8;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{padding:0 0 24px;color:var(--muted);font-size:17px;max-width:64ch}
+
+/* CONTACT */
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.contact h2{font-size:clamp(38px,5.4vw,64px);line-height:1.04;letter-spacing:-.04em;font-weight:700}
+.contact .lead{margin-top:16px;color:var(--muted);font-size:20px}
+.contact .lines{margin-top:36px;display:grid;gap:18px}
+.contact .lines div small{display:block;color:var(--muted);font-size:13px;margin-bottom:2px}
+.contact .lines a{font-size:24px;font-weight:600;letter-spacing:-.02em;text-decoration:none;font-variant-numeric:tabular-nums}
+.contact .lines a:hover{color:var(--blue)}
+.contact .soc{display:flex;gap:22px;flex-wrap:wrap}
+form{background:#fff;border-radius:28px;padding:34px;display:grid;gap:16px}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+form label,form legend{font-size:13px;color:var(--muted);display:grid;gap:6px;font-weight:500}
+form input,form select,form textarea{font:400 17px var(--font);color:var(--text);background:#fff;border:1px solid #D2D2D7;border-radius:12px;padding:13px 14px;width:100%}
+form input:focus,form select:focus,form textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,99,255,.12)}
+form textarea{min-height:96px;resize:vertical}
+form fieldset{border:0;padding:0;margin:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts label{display:inline-block;padding:9px 14px;border:1px solid #D2D2D7;border-radius:99px;color:var(--text);cursor:pointer;font-size:14px;font-weight:500}
+.opts input:checked + label{background:var(--text);border-color:var(--text);color:#fff}
+.opts input:focus-visible + label{outline:2px solid var(--blue);outline-offset:2px}
+.form-err{color:#B42318;font-size:14px;font-weight:500}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.form-done{display:none;gap:6px;background:#E3F6EE;border-radius:16px;padding:18px}
+.ts:empty{display:none}
+.form-done.show{display:grid}
+.form-done pre{white-space:pre-wrap;font:400 14px/1.5 var(--font);margin:0;color:var(--muted)}
+@media (max-width:820px){.contact .wrap{grid-template-columns:1fr;gap:44px}.f2{grid-template-columns:1fr}form{padding:22px}}
+
+/* FOOTER */
+footer{background:var(--bg2);color:var(--muted);font-size:12px;padding:40px 0 30px;border-top:1px solid var(--line)}
+footer .cols{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px;padding-bottom:24px;border-bottom:1px solid #D2D2D7}
+footer .fh{color:var(--text);font-size:12px;font-weight:600;margin:0 0 10px;letter-spacing:0}
+footer a{display:block;text-decoration:none;padding:4px 0;margin-bottom:2px;min-height:24px}
+footer a:hover{text-decoration:underline;color:var(--text)}
+footer .tagl{font-size:15px;color:var(--text);font-weight:600;margin-top:10px;letter-spacing:-.02em}
+footer .legalrow{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:16px}
+.plain{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.bottom-note{margin-top:14px;min-height:16px}
+@media (max-width:720px){footer .cols{grid-template-columns:1fr 1fr}footer .cols > div:first-child{grid-column:1/-1}}
+
+/* LEGAL */
+.legal{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);display:none;overflow:auto;padding:40px 16px}
+.legal.show{display:block}
+.legal article{max-width:720px;margin:0 auto;background:#fff;border-radius:24px;padding:40px}
+.legal h2{font-size:34px;letter-spacing:-.035em;margin-bottom:6px}
+.legal h3{font-size:18px;margin:26px 0 6px}
+.legal p{color:var(--muted)}
+.legal .close{float:right;padding:8px 16px;font-size:15px}
+
+/* EGGS */
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 60px));visibility:hidden;z-index:100;background:rgba(29,29,31,.92);backdrop-filter:blur(10px);color:#fff;padding:14px 20px;border-radius:16px;font-size:15px;max-width:min(520px,calc(100% - 32px));transition:transform .45s cubic-bezier(.2,.9,.3,1.2);display:flex;gap:12px;align-items:center;box-shadow:0 20px 50px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0);visibility:visible}
+.toast .egg{font-size:11px;color:#7FB0FF;font-weight:700;white-space:nowrap;letter-spacing:.04em}
+.van{position:fixed;bottom:18px;left:-180px;z-index:90;pointer-events:none;width:150px}
+.van.go{animation:van calc(4s * var(--speed)) linear forwards}
+@keyframes van{to{transform:translateX(calc(100vw + 360px))}}
+#rain{position:fixed;inset:0;z-index:85;pointer-events:none;display:none}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+.vault{position:fixed;inset:0;z-index:95;background:rgba(0,0,0,.35);backdrop-filter:blur(10px);display:none;place-items:center;padding:20px}
+.vault.show{display:grid}
+.vault article{width:min(440px,100%);background:#fff;border-radius:24px;padding:30px}
+.vault h2{font-size:26px;letter-spacing:-.03em;margin-bottom:4px}
+.vault ul{list-style:none;padding:0;margin:18px 0;display:grid;gap:6px}
+.vault li{display:flex;justify-content:space-between;gap:10px;font-size:15px;padding:9px 12px;border-radius:10px;background:var(--bg2)}
+.vault li.found{color:var(--good);font-weight:600}
+.vault li span:last-child{color:var(--muted);font-size:13px;font-weight:400}
+.meter{height:6px;border-radius:99px;background:#E8E8ED;overflow:hidden}
+.meter i{display:block;height:100%;background:var(--good);transition:width .5s}
+.ceo-badge{position:fixed;top:68px;right:16px;z-index:90;background:#fff;border-radius:18px;padding:16px 18px;transform:translateX(130%);transition:transform .5s cubic-bezier(.2,.9,.3,1.2);max-width:270px;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.ceo-badge.show{transform:translateX(0)}
+.ceo-badge b{display:block;font-size:16px;margin-bottom:4px;letter-spacing:-.02em}
+.ceo-badge small{font-size:13px;color:var(--muted)}
+html.kava{--speed:3;filter:sepia(.45) saturate(.85)}
+
+
+/* ===== Motion ===== */
+.hero h1,.hero .sub,.hero .ctas{animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.hero .sub{animation-delay:.12s}
+.hero .ctas{animation-delay:.24s}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}}
+@keyframes menuItem{from{opacity:0;transform:translateY(-8px)}}
+@keyframes rise{from{transform:translateY(34px);opacity:0;filter:blur(10px)}}
+.stage{perspective:1600px}
+.laptop{transform-style:preserve-3d}
+.lid{transform-origin:50% 100%;transform:rotateX(var(--lid,18deg)) scale(var(--lidS,.94));transition:transform .1s linear;will-change:transform}
+.phone{transform:translate3d(0,var(--phY,60px),0) rotateY(var(--phR,-14deg)) rotateZ(var(--phZ,4deg));will-change:transform}
+[data-reveal]{transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.pre{transform:perspective(1100px) translateY(70px) rotateX(16deg) scale(.95)}
+.spec.pre{transform:perspective(600px) rotateX(-75deg)}
+.spec:nth-child(2){transition-delay:.08s}.spec:nth-child(3){transition-delay:.16s}.spec:nth-child(4){transition-delay:.24s}
+.tiles .tile:nth-child(2),.sites .site:nth-child(2){transition-delay:.1s}
+.sites .site:nth-child(3){transition-delay:.2s}
+@media (hover:hover){
+  .tile{transform-style:preserve-3d}
+  .tile.tilt{transition:transform .15s ease-out}
+  .tile .card{transition:transform .3s}
+  .tile:hover .card{transform:translateY(-10px)}
+}
+@keyframes sheen{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+/* ===== 3D fan ===== */
+.fan{height:180vh;position:relative;padding:0}
+.fan-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;gap:10px}
+.fan-head{margin-bottom:10px}
+.fan-stage{position:relative;width:100%;height:min(42vh,360px);perspective:1500px;--cw:min(220px,21vw)}
+.fcard{position:absolute;left:50%;top:50%;width:var(--cw);aspect-ratio:3/4;margin-left:calc(var(--cw) / -2);margin-top:calc(var(--cw) * -2 / 3);border-radius:26px;background:#fff;color:var(--text);box-shadow:0 1px 0 #E6E6EB, 0 30px 60px rgba(11,26,74,.16);padding:calc(var(--cw) * .09);display:flex;flex-direction:column;gap:calc(var(--cw) * .045);transform-style:preserve-3d;will-change:transform;container-type:inline-size;border:1px solid #ECECF1}
+.fcard.blue{background:var(--blue);color:#fff;border-color:transparent}
+.fcard.navy{background:var(--navy);color:#fff;border-color:transparent}
+.fc-top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:max(12px,7cqw);letter-spacing:-.02em}
+.fc-top i{font-style:normal;width:1.7em;height:1.7em;border-radius:.5em;display:grid;place-items:center;background:var(--bg2);color:var(--navy);font-size:.8em;font-weight:700}
+.fcard.blue .fc-top i,.fcard.navy .fc-top i{background:rgba(255,255,255,.18);color:#fff}
+.fc-big{margin-top:auto;font-size:max(26px,17cqw);font-weight:700;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums}
+.fc-big span{font-size:.5em;opacity:.55;letter-spacing:-.02em}
+.fc-route{margin-top:auto;width:100%;height:auto}
+.fc-sub{font-size:max(11px,6cqw);opacity:.72}
+.fc-pill{width:fit-content;font-size:max(10px,5.4cqw);font-weight:600;padding:.35em .8em;border-radius:99px;background:rgba(255,255,255,.2)}
+.fcard:not(.blue):not(.navy) .fc-pill{background:#EAF0FF;color:#0049C9}
+.fcard:not(.blue):not(.navy) .fc-pill.ok{background:#E3F6EE;color:var(--good)}
+.fcard .fc-pill.ok{background:#E3F6EE;color:var(--good)}
+.fcard.navy .fc-pill{background:rgba(127,176,255,.2);color:#BFD4FF}
+@media (max-width:820px){
+  .fan{height:170vh}
+  .fan-stage{height:min(62vh,480px);--cw:min(170px,40vw)}
+  .fan-head h2{font-size:34px}
+  .fan-head p{font-size:16px;margin-top:10px}
+}
+
+/* ===== Egg effects ===== */
+.bula-pop{position:fixed;z-index:99;pointer-events:none;font-weight:700;letter-spacing:-.03em;color:var(--blue);animation:pop 2.6s cubic-bezier(.2,.8,.2,1) forwards;white-space:nowrap}
+@keyframes pop{0%{transform:translateY(20px) scale(.4) rotate(var(--r));opacity:0}15%{opacity:1;transform:translateY(0) scale(1.1) rotate(var(--r))}100%{transform:translateY(-220px) scale(1) rotate(var(--r));opacity:0}}
+html.woozy body{animation:woozy 1.6s ease-in-out 3}
+@keyframes woozy{0%,100%{transform:rotate(0) translateX(0)}25%{transform:rotate(1.2deg) translateX(8px)}75%{transform:rotate(-1.2deg) translateX(-8px)}}
+html.slowmo .fcard,html.slowmo [data-reveal]{transition-duration:3s !important}
+
+
+/* ===== Premium pass ===== */
+.progress{position:fixed;top:0;left:0;height:2px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,var(--navy),var(--blue));z-index:60}
+.hero{position:relative}
+.hero-in{position:relative;z-index:1}
+.aurora{position:absolute;inset:-10% -10% auto;height:900px;z-index:0;pointer-events:none;overflow:hidden;filter:blur(70px);opacity:.75}
+.aurora i{position:absolute;border-radius:50%;display:block}
+.aurora i:nth-child(1){width:520px;height:520px;left:8%;top:12%;background:#CFE0FF;animation:drift1 18s ease-in-out infinite}
+.aurora i:nth-child(2){width:460px;height:460px;right:6%;top:4%;background:#E1E8FF;animation:drift2 22s ease-in-out infinite}
+.aurora i:nth-child(3){width:380px;height:380px;left:40%;top:40%;background:#D8F3EA;animation:drift3 26s ease-in-out infinite;opacity:.7}
+@keyframes drift1{50%{transform:translate(160px,80px) scale(1.15)}}
+@keyframes drift2{50%{transform:translate(-180px,120px) scale(.9)}}
+@keyframes drift3{50%{transform:translate(120px,-90px) scale(1.2)}}
+.hero h1{animation:none}
+.hero h1 .w{display:inline-block;animation:wordIn 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 75ms)}
+@keyframes wordIn{from{transform:translateY(60%) rotateX(-40deg);opacity:0;filter:blur(12px)}}
+.hero .sub{animation-delay:.5s}.hero .ctas{animation-delay:.62s}
+.stage{animation:stageIn 1.4s .5s cubic-bezier(.2,.8,.2,1) both}
+@keyframes stageIn{from{transform:translateY(80px);opacity:0}}
+.screen{position:relative}
+.notif{position:absolute;top:1.4em;right:1.4em;z-index:3;display:flex;gap:.8em;align-items:center;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border:1px solid #ECEDF2;border-radius:1em;padding:.8em 1.1em;box-shadow:0 1em 2.5em rgba(11,26,74,.14);font-size:.95em;transform:translateY(-140%) scale(.9);opacity:0;transition:transform .6s cubic-bezier(.2,.9,.3,1.25), opacity .4s}
+.notif.show{transform:none;opacity:1}
+.notif i{width:.8em;height:.8em;border-radius:50%;background:var(--good);box-shadow:0 0 0 .3em #E3F6EE;flex:none}
+.notif i.warn{background:var(--warn);box-shadow:0 0 0 .3em #FFF2E0}
+.notif small{display:block;color:var(--muted);font-size:.85em}
+.chart.grow span{transform-origin:50% 100%;animation:barUp 1.1s cubic-bezier(.2,.8,.2,1) both}
+.chart.grow span:nth-child(1){animation-delay:.9s}.chart.grow span:nth-child(2){animation-delay:.95s}.chart.grow span:nth-child(3){animation-delay:1s}.chart.grow span:nth-child(4){animation-delay:1.05s}.chart.grow span:nth-child(5){animation-delay:1.1s}.chart.grow span:nth-child(6){animation-delay:1.15s}.chart.grow span:nth-child(7){animation-delay:1.2s}.chart.grow span:nth-child(8){animation-delay:1.25s}.chart.grow span:nth-child(9){animation-delay:1.3s}.chart.grow span:nth-child(10){animation-delay:1.35s}.chart.grow span:nth-child(11){animation-delay:1.4s}
+@keyframes barUp{from{transform:scaleY(0)}}
+.tbl div{transition:background .6s}
+.tbl div.flash{background:#E3F6EE}
+.st{transition:background .4s,color .4s}
+
+/* statement */
+.stmt{height:150vh;position:relative}
+.stmt-stick{position:sticky;top:52px;height:calc(100vh - 52px);display:grid;place-items:center}
+.stmt-text{font-size:clamp(30px,4.6vw,60px);font-weight:700;letter-spacing:-.035em;line-height:1.12;text-align:center;max-width:22ch}
+.stmt-text .sw{color:#86868B;transition:color .35s}
+.stmt-text .sw.on{color:var(--text)}
+.stmt-text .sw.hl.on{color:var(--blue)}
+
+/* stats */
+.stats{margin-top:56px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;text-align:center}
+.stats b{display:block;font-size:clamp(56px,8vw,104px);font-weight:700;letter-spacing:-.06em;line-height:1;font-variant-numeric:tabular-nums;background:linear-gradient(180deg,var(--navy),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent}
+.stats span{display:block;margin-top:10px;color:var(--muted);font-size:15px}
+@media (max-width:720px){.stats{grid-template-columns:1fr 1fr;row-gap:44px}}
+
+/* horizontal panels */
+.hs{position:relative;height:400vh;padding:0}
+.hs-stick{position:sticky;top:52px;height:calc(100vh - 52px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.hs-track{display:flex;gap:24px;padding:0 6vw;will-change:transform;width:max-content}
+.panel{flex:none;width:min(1060px,86vw);height:min(600px,calc(100vh - 150px));border-radius:36px;padding:clamp(28px,5vw,64px);position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.panel .who{font-size:17px;font-weight:600;display:block;margin-bottom:12px}
+.panel h3{font-size:clamp(34px,5.6vw,76px);letter-spacing:-.045em;line-height:1;font-weight:700;max-width:12ch}
+.panel p{margin-top:16px;font-size:clamp(16px,1.6vw,20px);max-width:40ch;opacity:.75}
+.p-head,.pf{position:relative;z-index:1}
+.pf{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.pf div{border-top:1.5px solid currentColor;padding-top:14px}
+.pf b{display:block;font-size:16px;margin-bottom:4px}
+.pf span{font-size:14px;opacity:.7}
+.pn{position:absolute;right:-.04em;bottom:-.22em;font-size:clamp(180px,30vw,420px);font-weight:700;letter-spacing:-.08em;line-height:1;opacity:.1;pointer-events:none;will-change:transform}
+.p-blue{background:var(--blue);color:#fff}
+.p-grey{background:var(--bg2);color:var(--text)}
+.p-grey .who{color:var(--blue)}
+.p-navy{background:var(--navy);color:#fff}
+.p-navy .who{color:#7FB0FF}
+.p-mint{background:#E6F6EF;color:#0B3B2A}
+.p-mint .who{color:var(--good)}
+.hs-bar{width:min(240px,50vw);height:3px;background:#E6E6EB;border-radius:9px;margin:0 auto;overflow:hidden}
+.hs-bar i{display:block;height:100%;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--text)}
+@media (max-width:820px){.pf{grid-template-columns:1fr 1fr;gap:16px}.pf span{font-size:13px}.panel{border-radius:28px}}
+
+/* websites 3D */
+.sites{perspective:1400px}
+.site{transform-style:preserve-3d;will-change:transform}
+
+/* marquee */
+.marquee{overflow:hidden;padding:34px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.mq-track{display:flex;gap:56px;width:max-content;will-change:transform}
+.mq-track span{font-size:clamp(48px,8vw,110px);font-weight:700;letter-spacing:-.05em;line-height:1;color:var(--navy);white-space:nowrap}
+.mq-track span.o{color:transparent;-webkit-text-stroke:1.5px var(--navy)}
+
+/* contact + footer */
+#contactH{transform-origin:0 50%;will-change:transform}
+footer{overflow:hidden}
+.foot-mark{display:block;width:min(300px,58vw);height:auto;margin:10px auto 36px;will-change:transform}
+.foot-mark span{color:var(--blue)}
+.btn{will-change:transform}
+
+
+/* ===== 3D morph hero ===== */
+.morph{height:430vh;position:relative;padding:0}
+.morph-stick{position:sticky;top:52px;height:calc(100vh - 52px);height:calc(100svh - 52px);overflow:hidden}
+#morphCv{position:absolute;inset:0;width:100%;height:100%;z-index:1;touch-action:pan-y;cursor:grab}
+#morphCv:active{cursor:grabbing}
+.mtext{position:relative;height:100%;z-index:2;pointer-events:none}
+.mstep{position:absolute;left:0;top:50%;max-width:min(540px,46%);opacity:0;visibility:hidden;transform:translateY(-50%) translateY(28px);transition:opacity .2s, transform .45s cubic-bezier(.2,.8,.2,1), visibility 0s .2s;text-align:left}
+.mstep.on{opacity:1;visibility:visible;transform:translateY(-50%);pointer-events:auto;transition:opacity .4s .16s, transform .7s cubic-bezier(.2,.8,.2,1) .1s, visibility 0s .16s}
+.mstep .eyebrow{display:block;font-size:14px;font-weight:600;color:var(--blue);margin-bottom:14px}
+.mstep h1{font-size:clamp(46px,6.2vw,86px);line-height:1.02;letter-spacing:-.045em;font-weight:700;max-width:none}
+.mstep h1 .w{display:inline-block;animation:wordIn 1.1s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 75ms)}
+.mstep h1 .move.drive{animation:driveoff calc(2.4s * var(--speed)) ease-in-out}
+.mstep h2{font-size:clamp(44px,5.8vw,80px);line-height:1;letter-spacing:-.045em;font-weight:700;color:var(--navy)}
+.mstep .sub{font-size:clamp(18px,1.8vw,22px);color:var(--muted);margin-top:20px;max-width:34ch;line-height:1.4}
+.mstep[data-step="0"] .sub,.mstep[data-step="0"] .ctas{animation:rise 1s cubic-bezier(.2,.8,.2,1) .5s both}
+.mstep .hook{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.025em;margin-top:12px}
+.mstep .mbody{color:var(--muted);font-size:18px;margin-top:12px;max-width:42ch}
+.slots{margin:22px 0 0;padding:0}
+.slots div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.slots dt{color:var(--muted)}
+.slots dd{margin:0;font-weight:500}
+.mstep .note{font-size:13px;color:var(--muted);margin-top:12px}
+.mstep .ctas{justify-content:flex-start;margin-top:26px}
+.mstep .btn{pointer-events:auto}
+.mnav{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:22px;width:min(1080px,100% - 40px);display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px;color:var(--muted)}
+.mcount b{color:var(--text);font-weight:600;font-variant-numeric:tabular-nums}
+.mdots{display:flex;gap:2px;align-items:center}
+.mdots button{min-width:24px;height:24px;border:0;background:none;padding:0 4px;cursor:pointer;display:grid;place-items:center}
+.mdots button::after{content:"";width:8px;height:8px;border-radius:99px;background:#A1A1AA;transition:width .35s, background .35s}
+.mdots button.on::after{width:26px;background:var(--text)}
+@media (max-width:820px){
+  .mstep{top:auto;bottom:64px;max-width:100%;transform:translateY(18px)}
+  .mstep.on{transform:none}
+  .mstep .eyebrow{font-size:12px;margin-bottom:8px}
+  .mstep h1{font-size:clamp(36px,10.4vw,46px)}
+  .mstep h2{font-size:clamp(34px,10vw,44px)}
+  .mstep .sub{font-size:16px;margin-top:12px}
+  .mstep .hook{font-size:19px;margin-top:6px}
+  .mstep .mbody{font-size:15px;margin-top:6px}
+  .slots{margin-top:12px}
+  .slots div{grid-template-columns:86px 1fr;font-size:13px;padding:7px 0}
+  .mstep .ctas{margin-top:16px}
+  .mstep .note{display:none}
+  .mhint{display:none}
+  .mnav{bottom:16px}
+}
+@media (max-width:820px) and (max-height:760px){.slots{display:none}}
+
+/* real screens */
+.real{padding:64px 0 56px;overflow:hidden}
+.real .stage{animation:none;margin-top:0}
+.screen.shot{display:block;font-size:1.2cqw}
+.screen.shot img{background:#EEF0F4;width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.phone-screen img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.shots{margin-top:40px}
+.shots figure{margin:0 auto;max-width:920px}
+.shots img{background:#EEF0F4;width:100%;height:auto;border-radius:18px;box-shadow:0 1px 0 #E6E6EB, 0 30px 70px rgba(11,26,74,.14)}
+.shots figcaption{color:var(--muted);font-size:14px;margin-top:14px}
+.client-logo{display:block;margin:14px auto 0;height:46px;width:auto}
+.portrait img{background:#E8ECF5;width:100%;height:100%;object-fit:cover;display:block}
+
+
+/* new eggs */
+.copy-mail{margin-left:8px;vertical-align:middle;font:500 13px var(--font);color:#0049C9;background:#EAF0FF;border:0;border-radius:99px;padding:5px 12px;cursor:pointer}
+.copy-mail:hover{background:#DCE6FF}
+.night{position:sticky;top:52px;z-index:45;display:flex;align-items:center;justify-content:center;gap:12px;background:#0B1A4A;color:#fff;font-size:14px;padding:10px 44px 10px 16px;text-align:center}
+.night[hidden]{display:none}
+.night button{position:absolute;right:12px;background:none;border:0;color:#fff;font-size:22px;line-height:1;cursor:pointer;padding:4px 8px}
+
+
+/* self-destruct egg */
+.nuke{margin-left:10px;font:600 11px var(--font);color:#B42318;background:#FEF3F2;border:1px solid #FDA29B;border-radius:99px;padding:4px 10px;cursor:pointer;letter-spacing:.01em}
+.nuke:hover{background:#D92D20;color:#fff;border-color:#D92D20}
+.term{position:fixed;inset:0;z-index:120;background:rgba(0,0,0,.4);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:grid;place-items:center;padding:16px;opacity:0;transition:opacity .25s}
+.term.show{opacity:1}
+.term[hidden]{display:none}
+.term-win{width:min(560px,100%);background:#0D1117;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.45);font:13px/1.6 "SF Mono", ui-monospace, Menlo, Consolas, monospace;color:#C9D1D9;transform:translateY(16px) scale(.97);transition:transform .3s cubic-bezier(.2,.9,.3,1.2)}
+.term.show .term-win{transform:none}
+.term-bar{display:flex;align-items:center;gap:7px;padding:10px 14px;background:#161B22;color:#8B949E;font-size:12px}
+.term-bar i{width:11px;height:11px;border-radius:50%;background:#FF5F57}
+.term-bar i:nth-child(2){background:#FEBC2E}.term-bar i:nth-child(3){background:#28C840}
+.term-bar span{margin-left:10px}
+.term-out{padding:16px 18px 6px;max-height:44vh;overflow:auto}
+.term-out .cmd{color:#7EE787}
+.term-out .warn{color:#F2CC60}
+.term-out .err{color:#FF7B72}
+.term-ask{padding:4px 18px 18px}
+.term-ask[hidden]{display:none}
+.term-ask p{margin:0 0 12px;color:#fff}
+.term-btns{display:flex;gap:10px;flex-wrap:wrap}
+.term-btns button{font:600 13px "SF Mono", ui-monospace, Menlo, Consolas, monospace;border-radius:8px;padding:10px 14px;cursor:pointer;border:1px solid #30363D;background:#21262D;color:#C9D1D9}
+#termYes{background:#DA3633;border-color:#DA3633;color:#fff}
+#termYes:hover{background:#F85149}
+#termNo:hover{border-color:#8B949E}
+html.nuked{overflow:hidden}
+html.nuked body{overflow:hidden}
+.restore{position:fixed;inset:0;z-index:110;display:grid;place-items:center;text-align:center;padding:24px;opacity:0;transition:opacity .4s;pointer-events:none}
+.restore.show{opacity:1}
+.restore[hidden]{display:none}
+.restore h2{font-size:clamp(34px,6vw,64px);letter-spacing:-.04em;font-weight:700;color:var(--navy)}
+.restore p{font-size:clamp(18px,2.2vw,24px);color:var(--muted);margin-top:8px}
+.rbar{width:min(320px,70vw);height:6px;border-radius:9px;background:#E6E6EB;margin:28px auto 10px;overflow:hidden}
+.rbar i{display:block;height:100%;background:var(--blue);transform-origin:0 50%;transform:scaleX(0)}
+.restore small{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+
+
+/* form feedback */
+form .btn[aria-busy="true"]{opacity:.85;pointer-events:none}
+form .btn .spin{width:16px;height:16px;border-radius:50%;border:2px solid rgba(255,255,255,.45);border-top-color:#fff;animation:spin .7s linear infinite;display:none}
+form .btn[aria-busy="true"] .spin{display:inline-block}
+@keyframes spin{to{transform:rotate(360deg)}}
+form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(180,35,24,.12);animation:nudge .32s}
+@keyframes nudge{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.form-done.show{animation:doneIn .5s cubic-bezier(.2,.9,.3,1.2) both}
+@keyframes doneIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
+.copy-mail.ok{background:#E3F6EE;color:var(--good)}
+
+@media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}.pre{transform:none !important}}
+#how .process span{background:var(--bg2)}
+.pslip{display:grid;grid-template-columns:1fr auto;gap:.5em .6em;text-align:left;font-size:.8em;border-top:1px solid #ECEDF2;padding-top:.8em}
+.pslip span{color:var(--muted)}
+.pslip b{font-weight:600;font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
-<nav class="nav" aria-label="Main"><div class="wrap">
-  <a class="logo" href="/"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/><rect x="8" y="12.2" width="14" height="5.6" rx="2.8" fill="#0A63FF"/><rect x="2" y="20.4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/></svg><b style="font-weight:700">Kai<span>Tech</span></b></a>
-  <div class="nav-r"><a class="plain" href="/">Our apps</a><a class="btn btn-blue" href="/?interest=ERP#contact">Book a demo</a></div>
-</div></nav>
+<div class="progress" id="prog" aria-hidden="true"></div>
 
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="/" aria-label="KaiTech home" style="text-decoration:none"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/><rect x="8" y="12.2" width="14" height="5.6" rx="2.8" fill="#0A63FF"/><rect x="2" y="20.4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/></svg><b>Kai<span>Tech</span></b></a>
+    <div class="nav-links" id="navLinks">
+      <a href="/#products">Products</a>
+      <a href="/erp" aria-current="page" style="color:var(--text);font-weight:600">KaiERP</a>
+      <a href="#fiji">Fiji Pack</a>
+      <a href="#sizes">Pricing</a>
+      <a href="#questions">FAQ</a>
+      <a class="btn btn-blue" href="/?interest=ERP#contact">Book a demo</a>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect class="b1" x="2" y="4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/><rect class="b2" x="8" y="12.2" width="14" height="5.6" rx="2.8" fill="#0A63FF"/><rect class="b3" x="2" y="20.4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/></svg></button>
+  </div>
+</nav>
 <main>
-<section class="hero"><div class="wrap">
-  <span class="kicker">KaiERP &middot; ERP for Fiji businesses</span>
-  <h1>Your whole business in one system.</h1>
-  <p>Accounts, VAT, stock, sales, purchasing and payroll, set up for Fiji by a team in Suva. No software licence fees.</p>
-  <div class="ctas"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a><a class="btn btn-dark" href="#how">How it works</a></div>
-  <div class="facts"><div><b>$0</b>licence fees</div><div><b>4&ndash;6 weeks</b>to go live</div><div><b>12.5%</b>VAT built in</div></div>
-</div></section>
-
-<section class="grey" id="what"><div class="wrap">
-  <div class="head"><h2>Stop running your business across five spreadsheets.</h2><p>KaiERP is built on ERPNext, the open-source business system used by companies around the world. We fit it to how you work.</p></div>
-  <div class="grid">
-    <div class="card"><h3>Accounts</h3><p>Ledgers, bank reconciliation, profit and loss and balance sheet, always up to date.</p></div>
-    <div class="card"><h3>Sales</h3><p>Quotes, orders and invoices with your logo and TIN. See who owes you and for how long.</p></div>
-    <div class="card"><h3>Purchasing</h3><p>Purchase orders, goods received and supplier bills, with input VAT tracked for you.</p></div>
-    <div class="card"><h3>Stock</h3><p>Every sale and delivery updates what's on the shelf, across every store and warehouse.</p></div>
-    <div class="card"><h3>Payroll and HR</h3><p>Staff records, leave and payroll paid weekly, fortnightly, twice a month or monthly, with payslips your team can download.</p></div>
-    <div class="card"><h3>Reports</h3><p>Dashboards for owners and managers, on a computer, tablet or phone.</p></div>
+<section class="morph" id="top" aria-label="KaiERP" style="height:360vh">
+  <div class="morph-stick">
+    <canvas id="morphCv" aria-label="A 3D cloud of points that changes shape as you scroll: the KaiERP mark, invoices, a clock, a sales chart and the islands of Fiji. Drag to turn it, tap to scatter it."></canvas>
+    <div class="wrap mtext">
+      <article class="mstep on" data-step="0">
+        <span class="eyebrow">KaiERP &middot; by KaiTech, Suva</span>
+        <h1 id="heroH"><span class="w" style="--i:0">Your</span> <span class="w" style="--i:1">whole</span> <span class="w" style="--i:2">business</span> <span class="w" style="--i:3">in</span> <span class="w" style="--i:4">one</span> <span class="w" style="--i:5"><span class="grad">system.</span></span></h1>
+        <p class="sub">Accounts, VAT, stock, sales, buying, HR and payroll, set up for Fiji and supported from Suva.</p>
+        <div class="ctas"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a><a class="lnk" href="#accounts">Scroll to explore</a></div>
+      </article>
+      <article class="mstep" data-step="1" id="accounts">
+        <span class="eyebrow">1 of 3 &middot; Accounts and VAT</span>
+        <h2>Money in,<br>money out.</h2>
+        <p class="hook">VAT at 12.5%, done for you.</p>
+        <p class="mbody">Quotes, invoices, bills and payments in one ledger. Zero-rated items stay at zero, and your VAT return figures are one click away.</p>
+        <dl class="slots"><div><dt>Sales</dt><dd>Quotes &middot; invoices &middot; who owes you</dd></div><div><dt>Buying</dt><dd>Orders &middot; supplier bills &middot; input VAT</dd></div><div><dt>Reports</dt><dd>Profit and loss &middot; VAT return</dd></div></dl>
+        <div class="ctas"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a></div>
+      </article>
+      <article class="mstep" data-step="2" id="payroll">
+        <span class="eyebrow">2 of 3 &middot; HR and payroll</span>
+        <h2>Payday,<br>sorted.</h2>
+        <p class="hook">PAYE and FNPF on every payslip.</p>
+        <p class="mbody">Pay staff weekly, fortnightly, twice a month or monthly, even mixed in one business. Public holidays and leave are already loaded.</p>
+        <dl class="slots"><div><dt>Pay</dt><dd>Weekly &middot; fortnightly &middot; monthly</dd></div><div><dt>Work weeks</dt><dd>Mon&ndash;Fri &middot; Mon&ndash;Sat &middot; 7 days</dd></div><div><dt>Leave</dt><dd>Employment Relations Act minimums</dd></div></dl>
+        <p class="note" id="suvaNow">The clock shows the time in Suva right now.</p>
+        <div class="ctas"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a></div>
+      </article>
+      <article class="mstep" data-step="3" id="stock">
+        <span class="eyebrow">3 of 3 &middot; Stock and sales</span>
+        <h2>Know what's<br>on the shelf.</h2>
+        <p class="hook">Every sale moves your stock.</p>
+        <p class="mbody">Orders, deliveries and invoices update stock in every store and warehouse, and dashboards show the owner how the month is going.</p>
+        <dl class="slots"><div><dt>Stock</dt><dd>Every store &middot; every warehouse</dd></div><div><dt>Orders</dt><dd>Sales and purchase orders</dd></div><div><dt>Dashboards</dt><dd>Computer, tablet or phone</dd></div></dl>
+        <div class="ctas"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a></div>
+      </article>
+      <article class="mstep" data-step="4">
+        <span class="eyebrow">Made in Fiji</span>
+        <h2>Set up here.<br>Supported here.</h2>
+        <p class="mbody">We set KaiERP up for your business, move your data in, train your team and stay with you for your first pay run.</p>
+        <div class="ctas"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a><a class="lnk" href="#screens">See it in action</a></div>
+      </article>
+    </div>
+    <div class="mnav" aria-label="Jump to a part of KaiERP">
+      <span class="mcount"><b id="mNum">01</b> / 05</span>
+      <div class="mdots" id="mDots"><button type="button" data-i="0" aria-label="KaiERP" class="on"></button><button type="button" data-i="1" aria-label="Accounts and VAT"></button><button type="button" data-i="2" aria-label="HR and payroll"></button><button type="button" data-i="3" aria-label="Stock and sales"></button><button type="button" data-i="4" aria-label="Made in Fiji"></button></div>
+      <span class="mhint">Drag to turn &middot; tap to scatter &middot; scroll to morph</span>
+    </div>
   </div>
-</div></section>
+</section>
 
-<section id="fiji"><div class="wrap fiji">
-  <div>
-    <span class="kicker">The KaiTech Fiji Pack</span>
-    <h2>Built for Fiji's rules, not someone else's.</h2>
-    <ul>
-      <li><b>VAT at 12.5%</b><span>Zero-rated items such as rice, flour and tinned fish are set up, so every invoice shows the right VAT.</span></li>
-      <li><b>A VAT return in one click</b><span>Output VAT, input VAT and what you owe FRCS for the period.</span></li>
-      <li><b>PAYE on every payslip</b><span>Fiji tax brackets, spread across the year so a pay rise lands on the right annual tax.</span></li>
-      <li><b>FNPF that keeps up</b><span>Employee and employer FNPF at the rate in force, including the switch back to 10% in August 2027.</span></li>
-      <li><b>Fiji holidays and leave</b><span>Gazetted public holidays loaded, leave at Employment Relations Act minimums, and Mon&ndash;Fri, Mon&ndash;Sat, half-day Saturday or 7-day work weeks.</span></li>
-    </ul>
+<section class="real" id="screens" aria-label="KaiERP on a laptop and a phone">
+  <div class="wrap center">
+    <div class="head" data-reveal>
+      <h2>This is what you'd be using.</h2>
+      <p>KaiERP on the laptop, a payslip on the phone. Sample data.</p>
+    </div>
+    <div class="stage" aria-label="KaiERP dashboard for a sample business, and a payslip on a phone">
+      <div class="laptop">
+        <div class="lid">
+          <div class="screen ui">
+            <div class="ui-side"><b>KaiERP</b><span class="on">Home</span><span>Accounting</span><span>Selling</span><span>Buying</span><span>Stock</span><span>HR &amp; Payroll</span></div>
+            <div class="ui-main">
+              <div class="ui-head"><h4>Bula Traders &middot; December</h4><i>+ New invoice</i></div>
+              <div class="kpis">
+                <div class="kpi"><small>Sales this month</small><b>$48,210</b> <em>+12%</em></div>
+                <div class="kpi"><small>VAT payable</small><b>$3,870</b> <em>Return ready</em></div>
+                <div class="kpi"><small>Payroll</small><b>$18,420</b> <em>5 paid</em></div>
+              </div>
+              <div class="chart grow" aria-hidden="true"><span style="height:38%"></span><span style="height:52%"></span><span style="height:45%"></span><span style="height:60%"></span><span style="height:55%"></span><span style="height:68%"></span><span style="height:63%"></span><span style="height:74%"></span><span style="height:70%"></span><span style="height:82%"></span><span class="hi" style="height:94%"></span></div>
+              <div class="tbl">
+                <div><span>Invoice</span><span>Customer</span><span>Total (FJD)</span><span>Status</span></div>
+                <div><span>SINV-00014</span><span>Nadi Bay Mart</span><span>1,248.50</span><span class="st ok">Paid</span></div>
+                <div><span>SINV-00013</span><span>Lautoka Hardware</span><span>3,410.00</span><span class="st due">Due</span></div>
+                <div><span>SINV-00012</span><span>Suva Fresh Cafe</span><span>486.20</span><span class="st ok">Paid</span></div>
+                <div><span>SINV-00011</span><span>Labasa Wholesale</span><span>2,905.75</span><span class="st late">Overdue</span></div>
+              </div>
+            </div>
+            <div class="notif" id="notif" aria-hidden="true"><i id="notifDot"></i><span><b id="notifTitle">Invoice paid</b><small id="notifText">Nadi Bay Mart &middot; FJD 1,248.50</small></span></div>
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+      <div class="phone">
+        <div class="phone-screen">
+          <div class="pui">
+            <span class="notch"></span>
+            <small>Payslip &middot; December 2026</small>
+            <div class="time">$3,773</div>
+            <small>Net pay</small>
+            <div class="pslip"><span>Basic salary</span><b>4,500.00</b><span>PAYE</span><b>&minus;366.67</b><span>FNPF 8%</span><b>&minus;360.00</b></div>
+            <div class="place">Paid to your bank</div>
+            <div class="brand">KaiERP &middot; Bula Traders</div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
-  <div class="slip" role="img" aria-label="Sample December payslip: gross pay 4,500, PAYE 366.67, FNPF 360, net pay 3,773.33 Fijian dollars">
-    <div class="top"><b>Payslip, December 2026</b><small>Sample</small></div>
-    <table>
-      <tr><td>Basic salary</td><td>FJ$4,500.00</td></tr>
-      <tr><td>PAYE</td><td>&minus;366.67</td></tr>
-      <tr><td>FNPF (8%)</td><td>&minus;360.00</td></tr>
-      <tr class="total"><td>Net pay</td><td>FJ$3,773.33</td></tr>
-    </table>
-    <p class="note">Employer FNPF of FJ$360.00 is recorded on the same run.</p>
+</section>
+
+<section class="stmt" id="stmt" aria-label="Why KaiERP">
+  <div class="stmt-stick">
+    <p class="stmt-text wrap" id="stmtText">Overseas software doesn't know FNPF, PAYE or our public holidays. KaiERP does. One system for your accounts, VAT, stock and payroll, set up in Suva for the way Fiji works.</p>
   </div>
-</div></section>
+</section>
 
-<section class="grey" id="packages"><div class="wrap">
-  <div class="head"><h2>Pick a starting point.</h2><p>Fixed setup price agreed before we start, then a monthly fee for the Fiji Pack, updates and support. We send a quote within 24 hours of your demo.</p></div>
-  <div class="pk">
-    <div class="card"><h3>Starter</h3><p>For businesses that sell and stock goods.</p><ul><li>Accounts and VAT</li><li>Sales and purchasing</li><li>Stock</li><li>Up to 10 users</li></ul></div>
-    <div class="card main"><h3>Business</h3><p>Everything in Starter, plus your people.</p><ul><li>HR and staff records</li><li>Payroll with PAYE and FNPF</li><li>Payslips as PDFs</li><li>Leave tracking</li></ul></div>
-    <div class="card"><h3>Custom</h3><p>For more complex operations.</p><ul><li>Manufacturing</li><li>Several branches</li><li>Approvals and special workflows</li><li>Links to your other systems</li></ul></div>
+<section class="grey" id="fiji">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <span class="kicker">The KaiTech Fiji Pack</span>
+      <h2>Fiji's rules,<br><span class="grad">built in.</span></h2>
+      <p>Choose Fiji when you set up, and the rules are already there.</p>
+    </div>
+    <div class="specs">
+      <div class="spec" data-reveal><b>12.5%</b><span>VAT on every invoice, zero-rated items included</span></div>
+      <div class="spec" data-reveal><b>PAYE</b><span>Spread across the year, so a pay rise lands right</span></div>
+      <div class="spec" data-reveal><b>FNPF</b><span>Employee and employer, at the rate in force</span></div>
+      <div class="spec" data-reveal><b>11</b><span>Gazetted public holidays, loaded every year</span></div>
+    </div>
+    <div class="together">
+      <div data-reveal><span class="n">Pay frequency</span><h3>Paid the way you pay</h3><p>Weekly, fortnightly, twice a month or monthly. Office staff monthly and shop staff weekly, in the same business.</p></div>
+      <div data-reveal><span class="n">Work weeks</span><h3>Your days, not ours</h3><p>Mon&ndash;Fri, Mon&ndash;Sat, half-day Saturdays or 7 days, for the business or for each person.</p></div>
+      <div data-reveal><span class="n">Leave</span><h3>The law, already loaded</h3><p>Annual, sick, bereavement, family care, maternity and paternity leave at Employment Relations Act minimums.</p></div>
+    </div>
   </div>
-  <p class="pilot"><b>Not sure which fits?</b> Book a free 15-minute demo and we'll recommend one.</p>
-</div></section>
+</section>
 
-<section id="how"><div class="narrow">
-  <div class="head"><h2>Live in 4 to 6 weeks.</h2></div>
-  <ol class="steps">
-    <li><div><b>Discovery</b><span>One meeting to learn how you sell, buy, store stock and pay staff. Then a fixed quote.</span></div></li>
-    <li><div><b>Setup</b><span>Your company, accounts, VAT, users, price lists and invoice layout.</span></div></li>
-    <li><div><b>Your data</b><span>Customers, suppliers, products, opening stock and balances, moved from Excel, MYOB or your old system.</span></div></li>
-    <li><div><b>Testing and training</b><span>Your team runs real transactions with us before anything goes live.</span></div></li>
-    <li><div><b>Go-live</b><span>Usually on the 1st of a month, with us there for your first pay run and month-end.</span></div></li>
-    <li><div><b>Support</b><span>Local help in Suva on Fiji time, covered by your monthly fee.</span></div></li>
-  </ol>
-</div></section>
+<section id="everything" aria-label="What KaiERP does">
+  <div class="wrap">
+    <div class="detail" data-reveal>
+      <div><span class="who">One system</span><h3>Everything a Fiji business runs on.</h3><p>One login and one set of numbers, instead of separate systems and a spreadsheet someone re-types every week.</p><div class="ctas" style="justify-content:flex-start;margin-top:26px"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a></div></div>
+      <div class="feats">
+        <div><b>Accounts</b><span>Ledgers, bank reconciliation, profit and loss and balance sheet, always up to date.</span></div>
+        <div><b>Sales and invoicing</b><span>Quotes, orders and invoices with your logo and TIN. See who owes you and for how long.</span></div>
+        <div><b>Buying</b><span>Purchase orders, goods received and supplier bills, with input VAT tracked for you.</span></div>
+        <div><b>Stock</b><span>Every sale and delivery updates what's on the shelf, across every store and warehouse.</span></div>
+        <div><b>HR and payroll</b><span>Staff records, leave, payroll and payslips your team can download.</span></div>
+        <div><b>Reports</b><span>Dashboards for owners and managers, on a computer, tablet or phone.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section class="grey" id="questions"><div class="narrow faq">
-  <div class="head"><h2>Questions</h2></div>
-  <details><summary>Is the software really free?</summary><p>KaiERP is built on ERPNext, which is open source, so there's no licence fee per user. You pay KaiTech for setup, then a monthly fee that covers hosting, updates and support.</p></details>
-  <details><summary>Who owns my data?</summary><p>You do. Your business gets its own separate site and database, and you can export everything at any time.</p></details>
-  <details><summary>What if I'm on an FRCS VAT Monitoring System list?</summary><p>Talk to us first. KaiERP can run your accounts, stock and payroll alongside your FRCS-accredited POS, and we'll confirm the right setup before you sign.</p></details>
-  <details><summary>Can you move my data from MYOB, Xero or spreadsheets?</summary><p>Yes. We bring across customers, suppliers, products, opening stock and opening balances as part of setup.</p></details>
-  <details><summary>How is this different from your other apps?</summary><p>KaiWorkforce, BillZilla, KaiInspect and Drivo each do one job well. KaiERP is for businesses that want everything, from accounts to payroll, in a single system.</p></details>
-</div></section>
+<section class="grey" id="sizes">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>Priced by the size<br>of your team.</h2>
+      <p>One setup fee based on how many people you employ, paid upfront or over 12 months. Then a monthly fee for hosting, updates and support.</p>
+    </div>
+    <div class="specs">
+      <div class="spec" data-reveal><b>0&ndash;10</b><span>employees</span></div>
+      <div class="spec" data-reveal><b>11&ndash;25</b><span>employees</span></div>
+      <div class="spec" data-reveal><b>26&ndash;50</b><span>employees</span></div>
+      <div class="spec" data-reveal><b>51+</b><span>employees</span></div>
+    </div>
+    <div class="process" data-reveal><span><i>&#10003;</i>Your data moved in</span><span><i>&#10003;</i>Invoices and payslips with your logo</span><span><i>&#10003;</i>3 training sessions</span><span><i>&#10003;</i>Us on-site for your first pay run</span><span><i>&#10003;</i>Help with your first month-end and VAT return</span></div>
+    <p class="overseas">Every setup includes all of the above. We send your fixed price after a free 15-minute demo.</p>
+  </div>
+</section>
 
-<section class="end"><div class="wrap">
-  <h2>See your business running in it.</h2>
-  <p>A free 15-minute demo: a sale, a VAT return and a payslip, set up like a Fiji business.</p>
-  <a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a>
-  <div class="meta">Or call 999 1115 &middot; <a href="mailto:bula@kaitechfj.com">bula@kaitechfj.com</a></div>
-</div></section>
+<section id="how" aria-label="Going live">
+  <div class="wrap center">
+    <div class="head" data-reveal><h2>Live in 4 to 6 weeks.</h2><p>Usually on the 1st of a month, with us there for your first pay run.</p></div>
+    <div class="process" data-reveal><span><i>1</i>Free demo</span><span><i>2</i>Fixed quote</span><span><i>3</i>Setup</span><span><i>4</i>Your data</span><span><i>5</i>Training</span><span><i>6</i>Go-live</span></div>
+  </div>
+</section>
+
+<section class="grey" id="questions">
+  <div class="wrap">
+    <div class="head" data-reveal><h2>Questions we get asked</h2></div>
+    <div class="faq">
+      <details><summary>Who owns my data?</summary><p>You do. Your business gets its own separate site and database, and you can export everything at any time.</p></details>
+      <details><summary>Is there a licence fee per user?</summary><p>No. KaiERP is built on ERPNext, which is open source, so there's no fee per user. You pay KaiTech for setup, then a monthly fee that covers hosting, updates and support.</p></details>
+      <details><summary>What if I'm on an FRCS VAT Monitoring System list?</summary><p>Talk to us first. KaiERP runs your accounts, stock and payroll alongside your FRCS-accredited POS, and we'll confirm the right setup before you sign.</p></details>
+      <details><summary>Can you move my data from my old system or spreadsheets?</summary><p>Yes. We bring across customers, suppliers, products, opening stock and opening balances as part of setup.</p></details>
+      <details><summary>How is this different from your other apps?</summary><p>KaiWorkforce, BillZilla, KaiInspect and Drivo each do one job well. KaiERP is for businesses that want everything, from accounts to payroll, in a single system.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div>
+      <h2 id="contactH">Book a free demo.</h2>
+      <p class="lead">15 minutes: a sale, a VAT return and a payslip, set up like a Fiji business.</p>
+      <div class="lines">
+        <div><small>Phone</small><a href="tel:+6799991115">999 1115</a></div>
+        <div><small>Email</small><a href="mailto:bula@kaitechfj.com">bula@kaitechfj.com</a></div>
+      </div>
+    </div>
+    <div class="together" style="margin-top:0;grid-template-columns:1fr">
+      <div style="background:var(--bg2)"><span class="n">In your demo</span><h3>See your business running in it.</h3><p>We set up a sample company like yours, raise an invoice with VAT, run the VAT return figures and pay a few staff, all in 15 minutes.</p><p style="margin-top:22px"><a class="btn btn-blue" href="/?interest=ERP#contact">Book a free demo</a></p></div>
+    </div>
+  </div>
+</section>
 </main>
 
-<footer><div class="wrap"><span>Copyright &copy; 2026 KaiTech. Made in Suva, Fiji. KaiERP is built on ERPNext; ERPNext is a trademark of Frappe Technologies, and KaiTech is an independent provider.</span><span><a href="/privacy">Privacy policy</a> &nbsp;|&nbsp; <a href="/terms">Terms of use</a></span></div></footer>
+<footer>
+  <img class="foot-mark" id="footMark" src="assets/brand/kaitech-logo-trim.png" alt="KaiTech" width="311" height="260">
+  <div class="wrap">
+    <div class="cols">
+      <div><p class="tagl" style="margin-top:0">Software that keeps Fiji business moving.</p></div>
+      <div><h2 class="fh">Products</h2><a href="/#billzilla">BillZilla</a><a href="/#kaiworkforce">KaiWorkforce</a><a href="/#drivo">Drivo</a><a href="/#kaiinspect">KaiInspect</a><a href="/erp">KaiERP</a></div>
+      <div><h2 class="fh">KaiTech</h2><a href="/#websites">Websites</a><a href="/#about">About</a><a href="/#faq">FAQ</a><a href="/?interest=ERP#contact">Contact</a></div>
+    </div>
+    <div class="legalrow">
+      <span>Copyright &copy; 2026 KaiTech. Made in Suva, Fiji. KaiERP is built on ERPNext; ERPNext is a trademark of Frappe Technologies, and KaiTech is an independent provider.</span>
+      <span><a href="/privacy" style="display:inline">Privacy policy</a> &nbsp;|&nbsp; <a href="/terms" style="display:inline">Terms of use</a></span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hover = window.matchMedia("(hover:hover)").matches;
+  function clamp(v,a,b){ return Math.max(a, Math.min(b, v)); }
+  function ease(t){ return 1 - Math.pow(1 - t, 3); }
+
+  /* nav */
+  var menuBtn = document.getElementById("menuBtn"), navLinks = document.getElementById("navLinks");
+  function setMenu(o){ navLinks.classList.toggle("open", o); menuBtn.setAttribute("aria-expanded", o ? "true" : "false"); menuBtn.setAttribute("aria-label", o ? "Close menu" : "Open menu"); }
+  menuBtn.addEventListener("click", function(){ setMenu(!navLinks.classList.contains("open")); });
+  navLinks.addEventListener("click", function(e){ if (e.target.closest && e.target.closest("a")) setMenu(false); });
+  document.addEventListener("click", function(e){ if (navLinks.classList.contains("open") && !e.target.closest(".nav")) setMenu(false); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && navLinks.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+
+  /* reveal (transform only; content is always visible) */
+  if (!reduce && "IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function(entries){ entries.forEach(function(en){ if (en.isIntersecting) { en.target.classList.remove("pre"); io.unobserve(en.target); } }); }, {rootMargin:"0px 0px -8% 0px"});
+    Array.prototype.forEach.call(document.querySelectorAll("[data-reveal]"), function(el){ if (el.getBoundingClientRect().top > innerHeight) { el.classList.add("pre"); io.observe(el); } });
+  }
+
+  /* statement words */
+  var stmt = document.getElementById("stmt"), stmtText = document.getElementById("stmtText");
+  var HL = {"FNPF,":1,"PAYE":1,"KaiERP":1,"Suva":1,"Fiji":1};
+  var words = stmtText.textContent.trim().split(/\s+/); stmtText.innerHTML = "";
+  var sw = words.map(function(w){ var s = document.createElement("span"); s.className = "sw" + (HL[w] ? " hl" : ""); s.textContent = w; stmtText.appendChild(s); stmtText.appendChild(document.createTextNode(" ")); return s; });
+
+  /* laptop notifications and chart */
+  var notif = document.getElementById("notif"), nT = document.getElementById("notifTitle"), nX = document.getElementById("notifText"), nD = document.getElementById("notifDot");
+  function showNotif(title, text, warn){ nT.textContent = title; nX.textContent = text; nD.className = warn ? "warn" : ""; notif.classList.add("show"); setTimeout(function(){ notif.classList.remove("show"); }, 3600); }
+  function cycle(){ showNotif("Invoice paid", "Nadi Bay Mart · FJD 1,248.50"); setTimeout(function(){ showNotif("Payroll done", "5 payslips emailed · PAYE and FNPF ready"); }, 5200); }
+  if (!reduce && "IntersectionObserver" in window) {
+    var nio = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting && !cycle.on) { cycle.on = true; setTimeout(cycle, 900); setInterval(cycle, 11000); } }); });
+    nio.observe(notif);
+  }
+
+  /* scroll-driven pieces */
+  var prog = document.getElementById("prog"), stage = document.querySelector(".stage"), lid = document.querySelector(".lid"), phone = document.querySelector(".phone");
+  var contactH = document.getElementById("contactH"), foot = document.querySelector("footer"), footMark = document.getElementById("footMark");
+  function tick(){
+    var y = scrollY, vh = innerHeight, docH = document.documentElement.scrollHeight - vh;
+    prog.style.transform = "scaleX(" + (docH > 0 ? y / docH : 0).toFixed(4) + ")";
+    if (!reduce) {
+      var r = stage.getBoundingClientRect(), p = ease(clamp(1 - (r.top - vh * 0.15) / (vh * 0.6), 0, 1));
+      lid.style.setProperty("--lid", (18 - 18 * p).toFixed(2) + "deg"); lid.style.setProperty("--lidS", (0.94 + 0.06 * p).toFixed(3));
+      phone.style.setProperty("--phY", (60 - 100 * p).toFixed(1) + "px"); phone.style.setProperty("--phR", (-14 + 14 * p).toFixed(2) + "deg"); phone.style.setProperty("--phZ", (4 - 4 * p).toFixed(2) + "deg");
+      var sr = stmt.getBoundingClientRect(), sp = clamp(-sr.top / (stmt.offsetHeight - vh) * 1.15, 0, 1), lit = Math.round(sp * sw.length);
+      for (var i = 0; i < sw.length; i++) { var on = i < lit; if (sw[i]._on !== on) { sw[i]._on = on; sw[i].classList.toggle("on", on); } }
+      var cr = contactH.getBoundingClientRect(), cp = ease(clamp((vh - cr.top) / (vh * 0.7), 0, 1));
+      contactH.style.transform = "scale(" + (0.82 + 0.18 * cp).toFixed(3) + ")";
+      var fr = foot.getBoundingClientRect(), fp = ease(clamp((vh - fr.top) / (fr.height * 0.9), 0, 1));
+      footMark.style.transform = "translate3d(0," + ((1 - fp) * 45).toFixed(1) + "%,0) scale(" + (0.9 + 0.1 * fp).toFixed(3) + ")";
+    } else {
+      sw.forEach(function(s){ s.classList.add("on"); });
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+
+  /* magnetic buttons */
+  if (hover && !reduce) {
+    Array.prototype.forEach.call(document.querySelectorAll(".btn-blue, .btn-dark"), function(b){
+      b.addEventListener("pointermove", function(e){ var r = b.getBoundingClientRect(); var x = e.clientX - r.left - r.width / 2, y = e.clientY - r.top - r.height / 2; b.style.transform = "translate(" + (x * 0.22).toFixed(1) + "px," + (y * 0.32).toFixed(1) + "px)"; });
+      b.addEventListener("pointerleave", function(){ b.style.transform = ""; });
+    });
+  }
+})();
+</script>
+<script>
+/* KaiTech point object: one cloud of points that morphs between forms as you scroll.
+   KaiERP version: the mark, invoices, a Suva clock, a sales chart and the islands of Fiji. */
+(function(){
+  "use strict";
+  var section = document.getElementById("top"), cv = document.getElementById("morphCv");
+  if (!section || !cv) return;
+  var ctx = cv.getContext("2d");
+  var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 || !!(navigator.connection && navigator.connection.saveData);
+  var N = Math.min(innerWidth, innerHeight) < 600 ? (LOW ? 4000 : 6500) : (LOW ? 7000 : 12000);
+  var NB = N * 0.8 | 0;
+  var TAU = 6.2832;
+  function rnd(a){ a = a === undefined ? 1 : a; return (Math.random() - 0.5) * 2 * a; }
+  function make(fill){ var o = new Float32Array(N * 3); for (var i = 0; i < N; i++) { var p = fill(i, i >= NB); o[i*3] = p[0]; o[i*3+1] = p[1]; o[i*3+2] = p[2] || 0; } return o; }
+  function seg(ax, ay, az, bx, by, bz, j){ j = j || 0.02; var t = Math.random(); return [ax + (bx-ax)*t + rnd(j), ay + (by-ay)*t + rnd(j), az + (bz-az)*t + rnd(j)]; }
+  function ring(r, j){ j = j || 0.025; var a = Math.random() * TAU; return [Math.cos(a)*r + rnd(j), Math.sin(a)*r + rnd(j), rnd(j)]; }
+  function pill(half, y, r){ var a = Math.random()*TAU, u = rnd(1), s = Math.sqrt(1-u*u), d = r*(0.72 + 0.28*Math.random()); return [rnd(half - r) + Math.cos(a)*s*d, y + Math.sin(a)*s*d, u*d]; }
+
+  function pillAt(cx0, half, y, r){ var p = pill(half, y, r); p[0] += cx0; return p; }
+  var BARS = [[-1.25,0.7],[-0.75,1.0],[-0.25,0.85],[0.25,1.3],[0.75,1.55],[1.25,1.95]];
+  var shapes = [
+    // 0 the KaiERP mark: long navy bar, long blue bar, short navy bar
+    make(function(i, blue){ return blue ? pill(1.32, 0, 0.3) : (i % 3 ? pill(1.32, -0.92, 0.3) : pillAt(-0.46, 0.86, 0.92, 0.3)); }),
+    // 1 accounts and VAT: three sheets, the front one with a header and a total
+    make(function(i, blue){
+      if (blue) return i % 3 ? seg(0.1,0.72,-0.4,0.62,0.72,-0.4,0.035) : seg(-0.62,-0.78,-0.4,-0.2,-0.78,-0.4,0.035);
+      var k = i % 3, z = -0.4 + k*0.4, ox = k*0.16, oy = -k*0.13, w = 0.8, h = 1.05, e = Math.random()*4|0;
+      if (i % 5 < 3) return e === 0 ? seg(ox-w,oy-h,z,ox+w,oy-h,z,0.008) : e === 1 ? seg(ox-w,oy+h,z,ox+w,oy+h,z,0.008) : e === 2 ? seg(ox-w,oy-h,z,ox-w,oy+h,z,0.008) : seg(ox+w,oy-h,z,ox+w,oy+h,z,0.008);
+      var row = -0.42 + (Math.random()*5|0)*0.21;
+      return seg(ox-0.62, oy+row, z, ox+0.62, oy+row, z, 0.008);
+    }),
+    // 2 payroll: a clock face (hands set to Suva time below)
+    make(function(i, blue){
+      if (blue) return i % 5 < 2 ? seg(0,0,0,-0.52,-0.3,0,0.03) : seg(0,0,0,0.8,-0.47,0,0.025);
+      if (i % 5 < 3) return ring(1.3);
+      var h = (Math.random()*12|0)/12*TAU, c = Math.cos(h), s = Math.sin(h), big = Math.round(h/TAU*12) % 3 === 0;
+      return seg(c*(big?0.92:1.05), s*(big?0.92:1.05), 0, c*1.17, s*1.17, 0, 0.018);
+    }),
+    // 3 stock and sales: a bar chart rising, the trend line in blue
+    make(function(i, blue){
+      if (blue) {
+        if (i % 4 === 0) { var v = BARS[Math.random()*BARS.length|0], a = Math.random()*TAU, q = Math.sqrt(Math.random())*0.07; return [v[0] + Math.cos(a)*q, 1.0 - v[1] - 0.28 + Math.sin(a)*q, rnd(0.02)]; }
+        var k = Math.random()*(BARS.length - 1)|0, A = BARS[k], B = BARS[k+1];
+        return seg(A[0], 1.0 - A[1] - 0.28, 0, B[0], 1.0 - B[1] - 0.28, 0, 0.025);
+      }
+      var b = BARS[Math.random()*BARS.length|0], w = 0.17, top = 1.0 - b[1], zz = (Math.random() < 0.5 ? -1 : 1)*0.15;
+      if (i % 5 < 3) { var e2 = Math.random()*4|0; return e2 === 0 ? seg(b[0]-w,top,zz,b[0]+w,top,zz,0.008) : e2 === 1 ? seg(b[0]-w,top,zz,b[0]-w,1.0,zz,0.008) : e2 === 2 ? seg(b[0]+w,top,zz,b[0]+w,1.0,zz,0.008) : seg(b[0]-w,top,-0.15,b[0]-w,top,0.15,0.008); }
+      return [b[0] + rnd(w), top + Math.random()*b[1], rnd(0.15)];
+    }),
+    // 4 the Fiji group from above: the two main islands, outer chains in blue
+    (function(){
+      var isl = [[-0.7,0.25,0.74,0.5,0.1,50],[0.52,-0.62,0.7,0.17,-0.5,24],[1.2,-0.32,0.09,0.25,0.5,4],[-0.35,1.1,0.3,0.06,-0.35,5],[0.12,0.3,0.07,0.05,0,2],[-0.08,-0.1,0.05,0.08,0,2]];
+      var total = isl.reduce(function(n, v){ return n + v[5]; }, 0), dots = [];
+      for (var k = 0; k < 11; k++) dots.push([1.45 + 0.16*Math.sin(k*1.7), -0.45 + k*0.16]);
+      for (var k2 = 0; k2 < 7; k2++) dots.push([-1.5 + k2*0.055, -0.1 - k2*0.11]);
+      return make(function(i, blue){
+        if (blue) { var d = dots[Math.random()*dots.length|0], a = Math.random()*TAU, q = Math.sqrt(Math.random())*0.04; return [d[0] + Math.cos(a)*q, d[1] + Math.sin(a)*q, rnd(0.01)]; }
+        var pick = Math.random()*total, v = isl[0];
+        for (var c = 0; c < isl.length; c++) { if ((pick -= isl[c][5]) < 0) { v = isl[c]; break; } }
+        var a2 = Math.random()*TAU, r = (Math.random() < 0.3 ? 1 : Math.sqrt(Math.random())) * (1 + 0.09*Math.sin(3*a2 + v[0]*9) + 0.05*Math.sin(7*a2));
+        var x = Math.cos(a2)*r*v[2], y = Math.sin(a2)*r*v[3], cc = Math.cos(v[4]), nn = Math.sin(v[4]);
+        return [v[0] + x*cc - y*nn, v[1] + x*nn + y*cc, rnd(0.015)];
+      });
+    })()
+  ];
+  var S = shapes.length;
+
+  var pos = new Float32Array(shapes[0]), from = new Float32Array(N*3), dur = new Float32Array(N), lag = new Float32Array(N), bow = new Float32Array(N*3);
+  var ox = new Float32Array(N), oy = new Float32Array(N), rnd3 = new Float32Array(N*3), handT = new Float32Array(N), bucket = new Uint8Array(N), order = new Uint32Array(N);
+  var ov = null, burst = 0, mx = -1e9, my = -1e9;
+  function inOut(x){ return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
+  // light page: the main points are navy shades, the important ones are KaiTech blue
+  var palette = ["#0B1A4A", "#13245E", "#1D3274", "#0A63FF", "#0057F0", "#1450D6", "#2A78FF"];
+  for (var i = 0; i < N; i++) {
+    bucket[i] = i >= NB ? 3 + (Math.random()*4|0) : (Math.random()*3|0); order[i] = i;
+    var b = Math.random()*TAU, v = rnd(1), w = Math.sqrt(1 - v*v); rnd3[i*3] = Math.cos(b)*w; rnd3[i*3+1] = v; rnd3[i*3+2] = Math.sin(b)*w; handT[i] = Math.random();
+    dur[i] = 0.85 + Math.random()*0.75; lag[i] = Math.random()*0.22;
+    var a = Math.random()*TAU, u = rnd(1), q = Math.sqrt(1 - u*u); bow[i*3] = Math.cos(a)*q*0.6; bow[i*3+1] = u*0.6; bow[i*3+2] = (Math.sin(a)*q + (i % 2 ? 1 : -1))*0.7;
+  }
+  Array.prototype.sort.call(order, function(p, q){ return bucket[p] - bucket[q]; });
+
+  /* the clock shows the real time in Suva */
+  function fijiNow(){ try { var p = new Intl.DateTimeFormat("en-GB", {timeZone:"Pacific/Fiji", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date()); return {h: +p.find(function(x){ return x.type === "hour"; }).value % 24, m: +p.find(function(x){ return x.type === "minute"; }).value}; } catch (e) { var d = new Date(); return {h:d.getHours(), m:d.getMinutes()}; } }
+  function setClock(){
+    var t = fijiNow(), clock = shapes[2], hourA = ((t.h % 12) + t.m/60)/12*TAU, minA = t.m/60*TAU;
+    for (var i = NB; i < N; i++) { var hour = i % 5 < 2, a = hour ? hourA : minA, len = hour ? 0.6 : 0.95, tt = handT[i]; clock[i*3] = Math.sin(a)*len*tt + rnd(0.028); clock[i*3+1] = -Math.cos(a)*len*tt + rnd(0.028); clock[i*3+2] = rnd(0.028); }
+    var el = document.getElementById("suvaNow"); if (el) el.textContent = "The clock is set to Suva time: " + ((t.h % 12) || 12) + ":" + String(t.m).padStart(2, "0") + (t.h < 12 ? " am" : " pm") + " right now.";
+  }
+  setClock(); setInterval(setClock, 20000);
+
+  function release(t){ if (ov && !ov.back) { ov.back = t; from.set(pos); } }
+
+  /* view */
+  var W = 0, H = 0, dpr = 1, stride = 1, slow = 0, lastT = 0, yaw = 0, pitch = 0, uy = 0, up = 0, vy = 0, vp = 0, px = 0, py = 0, drag = null, smoothSU = 0, visible = true;
+  function resize(){ dpr = Math.min(devicePixelRatio || 1, (cv.clientWidth < 720 || LOW) ? 1.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; }
+  if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv); resize();
+  if ("IntersectionObserver" in window) new IntersectionObserver(function(es){ visible = es[0].isIntersecting; }).observe(section);
+
+  function targetSU(){ var r = section.getBoundingClientRect(), total = section.offsetHeight - innerHeight; return Math.max(0, Math.min(1, -r.top/total)) * (S - 1); }
+
+  /* text steps, counter and dots */
+  var steps = Array.prototype.slice.call(section.querySelectorAll(".mstep")), dots = Array.prototype.slice.call(document.querySelectorAll("#mDots button")), num = document.getElementById("mNum"), cur = 0;
+  function setStep(k){ if (k === cur) return; cur = k; steps.forEach(function(s, i){ s.classList.toggle("on", i === k); }); dots.forEach(function(d, i){ d.classList.toggle("on", i === k); }); if (num) num.textContent = "0" + (k + 1); }
+  function gotoStep(k){ var total = section.offsetHeight - innerHeight; window.scrollTo({top: section.offsetTop + total * k/(S - 1) + 2, behavior: reduced ? "auto" : "smooth"}); }
+  dots.forEach(function(d){ d.addEventListener("click", function(){ gotoStep(+d.getAttribute("data-i")); }); });
+  var ids = steps.map(function(s){ return s.id || ""; });
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+    var id = a.getAttribute("href").slice(1), k = ids.indexOf(id);
+    if (id && k > -1) { e.preventDefault(); gotoStep(k); }
+    else if (id === "top") { e.preventDefault(); gotoStep(0); }
+  }, true);
+  if (location.hash) { var k0 = ids.indexOf(location.hash.slice(1)); if (k0 > 0) setTimeout(function(){ gotoStep(k0); }, 60); }
+
+  function frame(now){
+    requestAnimationFrame(frame);
+    if (!visible && !reduced) return;
+    var t = now/1000, narrow = W < 720, last = S - 1;
+    var tgt = targetSU(); smoothSU += (tgt - smoothSU) * (reduced ? 1 : 0.16);
+    setStep(Math.round(tgt));
+    var su = Math.max(0, Math.min(last, smoothSU)), si = Math.min(last - 1, Math.floor(su)), f = su - si;
+    var A = shapes[si], B = shapes[si + 1], held = ov && !ov.back;
+    if (!drag) { uy += vy; up += vp; vy *= 0.94; vp *= 0.94; uy *= 0.985; up *= 0.97; }
+    var sway = reduced ? 0 : Math.sin(t*0.42) * 0.4 * (held ? 0.35 : 1);
+    var ground = false;
+    var ty = uy + sway + px*0.3, tp = Math.max(-1.1, Math.min(1.1, up + py*0.22 + (ground ? 0.5 : 0)));
+    if (!drag) { yaw += (ty - yaw)*0.12; pitch += (tp - pitch)*0.12; }
+    if (ov && !ov.back && t > ov.until) release(t);
+    if (ov && ov.back && t - ov.back > 1.7) ov = null;
+    burst *= reduced ? 0 : 0.93;
+    var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
+    var cx = W * (narrow ? 0.5 : 0.7), cyy = H * (narrow ? 0.28 : 0.47);
+    var scale = Math.min(W/(narrow ? 3.5 : 6.4), H/(narrow ? 6.6 : 4.1)) * dpr, base = dpr * (narrow ? 1.9 : 2.1);
+    var rect = cv.getBoundingClientRect(), pmx = (mx - rect.left)*dpr, pmy = (my - rect.top)*dpr, R = (narrow ? 70 : 120)*dpr;
+    if (lastT) { var dt = now - lastT; slow = dt > 28 && dt < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && stride === 1) stride = 2; }
+    lastT = now;
+    ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height);
+    var lastB = -1;
+    for (var o = 0; o < N; o++) {
+      var i = order[o], j = i*3;
+      var k = reduced ? (f > 0.5 ? 1 : 0) : inOut(Math.min(1, Math.max(0, (f - 0.1 - lag[i]*2.6)/0.24)));
+      var dx = B[j]-A[j], dy = B[j+1]-A[j+1], dz = B[j+2]-A[j+2];
+      var arc = Math.sin(Math.PI*k) * Math.sqrt(dx*dx + dy*dy + dz*dz) * 0.18;
+      var x = A[j] + dx*k + bow[j]*arc, y = A[j+1] + dy*k + bow[j+1]*arc, z = A[j+2] + dz*k + bow[j+2]*arc;
+      if (ov) {
+        var tg = ov.back ? null : ov.shape, q = reduced ? 1 : inOut(Math.min(1, Math.max(0, (t - (ov.back || ov.t0) - lag[i])/dur[i])));
+        var ex = tg ? tg[j] : x, ey = tg ? tg[j+1] : y, ez = tg ? tg[j+2] : z, ax = from[j], ay = from[j+1], az = from[j+2];
+        var bend = Math.sin(Math.PI*q) * 0.25 * Math.hypot(ex-ax, ey-ay, ez-az);
+        x = ax + (ex-ax)*q + bow[j]*bend; y = ay + (ey-ay)*q + bow[j+1]*bend; z = az + (ez-az)*q + bow[j+2]*bend;
+      }
+      pos[j] = x; pos[j+1] = y; pos[j+2] = z;
+      var e = burst * (0.8 + lag[i]*4); x += rnd3[j]*e; y += rnd3[j+1]*e; z += rnd3[j+2]*e;
+      var x1 = x*cy + z*sy, z1 = -x*sy + z*cy, y1 = y*cp - z1*sp, z2 = y*sp + z1*cp;
+      if (stride > 1 && o % stride) continue;
+      var fz = 4/(4 + z2); if (fz <= 0) continue;
+      var X = cx*dpr + x1*scale*fz, Y = cyy*dpr + y1*scale*fz;
+      var ddx = X + ox[i] - pmx, ddy = Y + oy[i] - pmy, d2 = ddx*ddx + ddy*ddy, tx = 0, tyy = 0;
+      if (d2 < R*R && !reduced && !drag) { var d = Math.sqrt(d2) + 0.01, push = (1 - d/R) * (narrow ? 30 : 48) * dpr; tx = ddx/d*push; tyy = ddy/d*push; }
+      ox[i] += (tx - ox[i])*0.2; oy[i] += (tyy - oy[i])*0.2; X += ox[i]; Y += oy[i];
+      if (bucket[i] !== lastB) { lastB = bucket[i]; ctx.fillStyle = palette[lastB]; }
+      var blue = i >= NB;
+      ctx.globalAlpha = Math.max(0.35, Math.min(1, (blue ? 1 : 0.9) - z2*0.25));
+      var sz = base * fz * fz * (blue ? 1.45 : 1);
+      ctx.fillRect(X - sz/2, Y - sz/2, sz, sz);
+    }
+    ctx.globalAlpha = 1;
+  }
+  requestAnimationFrame(frame);
+
+  /* input: drag to turn, tap to scatter, the pointer pushes points aside */
+  var press = null;
+  cv.addEventListener("pointerdown", function(e){ drag = {x:e.clientX, y:e.clientY}; press = {x:e.clientX, y:e.clientY, t:performance.now()}; vy = vp = 0; try { cv.setPointerCapture(e.pointerId); } catch (er) {} });
+  cv.addEventListener("pointermove", function(e){ if (!drag) return; vy = (e.clientX - drag.x)*0.006; vp = (e.clientY - drag.y)*0.006; uy += vy; up += vp; drag.x = e.clientX; drag.y = e.clientY; yaw += vy; pitch = Math.max(-1.1, Math.min(1.1, pitch + vp)); });
+  function end(e){
+    drag = null;
+    if (press && e && e.type === "pointerup" && Math.hypot(e.clientX - press.x, e.clientY - press.y) < 8 && performance.now() - press.t < 350) {
+      burst = 1;
+    }
+    press = null;
+  }
+  cv.addEventListener("pointerup", end); cv.addEventListener("pointercancel", end);
+  addEventListener("pointermove", function(e){ mx = e.clientX; my = e.clientY; if (e.pointerType === "mouse") { px = e.clientX/innerWidth - 0.5; py = e.clientY/innerHeight - 0.5; } }, {passive:true});
+  addEventListener("pointerout", function(e){ if (!e.relatedTarget) { mx = my = -1e9; } });
+  addEventListener("pointerup", function(e){ if (e.pointerType !== "mouse") { mx = my = -1e9; } });
+})();
+</script>
 </body>
 </html>
