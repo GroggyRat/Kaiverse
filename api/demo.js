@@ -5,7 +5,10 @@
 // Optional, for a notification email per request, either
 //   GMAIL_USER and GMAIL_APP_PASSWORD (sends through that Gmail account), or
 //   RESEND_API_KEY, DEMO_FROM_EMAIL and DEMO_NOTIFY_EMAIL (sends through Resend).
-const PRODUCTS = ['KaiWorkforce', 'BillZilla', 'KaiInspect', 'Drivo', 'Not sure yet'];
+// Keep this list the same as the check on demo_requests.product in supabase/demo_requests.sql.
+const PRODUCTS = ['Drivo', 'A website', 'A display screen', 'An automation', 'Custom software', 'Another KaiTech app', 'KaiWorkforce', 'BillZilla', 'KaiInspect', 'Not sure yet'];
+// How each choice reads in the reply to the visitor: 'Thank you for asking about ...'
+const ABOUT = { 'A website': 'a website', 'A display screen': 'a display screen', 'An automation': 'an automation', 'Custom software': 'custom software', 'Another KaiTech app': 'our other apps', 'Not sure yet': 'KaiTech' };
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 
 // A light limit per visitor address, kept in this function instance's memory: 4 requests per 10 minutes.
@@ -70,9 +73,9 @@ module.exports = async function handler(req, res) {
 
   // The request is saved. The email is a courtesy to KaiTech, so a failure here does not fail the request.
   const mail = {
-    subject: 'Demo request: ' + row.product + ' (' + row.business + ')',
+    subject: 'Website enquiry: ' + row.product + ' (' + row.business + ')',
     text: ['Name: ' + row.name, 'Business: ' + row.business, 'Email: ' + row.email, 'Phone: ' + (row.phone || 'not given'),
-      'Product: ' + row.product, '', row.message || '(no message)', '', 'Reply to this email to answer ' + row.name + ' directly.'].join('\n'),
+      'About: ' + row.product, '', row.message || '(no message)', '', 'Reply to this email to answer ' + row.name + ' directly.'].join('\n'),
   };
   const PUBLIC_EMAIL = process.env.PUBLIC_EMAIL || 'bula@kaitechfj.com';
   const gmailUser = process.env.GMAIL_USER, gmailPass = process.env.GMAIL_APP_PASSWORD;
@@ -90,13 +93,13 @@ module.exports = async function handler(req, res) {
       const jobs = [t.sendMail({ from: 'KaiTech website <' + gmailUser + '>', to: process.env.DEMO_NOTIFY_EMAIL || gmailUser, replyTo: row.name + ' <' + row.email + '>', ...mail })];
       // A short confirmation to the visitor, so they know it arrived. Turn off with DEMO_AUTO_REPLY=off.
       if (process.env.DEMO_AUTO_REPLY !== 'off') {
-        const what = row.product === 'Not sure yet' ? 'our software' : row.product;
+        const what = ABOUT[row.product] || row.product;
         jobs.push(t.sendMail({
           // Shown as bula@kaitechfj.com once it is added under Gmail's "Send mail as"; until then Gmail sends it from gmailUser.
           from: 'KaiTech <' + PUBLIC_EMAIL + '>', to: row.name + ' <' + row.email + '>', replyTo: PUBLIC_EMAIL,
-          subject: 'Your KaiTech demo request',
-          text: ['Hi ' + row.name + ',', '', 'Thank you for asking about ' + what + '. We have your request and will be in touch to arrange a time for the demo.',
-            '', 'If anything is urgent, reply to this email or call +679 756 9670.', '', 'Kartik Nand', 'KaiTech', 'Software that keeps Fiji business moving'].join('\n'),
+          subject: 'We have your message',
+          text: ['Hi ' + row.name + ',', '', 'Thank you for asking about ' + what + '. We have your message and will reply within 24 hours.',
+            '', 'If it is urgent, reply to this email or WhatsApp +679 999 1115.', '', 'Kartik Nand', 'KaiTech', 'Software that keeps Fiji business moving'].join('\n'),
         }));
       }
       const out = await Promise.allSettled(jobs);

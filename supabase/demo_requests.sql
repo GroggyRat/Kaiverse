@@ -8,7 +8,7 @@ create table if not exists public.demo_requests (
   business    text not null check (char_length(business) between 1 and 160),
   email       text not null check (char_length(email) <= 200 and email ~ '^[^\s@]+@[^\s@]+\.[^\s@]+$'),
   phone       text not null default '' check (char_length(phone) <= 40),
-  product     text not null default 'Not sure yet' check (product in ('KaiWorkforce', 'BillZilla', 'KaiInspect', 'Drivo', 'Not sure yet')),
+  product     text not null default 'Not sure yet' check (product in ('Drivo', 'A website', 'A display screen', 'An automation', 'Custom software', 'Another KaiTech app', 'KaiWorkforce', 'BillZilla', 'KaiInspect', 'Not sure yet')),
   message     text not null default '' check (char_length(message) <= 2000),
   handled     boolean not null default false   -- tick this in the table editor once you have replied
 );

@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>KaiTech · Software that keeps Fiji business moving</title>
-<meta name="description" content="Payroll, invoicing, delivery routing and cleaning inspections, built in Suva for Fiji businesses. FNPF, PAYE, VAT, M-PAiSA and MyCash built in. Book a demo.">
+<meta name="description" content="Delivery routing, websites, display screens and automations for Fiji businesses, built in Suva. Tell us what is slowing you down and get a quote within 24 hours.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://kaitechfj.com/">
 <meta property="og:url" content="https://kaitechfj.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="KaiTech">
 <meta property="og:title" content="KaiTech · Software that keeps Fiji business moving">
-<meta property="og:description" content="BillZilla, KaiWorkforce, Drivo and KaiInspect. Business software built in Suva for the way Fiji works.">
+<meta property="og:description" content="Drivo delivery routing, websites, display screens and automations. Built in Suva for the way Fiji works.">
 <meta property="og:image" content="https://kaitechfj.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,7 +20,7 @@
 <link rel="alternate" type="text/markdown" href="/llms.txt" title="LLM-readable summary">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
-{"@type":"Organization","@id":"https://kaitechfj.com/#org","name":"KaiTech","alternateName":"KaiTech Fiji","url":"https://kaitechfj.com/","logo":"https://kaitechfj.com/assets/favicon-192.png","slogan":"Software that keeps Fiji business moving","description":"Business software built in Suva for Fiji businesses: KaiWorkforce (payroll and HR), BillZilla (invoicing), KaiInspect (cleaning inspections) and Drivo (delivery routing).","email":"bula@kaitechfj.com","telephone":["+679 999 1115","+679 756 9670"],"address":{"@type":"PostalAddress","addressLocality":"Suva","addressCountry":"FJ"},"areaServed":"FJ","sameAs":["https://www.tiktok.com/@kaitech_fj"]},
+{"@type":"Organization","@id":"https://kaitechfj.com/#org","name":"KaiTech","alternateName":"KaiTech Fiji","url":"https://kaitechfj.com/","logo":"https://kaitechfj.com/assets/favicon-192.png","slogan":"Software that keeps Fiji business moving","description":"KaiTech builds Drivo (delivery routing), websites, custom software, display screens and automations for Fiji businesses, from Suva.","email":"bula@kaitechfj.com","telephone":["+679 999 1115","+679 756 9670"],"address":{"@type":"PostalAddress","addressLocality":"Suva","addressCountry":"FJ"},"areaServed":"FJ","sameAs":["https://www.tiktok.com/@kaitech_fj"]},
 {"@type":"WebSite","@id":"https://kaitechfj.com/#site","name":"KaiTech","url":"https://kaitechfj.com/","publisher":{"@id":"https://kaitechfj.com/#org"}}
 ]}
 </script>
@@ -161,8 +161,6 @@ p{margin:0;text-wrap:pretty}
 }
 
 /* CLIENT */
-.client{padding:40px 0 0;text-align:center;color:var(--muted);font-size:15px}
-.client b{display:block;margin-top:10px;color:var(--navy);font-size:26px;letter-spacing:.2em;font-weight:700}
 
 /* SECTIONS */
 section{padding:76px 0}
@@ -559,7 +557,6 @@ footer{overflow:hidden}
 .shots figure{margin:0 auto;max-width:920px}
 .shots img{background:#EEF0F4;width:100%;height:auto;border-radius:18px;box-shadow:0 1px 0 #E6E6EB, 0 30px 70px rgba(11,26,74,.14)}
 .shots figcaption{color:var(--muted);font-size:14px;margin-top:14px}
-.client-logo{display:block;margin:14px auto 0;height:46px;width:auto}
 .portrait img{background:#E8ECF5;width:100%;height:100%;object-fit:cover;display:block}
 
 
@@ -618,8 +615,96 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
 @keyframes doneIn{from{opacity:0;transform:translateY(10px) scale(.98)}}
 .copy-mail.ok{background:#E3F6EE;color:var(--good)}
 
+/* ===== What we do: Drivo, real work, screens, automations ===== */
+.fc-word{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;font-size:max(22px,16cqw);letter-spacing:-.03em}
+.drv .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.drv h2,.scr h2{font-size:clamp(34px,4.4vw,54px);line-height:1.06;letter-spacing:-.035em;font-weight:700}
+.drv .ctas,.scr .ctas{justify-content:flex-start;margin-top:30px}
+.drv-steps{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:18px;color:var(--muted);font-size:17px;line-height:1.45;max-width:46ch}
+.drv-steps b{display:block;color:var(--text);font-size:19px;letter-spacing:-.015em}
+.drv-shots{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.drv-shots img{width:100%;height:auto;border-radius:24px;border:1px solid var(--line);box-shadow:0 24px 60px rgba(11,26,74,.12)}
+.drv-shots img+img{margin-top:56px}
+a.site{color:inherit;text-decoration:none;display:block}
+.w-pic{aspect-ratio:4/3;overflow:hidden;display:grid;place-items:center;position:relative}
+.w-pic img{width:100%;height:100%;object-fit:cover;object-position:22% 50%}
+.w-pic p{font-size:clamp(26px,2.7vw,36px);font-weight:700;letter-spacing:-.035em;line-height:1.08;text-align:center}
+.w-temple{background:#7A1420;color:#FFD98A}
+.w-van{background:var(--navy);color:#fff;align-content:center;gap:16px}
+.w-ring{width:76px;height:76px}
+.w-go{display:block;color:var(--blue);margin-top:6px}
+.scr .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:72px;align-items:center}
+.scr-tv{display:grid;justify-items:center}
+.tv{container-type:inline-size;width:min(320px,74vw);aspect-ratio:9/15.5;border:10px solid #16171B;border-radius:16px;display:grid;align-content:center;justify-items:center;text-align:center;box-shadow:0 34px 70px rgba(11,26,74,.24);transition:background .35s,color .35s;overflow:hidden}
+.tv small{font-size:7cqw;font-weight:600;max-width:15em;line-height:1.25}
+.tv b{font-size:19cqw;line-height:1.02;letter-spacing:-.04em;margin:5cqw 4cqw;max-width:92cqw;overflow-wrap:anywhere;text-wrap:balance}
+.tv span{font-size:6.4cqw;max-width:14em;line-height:1.3}
+.tv.shop{background:#0A63FF;color:#fff}
+.tv.food{background:#14532D;color:#FFF3C4}
+.tv.wed{background:#F8D7DA;color:#6B1230}
+.tv.wed b{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;letter-spacing:-.02em}
+.tv-foot{width:120px;height:44px;background:linear-gradient(#16171B,#16171B) 50% 0/22px 34px no-repeat,linear-gradient(#16171B,#16171B) 50% 100%/120px 10px no-repeat}
+.scr-lead{color:var(--muted);font-size:20px;margin-top:10px}
+.scr-in{display:grid;gap:6px;margin-top:22px;font-size:14px;color:var(--muted);max-width:420px}
+.scr-in input{font:400 18px var(--font);color:var(--text);background:#fff;border:1px solid #B9B9C0;border-radius:12px;padding:14px;width:100%}
+.scr-in input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 4px rgba(10,99,255,.12)}
+.scr-tabs{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.scr-tabs button{font:500 15px var(--font);color:var(--text);background:#fff;border:1px solid #D2D2D7;border-radius:99px;padding:10px 16px;min-height:44px;cursor:pointer}
+.scr-tabs button[aria-pressed="true"]{background:var(--text);border-color:var(--text);color:#fff}
+.scr-slots{max-width:520px;margin-top:26px}
+.jobs{list-style:none;margin:0 auto;padding:0;max-width:900px}
+.jobs li{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:22px 0;border-top:1px solid #D9D9DE;align-items:baseline}
+.jobs li:last-child{border-bottom:1px solid #D9D9DE}
+.jobs s{color:var(--muted);font-size:18px;text-decoration-color:#B42318;text-decoration-thickness:2px}
+.jobs b{font-size:21px;letter-spacing:-.02em;line-height:1.25}
+.auto .ctas{margin-top:36px}
+.also{padding:52px 0}
+.also h2{font-size:22px;letter-spacing:-.02em}
+.also ul{list-style:none;margin:14px 0 18px;padding:0}
+.also li{display:grid;grid-template-columns:160px 1fr;gap:16px;padding:12px 0;border-top:1px solid var(--line);font-size:16px;scroll-margin-top:90px}
+.also li span{color:var(--muted)}
+.wa-alt{text-align:center;color:var(--muted);font-size:15px}
+.wa-alt a{color:var(--blue);display:inline-block;padding:10px 4px}
+@media (max-width:820px){
+  .drv .wrap,.scr .wrap{grid-template-columns:1fr;gap:40px}
+  .scr .wrap{gap:28px}
+  .tv{width:min(210px,56vw)}
+  .jobs li{grid-template-columns:1fr;gap:6px;padding:18px 0}
+  .also li{grid-template-columns:1fr;gap:2px}
+}
+
+/* ===== Christmas glow (switches itself off after 1 January, Suva time) =====
+   On only while <html> has the class "xmas"; set by the small script below. */
+.xmas .morph{--text:#fff;--muted:#B7C3EA;--navy:#fff;--blue:#FFCB6B;--line:rgba(255,255,255,.16);color:#fff;background:#071238}
+.xmas .morph-stick{background:radial-gradient(90% 60% at 70% 48%, #1B2C74 0%, #0D1B50 45%, #071238 100%)}
+.xmas .morph .btn-blue{background:#fff;color:#0B1A4A}
+.xmas .morph .btn-blue:hover{background:#FFE9BF}
+.xmas .nav{background:rgba(255,255,255,.95)}
+.xmas .night{display:none}
+.xmas .mstep h1{font-size:clamp(40px,4.6vw,64px)}
+.xmas .mstep h1 .w{animation-delay:calc(1.5s + var(--i)*50ms)}
+.xmas .mstep[data-step="0"] .sub{display:none}
+.xmas .mstep[data-step="0"] .ctas{animation-delay:1.9s}
+.xmas .mnav{bottom:34px}
+.xmas .mdots button::after{background:#7385BF}
+@media (max-width:820px){.xmas .mnav{bottom:30px}.xmas .mstep{bottom:76px}.xmas .mstep h1{font-size:30px;line-height:1.06}}
+
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}.pre{transform:none !important}}
 </style>
+<script>
+/* Christmas and New Year opening, all in Suva time (UTC+12):
+   24 Dec 2026: Christmas tree. 31 Dec from midday: countdown. 1 Jan 2027: Happy New Year Viti. 2 Jan: the normal site.
+   To see one early, add #christmas, #countdown, #midnight (the last 15 seconds) or #newyear to the address. */
+(function(){
+  var MIDNIGHT = Date.UTC(2026, 11, 31, 12), HOUR = 3600000, h = location.hash, at = /christmas/.test(h) ? -100*HOUR : /countdown/.test(h) ? -9*HOUR - 41*60000 : /midnight/.test(h) ? -15000 : /newyear/.test(h) ? HOUR : null;
+  var shift = at === null ? 0 : MIDNIGHT + at - Date.now();
+  window.KaiSeason = {
+    left: function(){ return Math.ceil((MIDNIGHT - Date.now() - shift)/1000); },   // seconds to midnight in Suva
+    mode: function(){ var n = Date.now() + shift - MIDNIGHT; return n < -192*HOUR || n >= 24*HOUR ? "" : n < -12*HOUR ? "tree" : n < 0 ? "count" : "new"; }
+  };
+  if (KaiSeason.mode()) document.documentElement.classList.add("xmas");
+})();
+</script>
 </head>
 <body>
 <div class="progress" id="prog" aria-hidden="true"></div>
@@ -628,11 +713,12 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   <div class="wrap">
     <button class="logo" id="logo" aria-label="KaiTech, back to top"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/><rect x="8" y="12.2" width="14" height="5.6" rx="2.8" fill="#0A63FF"/><rect x="2" y="20.4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/></svg><b>Kai<span>Tech</span></b></button>
     <div class="nav-links" id="navLinks">
-      <a href="#products">Products</a>
+      <a href="#products">Drivo</a>
       <a href="#websites">Websites</a>
+      <a href="#screens">Screens</a>
+      <a href="#automations">Automations</a>
       <a href="#about">About</a>
-      <a href="#faq">FAQ</a>
-      <a class="btn btn-blue" href="#contact">Book a demo</a>
+      <a class="btn btn-blue" href="#contact">Get in touch</a>
     </div>
     <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect class="b1" x="2" y="4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/><rect class="b2" x="8" y="12.2" width="14" height="5.6" rx="2.8" fill="#0A63FF"/><rect class="b3" x="2" y="20.4" width="26" height="5.6" rx="2.8" fill="#0B1A4A"/></svg></button>
   </div>
@@ -640,79 +726,74 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
 
 <div class="night" id="night" hidden><span id="nightMsg"></span><button type="button" id="nightX" aria-label="Close">&times;</button></div>
 <main>
-<section class="morph" id="top" aria-label="KaiTech and its four products">
+<section class="morph" id="top" aria-label="What KaiTech does">
   <div class="morph-stick">
-    <canvas id="morphCv" aria-label="A 3D cloud of points that changes shape as you scroll: the KaiTech logo, a clock, invoices, a pass mark, a delivery route and the islands of Fiji. Drag to turn it, tap to scatter it."></canvas>
+    <canvas id="morphCv" aria-label="A 3D cloud of points that changes shape as you scroll: the KaiTech logo, a delivery route, a website, a display screen, a clock and the islands of Fiji. Drag to turn it, tap to scatter it."></canvas>
     <div class="wrap mtext">
       <article class="mstep on" data-step="0">
         <span class="eyebrow">KaiTech &middot; Suva, Fiji</span>
         <h1 id="heroH"><span class="w" style="--i:0">Software</span> <span class="w" style="--i:1">that</span> <span class="w" style="--i:2">keeps</span> <span class="w" style="--i:3">Fiji</span> <span class="w" style="--i:4">business</span> <span class="w" style="--i:5"><span class="move grad" id="moveWord">moving.</span></span></h1>
-        <p class="sub">Four live products for paying people, sending invoices, checking the work and getting deliveries out.</p>
-        <div class="ctas"><a class="btn btn-blue" href="#contact">Book a demo</a><a class="lnk" href="#kaiworkforce">Scroll to explore</a></div>
+        <p class="sub">Delivery routing, websites, display screens, and the boring jobs done for you.</p>
+        <div class="ctas"><a class="btn btn-blue" href="#contact">Get in touch</a><a class="lnk" href="https://wa.me/6799991115?text=Bula%20KaiTech%2C%20" target="_blank" rel="noopener">WhatsApp us</a></div>
       </article>
-      <article class="mstep" data-step="1" id="kaiworkforce">
-        <span class="eyebrow">Product 1 of 4 &middot; Payroll and HR</span>
-        <h2>KaiWorkforce</h2>
-        <p class="hook">FNPF and PAYE, done for you.</p>
-        <p class="mbody">Payroll and HR for staffing agencies. Staff clock in at their work site, and payslips go out by email.</p>
-        <dl class="slots"><div><dt>Payroll</dt><dd>FNPF &middot; PAYE &middot; payslips</dd></div><div><dt>Attendance</dt><dd>Clock-in by work site</dd></div><div><dt>People</dt><dd>Leave &middot; timesheets &middot; org chart</dd></div></dl>
-        <p class="note" id="suvaNow">The clock shows the time in Suva right now.</p>
-        <div class="ctas"><a class="btn btn-blue" href="#contact">Book a demo</a></div>
-      </article>
-      <article class="mstep" data-step="2" id="billzilla">
-        <span class="eyebrow">Product 2 of 4 &middot; Invoicing</span>
-        <h2>BillZilla</h2>
-        <p class="hook">Invoices with zero gaps.</p>
-        <p class="mbody">Quotes become invoices with gap-free numbers, stock moves when you finalise, and customers get statements and reminders.</p>
-        <dl class="slots"><div><dt>Documents</dt><dd>Quotes &middot; invoices &middot; credit notes</dd></div><div><dt>Payments</dt><dd>Bank &middot; cash &middot; M-PAiSA &middot; MyCash</dd></div><div><dt>Currency</dt><dd>FJD or the customer's own</dd></div></dl>
-        <div class="ctas"><a class="btn btn-blue" href="#contact">Book a demo</a><a class="lnk" href="#screens">See real screens</a></div>
-      </article>
-      <article class="mstep" data-step="3" id="kaiinspect">
-        <span class="eyebrow">Product 3 of 4 &middot; Quality control</span>
-        <h2>KaiInspect</h2>
-        <p class="hook">Photo, or it didn't happen.</p>
-        <p class="mbody">Cleaning quality control. An auditor marks each room Pass or Fail, every Fail needs a photo, and the cleaner sends back a photo of the fix.</p>
-        <dl class="slots"><div><dt>Inspect</dt><dd>Saves with no signal</dd></div><div><dt>Fix</dt><dd>WhatsApp link, no account</dd></div><div><dt>Report</dt><dd>Customer and internal</dd></div></dl>
-        <div class="ctas"><a class="btn btn-blue" href="#contact">Book a demo</a></div>
-      </article>
-      <article class="mstep" data-step="4" id="drivo">
-        <span class="eyebrow">Product 4 of 4 &middot; Delivery</span>
+      <article class="mstep" data-step="1" id="drivo">
+        <span class="eyebrow">Delivery</span>
         <h2>Drivo</h2>
         <p class="hook">Invoices in. Routes out.</p>
-        <p class="mbody">Dispatchers plan routes from confirmed invoices, drivers navigate in the app, and every vehicle shows live.</p>
-        <dl class="slots"><div><dt>Routes</dt><dd>From confirmed invoices</dd></div><div><dt>Drivers</dt><dd>Navigation &middot; proof of delivery</dd></div><div><dt>Maps</dt><dd>Fiji's own roads, no map fees</dd></div></dl>
-        <div class="ctas"><a class="btn btn-blue" href="#contact">Book a demo</a><a class="lnk" href="#screens">See real screens</a></div>
+        <p class="mbody">Pick the invoices, choose a route, hand it to a driver. You see every vehicle live while they are out.</p>
+        <dl class="slots"><div><dt>Invoices</dt><dd>From Xero or BillZilla</dd></div><div><dt>Drivers</dt><dd>Navigation &middot; proof of delivery</dd></div><div><dt>Maps</dt><dd>Fiji's own roads, no map fees</dd></div></dl>
+        <div class="ctas"><a class="btn btn-blue" href="#contact" data-topic="Drivo">Get in touch</a><a class="lnk" href="#products">See real screens</a></div>
+      </article>
+      <article class="mstep" data-step="2" id="build">
+        <span class="eyebrow">Websites and custom software</span>
+        <h2>Websites</h2>
+        <p class="hook">Yours, not a template.</p>
+        <p class="mbody">A website people remember, or the tool your staff keep wishing existed. Your domain is registered in your name.</p>
+        <dl class="slots"><div><dt>Websites</dt><dd>Fast on every phone</dd></div><div><dt>Software</dt><dd>Ordering portals &middot; staff tools</dd></div><div><dt>Systems</dt><dd>Records moved, apps connected</dd></div></dl>
+        <div class="ctas"><a class="btn btn-blue" href="#contact" data-topic="A website">Get in touch</a><a class="lnk" href="#websites">See real work</a></div>
+      </article>
+      <article class="mstep" data-step="3" id="displays">
+        <span class="eyebrow">Display screens</span>
+        <h2>Screens</h2>
+        <p class="hook">It says bula before you do.</p>
+        <p class="mbody">For the shop counter, the restaurant wall or the wedding entrance. We supply the screen, or design what plays on yours.</p>
+        <dl class="slots"><div><dt>Buy</dt><dd>Set up by us</dd></div><div><dt>Hire</dt><dd>Weddings and events</dd></div><div><dt>Design</dt><dd>For a screen you already have</dd></div></dl>
+        <div class="ctas"><a class="btn btn-blue" href="#contact" data-topic="A display screen">Get in touch</a><a class="lnk" href="#screens">Try one</a></div>
+      </article>
+      <article class="mstep" data-step="4" id="boring">
+        <span class="eyebrow">Automations</span>
+        <h2>Automations</h2>
+        <p class="hook">Tell us the job you hate doing.</p>
+        <p class="mbody">We'll make it do itself: the retyping, the chasing, the report somebody stays back to finish.</p>
+        
+        <p class="note" id="suvaNow">The clock shows the time in Suva right now.</p>
+        <div class="ctas"><a class="btn btn-blue" href="#contact" data-topic="An automation">Get in touch</a><a class="lnk" href="#automations">What that looks like</a></div>
       </article>
       <article class="mstep" data-step="5">
         <span class="eyebrow">Made in Fiji</span>
         <h2>Built here.<br>Not adapted for here.</h2>
-        <p class="mbody">KaiTech exists to give Fiji businesses software they can afford, built around how work is done here instead of adapted from somewhere else.</p>
-        <div class="ctas"><a class="btn btn-blue" href="#contact">Book a demo</a><a class="lnk" href="#about">Our story</a></div>
+        <p class="mbody">KaiTech is in Suva. The person you message is the person who builds it.</p>
+        <div class="ctas"><a class="btn btn-blue" href="#contact">Get in touch</a><a class="lnk" href="#about">Our story</a></div>
       </article>
     </div>
-    <div class="mnav" aria-label="Jump to a product">
+    <div class="mnav" aria-label="Jump to a section">
       <span class="mcount"><b id="mNum">01</b> / 06</span>
-      <div class="mdots" id="mDots"><button type="button" data-i="0" aria-label="KaiTech" class="on"></button><button type="button" data-i="1" aria-label="KaiWorkforce"></button><button type="button" data-i="2" aria-label="BillZilla"></button><button type="button" data-i="3" aria-label="KaiInspect"></button><button type="button" data-i="4" aria-label="Drivo"></button><button type="button" data-i="5" aria-label="Made in Fiji"></button></div>
+      <div class="mdots" id="mDots"><button type="button" data-i="0" aria-label="KaiTech" class="on"></button><button type="button" data-i="1" aria-label="Drivo"></button><button type="button" data-i="2" aria-label="Websites"></button><button type="button" data-i="3" aria-label="Screens"></button><button type="button" data-i="4" aria-label="Automations"></button><button type="button" data-i="5" aria-label="Made in Fiji"></button></div>
       <span class="mhint">Drag to turn &middot; tap to scatter &middot; scroll to morph</span>
     </div>
   </div>
 </section>
 
-<div class="client"><div class="wrap">Running every day at<img src="assets/clients/nafco-navy.png" alt="NAFCO" class="client-logo" width="180" height="53"></div></div>
-
-<section class="real" id="screens" aria-label="Real KaiTech screens">
+<section class="real" id="real" aria-label="Real KaiTech work">
   <div class="wrap center">
     <div class="head" data-reveal>
-      <h2>This is what you'd be using.</h2>
-      <p>BillZilla on the laptop, Drivo on the phone. Real screens, sample data.</p>
+      <h2>Both of these are real.</h2>
+      <p>The website we built for Shakti in Samabula, and Drivo planning a delivery run.</p>
     </div>
-    <div class="stage" aria-label="BillZilla dashboard on a laptop and Drivo route planning on a phone">
+    <div class="stage" aria-label="Shakti's website on a laptop and Drivo on a phone">
       <div class="laptop">
         <div class="lid">
-          <div class="screen shot">
-            <img src="assets/screens/billzilla-dashboard.webp" alt="BillZilla dashboard showing outstanding, overdue and collected amounts in FJD" width="1440" height="900" loading="lazy">
-            <div class="notif" id="notif" aria-hidden="true"><i id="notifDot"></i><span><b id="notifTitle">Payment received</b><small id="notifText">Coral Coast Resort Kitchen &middot; FJD 483.95</small></span></div>
-          </div>
+          <div class="screen shot"><img src="assets/work/shakti-website.webp" alt="Shakti Veg. Restaurant's website: arched photos of the dining room, a dosa and filter coffee" width="1374" height="859" loading="lazy"></div>
         </div>
         <div class="base"></div>
       </div>
@@ -720,38 +801,23 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
         <div class="phone-screen"><img src="assets/screens/drivo-plan.webp" alt="Drivo planning a delivery route from invoices" width="780" height="1328" loading="lazy"></div>
       </div>
     </div>
-    <div class="shots">
-      <figure data-reveal><img src="assets/screens/billzilla-invoice.webp" alt="A BillZilla invoice with payments, a credit note and reminders" width="1440" height="900" loading="lazy"><figcaption>BillZilla: an invoice with its payments, credit note and reminders.</figcaption></figure>
-    </div>
   </div>
 </section>
 
 <section class="stmt" id="stmt" aria-label="Why KaiTech">
   <div class="stmt-stick">
-    <p class="stmt-text wrap" id="stmtText">Most business software is built for somewhere else. KaiTech is built right here in Suva. VAT on every invoice. FNPF on every payslip. Routes that know Fiji roads. And a price a Fiji business can afford.</p>
+    <p class="stmt-text wrap" id="stmtText">Most business software is built for somewhere else. KaiTech is built right here in Suva. Routes that know Fiji roads. Websites that open fast on a phone. And when you message us, you get the person who builds it.</p>
   </div>
 </section>
 
-<!-- PRODUCTS -->
-<section class="fan" id="products" aria-label="The four KaiTech apps">
+<!-- WHAT WE DO -->
+<section class="fan" aria-label="The four things KaiTech does">
   <div class="fan-stick">
     <div class="head fan-head">
-      <h2>Pay people. Send invoices.<br><span class="grad">Check the work. Deliver.</span></h2>
-      <p>Take the one you need. Each works on its own, and they connect when you run more than one.</p>
+      <h2>Which one is<br><span class="grad">costing you time?</span></h2>
+      <p>Start there. The rest can wait.</p>
     </div>
     <div class="fan-stage" id="fanStage">
-      <div class="fcard blue">
-        <div class="fc-top"><i>B</i>BillZilla</div>
-        <div class="fc-big"><span>FJD</span> 813.76</div>
-        <div class="fc-sub">INV-001030 &middot; Coral Coast Resort Kitchen</div>
-        <div class="fc-pill">Part paid</div>
-      </div>
-      <div class="fcard">
-        <div class="fc-top"><i>K</i>KaiWorkforce</div>
-        <div class="fc-big">14<span>/16</span></div>
-        <div class="fc-sub">Clocked in at Walu Bay</div>
-        <div class="fc-pill ok">On site</div>
-      </div>
       <div class="fcard navy">
         <div class="fc-top"><i>D</i>Drivo</div>
         <svg viewBox="0 0 160 70" class="fc-route" aria-hidden="true"><path d="M8 58 C 40 58, 44 22, 76 28 S 120 8, 152 40" stroke="#7FB0FF" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="8" cy="58" r="6" fill="#fff"/><circle cx="76" cy="28" r="5" fill="#4ADE9B"/><circle cx="152" cy="40" r="5" fill="#7FB0FF"/></svg>
@@ -759,143 +825,67 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
         <div class="fc-pill">On the road</div>
       </div>
       <div class="fcard">
-        <div class="fc-top"><i>I</i>KaiInspect</div>
-        <div class="fc-big">24<span>/25</span></div>
-        <div class="fc-sub">Level 2 &middot; items passed</div>
-        <div class="fc-pill">1 Fail, photo attached</div>
+        <div class="fc-top"><i>W</i>Website</div>
+        <div class="fc-big fc-word">Vanakkam.</div>
+        <div class="fc-sub">shakti.com.fj</div>
+        <div class="fc-pill ok">Live</div>
+      </div>
+      <div class="fcard blue">
+        <div class="fc-top"><i>S</i>Screen</div>
+        <div class="fc-big">Bula!</div>
+        <div class="fc-sub">At the door, all day</div>
+        <div class="fc-pill">32 inch</div>
+      </div>
+      <div class="fcard">
+        <div class="fc-top"><i>A</i>Automation</div>
+        <div class="fc-big">5:00<span> pm</span></div>
+        <div class="fc-sub">Daily sales report</div>
+        <div class="fc-pill ok">Sent itself</div>
       </div>
     </div>
   </div>
 </section>
 
-<section id="tilesSec" style="padding-top:20px">
+<!-- DRIVO -->
+<section class="drv" id="products" aria-label="Drivo delivery routing">
   <div class="wrap">
-    <div class="tiles">
-      <article class="tile" data-reveal>
-        <h3>BillZilla</h3>
-        <p>Invoices with zero gaps. Paid by bank, cash, M-PAiSA or MyCash.</p>
-        <div class="ctas"><a class="lnk" href="#billzilla">Learn more</a></div>
-        <div class="art">
-          <div class="card" aria-hidden="true">
-            <div class="top"><b>INV-001030</b><span class="st due">Part paid</span></div>
-            <div class="row"><span>Potatoes, washed, 10 kg &times; 10<small>Zero rated</small></span><span>285.00</span></div>
-            <div class="row"><span>Onions, brown, 10 kg &times; 8<small>Zero rated</small></span><span>252.00</span></div>
-            <div class="row"><span>Tomatoes, 5 kg tray &times; 6<small>VAT 12.5%</small></span><span>159.00</span></div>
-            <div class="tot"><span>Total FJD</span><span>813.76</span></div>
-          </div>
-        </div>
-      </article>
-      <article class="tile" data-reveal>
-        <h3>KaiWorkforce</h3>
-        <p>Payroll and HR for staffing agencies. FNPF and PAYE done for you.</p>
-        <div class="ctas"><a class="lnk" href="#kaiworkforce">Learn more</a></div>
-        <div class="art">
-          <div class="card" aria-hidden="true">
-            <div class="top"><b>Pay run &middot; week 47</b><span class="st ok">Approved</span></div>
-            <div class="row"><span>Employees</span><span>16</span></div>
-            <div class="row"><span>Gross pay</span><span>$9,412.50</span></div>
-            <div class="row"><span>FNPF and PAYE</span><span class="st ok">Calculated</span></div>
-            <div class="row"><span>Bank file</span><span class="st due">Ready</span></div>
-          </div>
-        </div>
-      </article>
-      <article class="tile" data-reveal>
-        <h3>Drivo</h3>
-        <p>Routes from confirmed invoices, on Fiji's own roads.</p>
-        <div class="ctas"><a class="lnk" href="#drivo">Learn more</a></div>
-        <div class="art">
-          <div class="card" aria-hidden="true" style="padding-bottom:18px">
-            <div class="top"><b>Route 3 &middot; 6 stops</b><span class="st due">On the road</span></div>
-            <svg viewBox="0 0 340 150" style="width:100%;height:auto">
-              <defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="#D5DCEC"/></pattern></defs>
-              <rect width="340" height="150" rx="14" fill="url(#dots)"/>
-              <path d="M26 122 C 80 122, 92 62, 146 70 S 226 30, 266 48 S 312 102, 318 112" stroke="#0A63FF" stroke-width="4" fill="none" stroke-linecap="round"/>
-              <circle cx="26" cy="122" r="8" fill="#1D1D1F"/><circle cx="146" cy="70" r="7" fill="#1A9E68"/><circle cx="266" cy="48" r="7" fill="#0A63FF"/><circle cx="318" cy="112" r="7" fill="#fff" stroke="#0A63FF" stroke-width="3"/>
-              <text x="40" y="142" fill="#6E6E73" font-size="12" font-family="-apple-system, sans-serif">Walu Bay</text>
-              <text x="248" y="30" fill="#6E6E73" font-size="12" font-family="-apple-system, sans-serif">Nasinu</text>
-              <text x="262" y="140" fill="#6E6E73" font-size="12" font-family="-apple-system, sans-serif">Nausori</text>
-            </svg>
-          </div>
-        </div>
-      </article>
-      <article class="tile" data-reveal>
-        <h3>KaiInspect</h3>
-        <p>Pass or Fail, room by room. Every Fail needs a photo.</p>
-        <div class="ctas"><a class="lnk" href="#kaiinspect">Learn more</a></div>
-        <div class="art">
-          <div class="card" aria-hidden="false">
-            <div class="top"><b>Level 2 &middot; Office tower</b><span style="color:var(--muted);font-size:13px">2:40 pm</span></div>
-            <div style="display:flex;align-items:center;gap:18px;padding:6px 0 10px">
-              <svg viewBox="0 0 84 84" style="width:84px;height:84px"><circle cx="42" cy="42" r="34" stroke="#E6E9F2" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="34" stroke="#127A50" stroke-width="8" fill="none" stroke-linecap="round" id="ringArc" stroke-dasharray="205 214" transform="rotate(-90 42 42)"/><text id="ringText" x="42" y="48" text-anchor="middle" fill="#1D1D1F" font-size="16" font-weight="700" font-family="-apple-system, sans-serif">24/25</text></svg>
-              <span style="color:var(--muted);font-size:14px">24 of 25 items passed.<br>1 Fail, with a photo.</span>
-            </div>
-            <div class="row"><span>Meeting room B<small>Bin not emptied &middot; photo attached</small></span><span class="st late">Fail</span></div>
-          </div>
-        </div>
-      </article>
+    <div>
+      <h2>Tomorrow's run,<br>planned before you lock up.</h2>
+      <ol class="drv-steps">
+        <li><b>Pick the invoices.</b> They come in from Xero or BillZilla. Customers without a pinned location are flagged before the truck leaves.</li>
+        <li><b>Compare three routes.</b> Lowest fuel, fastest or shortest, with your vehicle's load limit counted in.</li>
+        <li><b>Send it to the driver.</b> They navigate in Drivo and record proof of delivery. You watch every vehicle live.</li>
+      </ol>
+      <div class="ctas"><a class="btn btn-blue" href="#contact" data-topic="Drivo">See it with your own invoices</a></div>
+    </div>
+    <div class="drv-shots">
+      <img src="assets/screens/drivo-plan.webp" alt="Drivo's plan route screen, listing invoices ready for delivery" width="780" height="1328" loading="lazy">
+      <img src="assets/screens/drivo-settings.webp" alt="Drivo's route settings: depot, vehicle, and lowest fuel use, fastest or shortest distance" width="780" height="1328" loading="lazy">
     </div>
   </div>
 </section>
-
-<!-- MADE FOR FIJI -->
-<section class="grey" id="fiji">
-  <div class="wrap">
-    <div class="head" data-reveal>
-      <h2>Fiji's rules,<br><span class="grad">built in.</span></h2>
-      <p>Overseas software makes you work around local rules. Ours starts with them.</p>
-    </div>
-    <div class="specs">
-      <div class="spec" data-reveal><b>VAT</b><span>On every invoice and credit note, zero-rated items included</span></div>
-      <div class="spec" data-reveal><b>FNPF</b><span>Worked out for every employee, every pay run</span></div>
-      <div class="spec" data-reveal><b>PAYE</b><span>Worked out the way Fiji does it</span></div>
-      <div class="spec" data-reveal><b>M-PAiSA</b><span>And MyCash, next to bank transfers and cash</span></div>
-    </div>
-    <div class="together">
-      <div data-reveal><span class="n">BillZilla &rarr; Drivo</span><h3>Invoice to delivery</h3><p>Confirmed invoices become tomorrow's delivery stops on their own.</p></div>
-      <div data-reveal><span class="n">Drivo + KaiWorkforce</span><h3>Your people, on the map</h3><p>Drivo connects to your staff in KaiWorkforce when you use both.</p></div>
-      <div data-reveal><h3>One app, or all four</h3><p>Start with the one you need. Add another later and they connect.</p></div>
-    </div>
-  </div>
-</section>
-
 
 <!-- WEBSITES -->
 <section class="grey" id="websites">
   <div class="wrap">
     <div class="head" data-reveal>
             <h2>Like this website?<br>We'll build yours.</h2>
-      <p>Websites, apps and tools for Fiji businesses, made with the same care as our own products.</p>
+      <p>A few we've already made.</p>
     </div>
     <div class="sites">
+      <a class="site" href="https://shakti.com.fj" target="_blank" rel="noopener">
+        <div class="w-pic"><img src="assets/work/shakti-website.webp" alt="Shakti's website" width="1374" height="859" loading="lazy"></div>
+        <div class="cap"><b>Shakti Veg. Restaurant, Samabula</b>The website, and what plays on the screen inside. <span class="w-go">Open shakti.com.fj</span></div>
+      </a>
       <div class="site">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="pg" style="background:#F6EFE6;color:#3B2414">
-          <nav><b>Tanoa Bakery</b><span>Menu &middot; Order</span></nav>
-          <p class="ph">Fresh bread by 6 am.</p><p>Order tonight, pick up on your way to work.</p>
-          <span style="background:#3B2414;color:#F6EFE6">Order now</span>
-        </div>
-        <div class="cap"><b>Shops and food</b>Menus, online orders, pickup times.</div>
+        <div class="w-pic w-temple"><p>Sangam<br>Mariamman<br>Temple</p></div>
+        <div class="cap"><b>TISI Sangam temple, Howell Road</b>We made the video that plays on their display screen.</div>
       </div>
       <div class="site">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="pg" style="background:linear-gradient(160deg,#0E7C86,#0A3F5C);color:#fff">
-          <nav><b>Reef Point</b><span>Stays &middot; Tours</span></nav>
-          <p class="ph">Wake up to the reef.</p><p>Island stays and snorkel trips from Nadi.</p>
-          <span style="background:#fff;color:#0A3F5C">Check dates</span>
-        </div>
-        <div class="cap"><b>Tourism</b>Bookings, galleries, enquiries.</div>
-      </div>
-      <div class="site">
-        <div class="bar"><i></i><i></i><i></i></div>
-        <div class="pg" style="background:#fff;color:#0B1A4A;border-bottom:1px solid #EFEFF3">
-          <nav><b>Vuda Electrical</b><span>Services &middot; Quote</span></nav>
-          <p class="ph">Licensed. On time. Done right.</p><p>Electrical work across Viti Levu.</p>
-          <span style="background:#0A63FF;color:#fff">Get a quote</span>
-        </div>
-        <div class="cap"><b>Trades and services</b>Quotes, reviews, service areas.</div>
+        <div class="w-pic w-van"><svg viewBox="0 0 84 84" class="w-ring" aria-hidden="true"><circle cx="42" cy="42" r="34" stroke="#2A3C7D" stroke-width="8" fill="none"/><circle cx="42" cy="42" r="34" stroke="#4ADE9B" stroke-width="8" fill="none" stroke-linecap="round" stroke-dasharray="205 214" transform="rotate(-90 42 42)"/><path d="M28 43l10 10 19-21" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><p>Every fail<br>needs a photo.</p></div>
+        <div class="cap"><b>A cleaning company in Vancouver</b>The inspection app their team uses, built from Suva.</div>
       </div>
     </div>
-    <p class="overseas" style="margin-top:18px;font-size:13px">Sample styles. Your site is designed around your business.</p>
 
     <div class="offers">
       <div><h3>Websites</h3><p>Fast on every phone, easy to find on Google, on a domain registered in your name.</p></div>
@@ -905,8 +895,55 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     <div class="process" aria-label="How a project works">
       <span><i>1</i>Talk</span><span><i>2</i>Quote</span><span><i>3</i>Design</span><span><i>4</i>Preview</span><span><i>5</i>Launch</span>
     </div>
-    <div class="ctas" style="margin-top:40px"><a class="btn btn-dark" href="#contact">Start a project</a></div>
-    <p class="overseas">We build for clients overseas too, including an inspection platform for a cleaning company in Vancouver, Canada.</p>
+    <div class="ctas" style="margin-top:40px"><a class="btn btn-dark" href="#contact" data-topic="A website">Start a project</a></div>
+  </div>
+</section>
+
+<!-- SCREENS -->
+<section class="scr" id="screens" aria-label="Display screens">
+  <div class="wrap">
+    <div class="scr-tv" aria-live="polite">
+      <div class="tv shop" id="tv"><small id="tvTop">Now open</small><b id="tvName">Your name here</b><span id="tvSub">Come in, it's cooler inside.</span></div>
+      <div class="tv-foot"></div>
+    </div>
+    <div>
+      <h2>Put your name on it.</h2>
+      <p class="scr-lead">Go on, this one works.</p>
+      <label class="scr-in" for="tvIn">Your business, or the happy couple<input id="tvIn" maxlength="28" autocomplete="off" placeholder="Type a name"></label>
+      <div class="scr-tabs" role="group" aria-label="Where the screen is"><button type="button" data-tv="shop" aria-pressed="true">Shop</button><button type="button" data-tv="food" aria-pressed="false">Restaurant</button><button type="button" data-tv="wed" aria-pressed="false">Wedding</button></div>
+      <dl class="slots scr-slots"><div><dt>Buy one</dt><dd>27 or 32 inch. We set it up and show you how to change it.</dd></div><div><dt>Hire one</dt><dd>A welcome board for a wedding or an event.</dd></div><div><dt>Have one?</dt><dd>We design what plays on it.</dd></div></dl>
+      <div class="ctas"><a class="btn btn-blue" href="#contact" data-topic="A display screen">Ask about a screen</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTOMATIONS -->
+<section class="grey auto" id="automations">
+  <div class="wrap">
+    <div class="head" data-reveal>
+      <h2>Tell us the job<br>you hate doing.</h2>
+      <p>We'll make it do itself. These are the kind we mean.</p>
+    </div>
+    <ul class="jobs">
+      <li><s>Typing WhatsApp orders into the system</s><b>The order types itself in.</b></li>
+      <li><s>Staying back to finish the sales report</s><b>It's in your inbox at five.</b></li>
+      <li><s>Ringing people who haven't paid</s><b>A polite reminder goes out. Then a less polite one.</b></li>
+      <li><s>Copying the same numbers into three spreadsheets</s><b>Enter it once.</b></li>
+    </ul>
+    <div class="ctas"><a class="btn btn-dark" href="#contact" data-topic="An automation">Hand over your worst one</a></div>
+  </div>
+</section>
+
+<!-- ALSO AVAILABLE -->
+<section class="also" aria-label="Also available">
+  <div class="wrap">
+    <h2>Also available</h2>
+    <ul>
+      <li id="billzilla"><b>BillZilla</b><span>Quotes, invoices and credit notes with VAT. Records bank, cash, M-PAiSA and MyCash payments.</span></li>
+      <li id="kaiworkforce"><b>KaiWorkforce</b><span>Payroll and HR for staffing agencies, with FNPF and PAYE worked out every pay run.</span></li>
+      <li id="kaiinspect"><b>KaiInspect</b><span>Cleaning inspections, room by room. Every fail needs a photo.</span></li>
+    </ul>
+    <a class="lnk" href="#contact" data-topic="Another KaiTech app">Ask about one of these</a>
   </div>
 </section>
 
@@ -925,7 +962,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
       <blockquote>&ldquo;Good software should not be something only the largest companies in the country can pay for.&rdquo;</blockquote>
       <div class="story">
         <p>I'm Kartik Nand. I started KaiTech to make software that a business in Fiji can afford, and that fits the way work is done here.</p>
-        <p>Most business software is built somewhere else, for somewhere else. It has never heard of FNPF, of PAYE the way Fiji does it, or of a customer who pays by M-PAiSA. So KaiTech starts from the work, then writes the software.</p>
+        <p>KaiTech is one person. You message me, I build it, and I'm the one who answers when something needs fixing. Nobody passes your job down a line.</p>
       </div>
       <div class="sig"><b>Kartik Nand</b><button class="ceo" id="ceoTitle" type="button">Chief Everything Officer</button></div>
     </div>
@@ -938,13 +975,14 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   <div class="wrap">
     <div class="head" data-reveal><h2>Questions we get asked</h2></div>
     <div class="faq">
-      <details><summary>How much does it cost?</summary><p>It depends on which products you use and how many staff you have. Book a demo and we'll send you a quote within 24 hours.</p></details>
-      <details><summary>Can customers pay by M-PAiSA or MyCash?</summary><p>Yes. BillZilla records bank transfers, cash, cash on delivery, cheques, M-PAiSA and MyCash, including part payments.</p></details>
-      <details><summary>Can I use just one product?</summary><p>Yes. Each one works on its own. Add another later and it connects to what you already have.</p></details>
-      <details><summary>Does it handle VAT, FNPF and PAYE?</summary><p>Yes. BillZilla handles VAT on quotes, invoices and credit notes. KaiWorkforce works out FNPF and PAYE from your configured rates on every pay run.</p></details>
+      <details><summary>How much does it cost?</summary><p>It depends on the job, so we won't guess here. Tell us what you need and we'll send you a quote within 24 hours. You approve it before we start.</p></details>
+      <details><summary>Who will I be dealing with?</summary><p>Kartik, from the first message to the finished job. He builds it too.</p></details>
+      <details><summary>Does Drivo work with Xero?</summary><p>Yes. Drivo takes invoices from Xero or BillZilla and turns them into delivery stops.</p></details>
+      <details><summary>Who owns my website and domain?</summary><p>The domain is registered in your name.</p></details>
+      <details><summary>Can I hire a screen for one event?</summary><p>Yes. Tell us the date and place, and what the screen should say.</p></details>
+      <details><summary>What can you automate?</summary><p>Work that follows the same steps each time: retyping orders, sending reports, chasing payments, moving data between systems. Describe the job and we'll tell you if it isn't worth automating.</p></details>
       <details><summary>Is my data safe?</summary><p>It's stored with established cloud providers and encrypted in transit. Each business's data is kept separate, and you decide who on your team can see what.</p></details>
-      <details><summary>Can you move my data from Xero or spreadsheets?</summary><p>Yes. Tell us what you use now and we'll plan the move with you.</p></details>
-      <details><summary>I'm not in Suva. Can I still use it?</summary><p>Yes. Everything runs online, anywhere in Fiji. If you're near Suva, we're happy to come and see you.</p></details>
+      <details><summary>I'm not in Suva. Can you still help?</summary><p>Yes. Software and websites are done online, anywhere in Fiji and overseas. For a screen, tell us where you are and we'll work out how to get it to you.</p></details>
     </div>
   </div>
 </section>
@@ -953,9 +991,10 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
 <section class="grey contact" id="contact">
   <div class="wrap">
     <div>
-      <h2 id="contactH">Book a demo.</h2>
-      <p class="lead">We'll show you KaiTech with your own business in mind. Expect a reply within 24 hours.</p>
+      <h2 id="contactH">Tell us what's slowing you down.</h2>
+      <p class="lead">A sentence is enough. You'll hear back within 24 hours.</p>
       <div class="lines">
+        <div><small>WhatsApp</small><a href="https://wa.me/6799991115?text=Bula%20KaiTech%2C%20" target="_blank" rel="noopener">999 1115</a></div>
         <div><small>Call</small><a href="tel:+6799991115">999 1115</a><br><a href="tel:+6797569670">756 9670</a></div>
         <div><small>Email</small><a href="mailto:bula@kaitechfj.com" id="emailLink">bula@kaitechfj.com</a> <button type="button" class="copy-mail" id="copyMail">Copy</button></div>
         <div><small>Follow</small><div class="soc"><a class="lnk" href="https://www.tiktok.com/@kaitech_fj" target="_blank" rel="noopener">TikTok</a></div></div>
@@ -971,27 +1010,25 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
         <label for="f-phone">Phone (optional)<input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" maxlength="40"></label>
       </div>
       <fieldset>
-        <legend>What would you like to see?</legend>
+        <legend>What is it about?</legend>
         <div class="opts">
-          <input type="radio" id="o-kw" name="interest" value="KaiWorkforce"><label for="o-kw">KaiWorkforce</label>
-          <input type="radio" id="o-bz" name="interest" value="BillZilla"><label for="o-bz">BillZilla</label>
-          <input type="radio" id="o-ki" name="interest" value="KaiInspect"><label for="o-ki">KaiInspect</label>
-          <input type="radio" id="o-dr" name="interest" value="Drivo"><label for="o-dr">Drivo</label>
-          <input type="radio" id="o-web" name="interest" value="A website"><label for="o-web">A website</label>
-          <input type="radio" id="o-cus" name="interest" value="Something custom"><label for="o-cus">Something custom</label>
-          <input type="radio" id="o-ns" name="interest" value="Not sure yet"><label for="o-ns">Not sure yet</label>
+          <input type="radio" id="o-0" name="interest" value="Drivo"><label for="o-0">Drivo</label>
+          <input type="radio" id="o-1" name="interest" value="A website"><label for="o-1">A website</label>
+          <input type="radio" id="o-2" name="interest" value="A display screen"><label for="o-2">A display screen</label>
+          <input type="radio" id="o-3" name="interest" value="An automation"><label for="o-3">An automation</label>
+          <input type="radio" id="o-4" name="interest" value="Custom software"><label for="o-4">Custom software</label>
+          <input type="radio" id="o-5" name="interest" value="Another KaiTech app"><label for="o-5">Another KaiTech app</label>
+          <input type="radio" id="o-6" name="interest" value="Not sure yet"><label for="o-6">Not sure yet</label>
         </div>
       </fieldset>
-      <label for="f-size">Team size
-        <select id="f-size" name="size"><option value="">Choose</option><option>Just me</option><option>2 to 10</option><option>11 to 50</option><option>51 to 200</option><option>More than 200</option></select>
-      </label>
-      <label for="f-msg">Anything else?<textarea id="f-msg" name="message" maxlength="1800" placeholder="What's slowing your business down?"></textarea></label>
+      <label for="f-msg">What's going on?<textarea id="f-msg" name="message" maxlength="1800" placeholder="Every Friday somebody spends two hours..."></textarea></label>
       <div class="hp" aria-hidden="true"><label for="f-website">Leave this empty<input id="f-website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <div id="ts" class="ts"></div>
       <div class="form-err" id="formErr" role="alert"></div>
-      <button class="btn btn-blue" type="submit" style="width:100%"><span class="spin" aria-hidden="true"></span><span class="lbl">Request a demo</span></button>
+      <button class="btn btn-blue" type="submit" style="width:100%"><span class="spin" aria-hidden="true"></span><span class="lbl">Send it</span></button>
+      <p class="wa-alt">Rather chat? <a href="https://wa.me/6799991115?text=Bula%20KaiTech%2C%20" target="_blank" rel="noopener">WhatsApp 999 1115</a></p>
       <div class="form-done" id="formDone" role="status">
-        <b>Vinaka! Your request is in.</b>
+        <b>Vinaka! We have it.</b>
         <p style="font-size:15px;color:var(--muted)">We'll reply within 24 hours. If it's urgent, call 999 1115 or 756 9670.</p>
       </div>
     </form>
@@ -1004,8 +1041,8 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   <div class="wrap">
     <div class="cols">
       <div><p class="tagl" style="margin-top:0">Software that keeps Fiji business moving.</p></div>
-      <div><h2 class="fh">Products</h2><a href="#billzilla">BillZilla</a><a href="#kaiworkforce">KaiWorkforce</a><a href="#drivo">Drivo</a><a href="#kaiinspect">KaiInspect</a></div>
-      <div><h2 class="fh">KaiTech</h2><a href="#websites">Websites</a><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+      <div><h2 class="fh">What we do</h2><a href="#drivo">Drivo</a><a href="#websites">Websites</a><a href="#screens">Screens</a><a href="#automations">Automations</a></div>
+      <div><h2 class="fh">KaiTech</h2><a href="#about">About</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="https://wa.me/6799991115?text=Bula%20KaiTech%2C%20" target="_blank" rel="noopener">WhatsApp</a></div>
     </div>
     <div class="legalrow">
       <span>Copyright &copy; 2026 KaiTech. Made in Suva, Fiji. <button type="button" class="nuke" id="nukeBtn">Delete this website</button></span>
@@ -1123,7 +1160,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   var baseTitle = document.title, backTimer;
   document.addEventListener("visibilitychange", function(){
     clearTimeout(backTimer);
-    if (document.hidden) document.title = "Come back. Your invoices miss you.";
+    if (document.hidden) document.title = "Come back. Your boring jobs miss you.";
     else { document.title = "Oh, you're back."; backTimer = setTimeout(function(){ document.title = baseTitle; }, 2000); }
   });
 
@@ -1135,9 +1172,26 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     var forced = /night/.test(location.hash);
     if (!(h < 4) && !forced) return;
     var bar = document.getElementById("night");
-    document.getElementById("nightMsg").textContent = "It's " + ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm") + " in Suva. Even BillZilla sleeps. Go to bed.";
+    document.getElementById("nightMsg").textContent = "It's " + ((h % 12) || 12) + ":" + String(m).padStart(2, "0") + (h < 12 ? " am" : " pm") + " in Suva. Even the delivery vans are asleep. Go to bed.";
     bar.hidden = false;
     document.getElementById("nightX").addEventListener("click", function(){ bar.hidden = true; });
+  })();
+
+  /* ---------- Links that choose the topic in the form ---------- */
+  document.addEventListener("click", function(e){
+    var a = e.target.closest && e.target.closest("[data-topic]"); if (!a) return;
+    var o = document.querySelector('input[name="interest"][value="' + a.getAttribute("data-topic") + '"]'); if (o) o.checked = true;
+  });
+
+  /* ---------- The screen you can type on ---------- */
+  (function(){
+    var tv = document.getElementById("tv"), inp = document.getElementById("tvIn"), name = document.getElementById("tvName"), tabs = document.querySelectorAll("[data-tv]");
+    var SAY = { shop: ["Now open", "Your name here", "Come in, it's cooler inside."], food: ["Today's special", "Your name here", "Whatever smells that good."], wed: ["Bula and welcome to the wedding of", "Bride and groom", "Family on both sides. Sit anywhere."] }, mode = "shop";
+    function draw(){ var t = inp.value.trim() || SAY[mode][1]; tv.className = "tv " + mode; document.getElementById("tvTop").textContent = SAY[mode][0]; name.textContent = t; document.getElementById("tvSub").textContent = SAY[mode][2];
+      var longest = t.split(/\s+/).reduce(function(n, w){ return Math.max(n, w.length); }, 0); name.style.fontSize = Math.min(19, 125/Math.max(longest, 1), 62/Math.sqrt(t.length)).toFixed(1) + "cqw"; }
+    inp.addEventListener("input", draw);
+    Array.prototype.forEach.call(tabs, function(b){ b.addEventListener("click", function(){ mode = b.getAttribute("data-tv"); Array.prototype.forEach.call(tabs, function(x){ x.setAttribute("aria-pressed", x === b); }); draw(); }); });
+    draw();
   })();
 
   /* ---------- Copying the email ---------- */
@@ -1155,10 +1209,10 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   var formOpened = performance.now();
   var form = document.getElementById("demoForm"), err = document.getElementById("formErr"), done = document.getElementById("formDone");
   var submitBtn = form.querySelector('button[type="submit"]'), lbl = submitBtn.querySelector(".lbl");
-  var FIELDS = ["name", "business", "email", "phone"], PRODUCTS = ["KaiWorkforce", "BillZilla", "KaiInspect", "Drivo"];
+  var FIELDS = ["name", "business", "email", "phone"], PRODUCTS = ["Drivo", "A website", "A display screen", "An automation", "Custom software", "Another KaiTech app"];
   var tsToken = "", tsWidget = null;
   function bad(field, msg){ err.textContent = msg; if (field) { field.setAttribute("aria-invalid", "true"); field.focus(); } }
-  function busy(on){ if (on) { submitBtn.setAttribute("aria-busy", "true"); lbl.textContent = "Sending"; } else { submitBtn.removeAttribute("aria-busy"); lbl.textContent = "Request a demo"; } }
+  function busy(on){ if (on) { submitBtn.setAttribute("aria-busy", "true"); lbl.textContent = "Sending"; } else { submitBtn.removeAttribute("aria-busy"); lbl.textContent = "Send it"; } }
   FIELDS.forEach(function(n){ form[n].addEventListener("input", function(){ form[n].removeAttribute("aria-invalid"); if (err.textContent) err.textContent = ""; }); });
 
   /* Cloudflare Turnstile: shown only when the server has it switched on */
@@ -1181,7 +1235,6 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     var picked = form.querySelector('input[name="interest"]:checked'), interest = picked ? picked.value : "Not sure yet";
     var notes = [];
     if (PRODUCTS.indexOf(interest) < 0 && interest !== "Not sure yet") notes.push("Interested in: " + interest);
-    if (form.size.value) notes.push("Team size: " + form.size.value);
     var message = form.message.value.trim();
     var body = {
       name: name, business: business, email: email, phone: phone,
@@ -1242,7 +1295,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
 
   /* Statement: split into words */
   var stmt = document.getElementById("stmt"), stmtText = document.getElementById("stmtText");
-  var HL = {"Suva.":1,"VAT":1,"FNPF":1,"Fiji":1,"afford.":1};
+  var HL = {"Suva.":1,"Fiji":1,"fast":1,"person":1};
   var words = stmtText.textContent.trim().split(/\s+/);
   stmtText.innerHTML = "";
   var sw = words.map(function(w){ var s = document.createElement("span"); s.className = "sw" + (HL[w] ? " hl" : ""); s.textContent = w; stmtText.appendChild(s); stmtText.appendChild(document.createTextNode(" ")); return s; });
@@ -1345,6 +1398,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 || !!(navigator.connection && navigator.connection.saveData);
   var N = Math.min(innerWidth, innerHeight) < 600 ? (LOW ? 4000 : 6500) : (LOW ? 7000 : 12000);
+  if (document.documentElement.classList.contains("xmas")) N = Math.min(innerWidth, innerHeight) < 600 ? (LOW ? 13000 : 16000) : (LOW ? 16000 : 22000);   // the tree needs more, finer dots
   var NB = N * 0.8 | 0;
   var TAU = 6.2832;
   function rnd(a){ a = a === undefined ? 1 : a; return (Math.random() - 0.5) * 2 * a; }
@@ -1353,27 +1407,17 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   function ring(r, j){ j = j || 0.025; var a = Math.random() * TAU; return [Math.cos(a)*r + rnd(j), Math.sin(a)*r + rnd(j), rnd(j)]; }
   function pill(half, y, r){ var a = Math.random()*TAU, u = rnd(1), s = Math.sqrt(1-u*u), d = r*(0.72 + 0.28*Math.random()); return [rnd(half - r) + Math.cos(a)*s*d, y + Math.sin(a)*s*d, u*d]; }
 
+  function box(x0, y0, x1, y1, z, j){ var w = x1 - x0, h = y1 - y0, p = Math.random()*2*(w + h); return p < 2*w ? [x0 + p % w, (p < w ? y0 : y1) + rnd(j), z + rnd(j)] : [(p < 2*w + h ? x0 : x1) + rnd(j), y0 + (p - 2*w) % h, z + rnd(j)]; }
+  function pillAt(x, y, z, half, r){ var p = pill(half, 0, r); return [x + p[0], y + p[1], z + p[2]*0.3]; }
+  function letters(str){   // a word as points, about 1 wide
+    var c = document.createElement("canvas"), g = c.getContext("2d"), out = []; c.width = 600; c.height = 220; g.font = "800 200px -apple-system, Inter Tight, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(str, 300, 110, 580);
+    var d = g.getImageData(0, 0, 600, 220).data; for (var y = 0; y < 220; y += 3) for (var x = 0; x < 600; x += 3) if (d[(y*600 + x)*4 + 3] > 120) out.push((x - 300)/580, (y - 110)/580);
+    return out.length ? out : [0, 0];
+  }
   var shapes = [
     // 0 the KaiTech mark: two long bars, one short blue bar between them
     make(function(i, blue){ return blue ? pill(0.66, 0, 0.3) : pill(1.32, i % 2 ? -0.92 : 0.92, 0.3); }),
-    // 1 KaiWorkforce: a clock face (hands set to Suva time below)
-    make(function(i, blue){
-      if (blue) return i % 5 < 2 ? seg(0,0,0,-0.52,-0.3,0,0.03) : seg(0,0,0,0.8,-0.47,0,0.025);
-      if (i % 5 < 3) return ring(1.3);
-      var h = (Math.random()*12|0)/12*TAU, c = Math.cos(h), s = Math.sin(h), big = Math.round(h/TAU*12) % 3 === 0;
-      return seg(c*(big?0.92:1.05), s*(big?0.92:1.05), 0, c*1.17, s*1.17, 0, 0.018);
-    }),
-    // 2 BillZilla: three sheets, the front one with a header and a total
-    make(function(i, blue){
-      if (blue) return i % 3 ? seg(0.1,0.72,-0.4,0.62,0.72,-0.4,0.035) : seg(-0.62,-0.78,-0.4,-0.2,-0.78,-0.4,0.035);
-      var k = i % 3, z = -0.4 + k*0.4, ox = k*0.16, oy = -k*0.13, w = 0.8, h = 1.05, e = Math.random()*4|0;
-      if (i % 5 < 3) return e === 0 ? seg(ox-w,oy-h,z,ox+w,oy-h,z,0.008) : e === 1 ? seg(ox-w,oy+h,z,ox+w,oy+h,z,0.008) : e === 2 ? seg(ox-w,oy-h,z,ox-w,oy+h,z,0.008) : seg(ox+w,oy-h,z,ox+w,oy+h,z,0.008);
-      var row = -0.42 + (Math.random()*5|0)*0.21;
-      return seg(ox-0.62, oy+row, z, ox+0.62, oy+row, z, 0.008);
-    }),
-    // 3 KaiInspect: a pass mark inside its ring
-    make(function(i, blue){ return blue ? (i % 3 ? seg(-0.2,0.48,0,0.7,-0.5,0,0.06) : seg(-0.66,0.02,0,-0.2,0.48,0,0.06)) : ring(1.3, 0.04); }),
-    // 4 Drivo: a route with four stops over a street grid
+    // 1 Drivo: a route with four stops over a street grid
     (function(){
       function path(t){ return [-1.4 + 2.8*t, 0.45, 0.85*Math.sin(t*5.4)*(0.4 + 0.6*t)]; }
       var stops = [0.04, 0.33, 0.66, 0.96];
@@ -1386,6 +1430,39 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
         return [q[0] + Math.cos(a)*s*0.13, -0.3 + u*0.13, q[2] + Math.sin(a)*s*0.13];
       });
     })(),
+    // 2 Websites: a browser window with a phone in front of it
+    make(function(i, blue){
+      if (blue) { var b = i % 10; return b < 4 ? seg(-1.2,-0.34,0,-0.18,-0.34,0,0.05) : b < 7 ? seg(-1.2,-0.1,0,-0.5,-0.1,0,0.05) : b < 9 ? pillAt(-0.93,0.36,0,0.27,0.085) : pillAt(1.0,0.82,-0.5,0.2,0.055); }
+      var k = i % 20;
+      if (k < 7) return box(-1.4,-0.98,1.0,0.78,0,0.008);
+      if (k < 8) return seg(-1.4,-0.74,0,1.0,-0.74,0,0.006);
+      if (k < 9) { var a = Math.random()*TAU, q = Math.sqrt(Math.random())*0.035; return [-1.28 + (Math.random()*3|0)*0.11 + Math.cos(a)*q, -0.86 + Math.sin(a)*q, 0]; }
+      if (k < 13) return [0.06 + Math.random()*0.74, -0.5 + Math.random()*0.62, rnd(0.006)];
+      if (k < 14) { var y = 0.1 + (Math.random()*2|0)*0.08; return seg(-1.2,y,0,-0.3,y,0,0.006); }
+      if (k < 17) return box(0.68,-0.28,1.32,1.02,-0.5,0.01);
+      if (k < 19) return [0.76 + Math.random()*0.48, -0.16 + Math.random()*0.5, -0.5 + rnd(0.006)];
+      var y2 = 0.46 + (Math.random()*3|0)*0.09; return seg(0.76,y2,-0.5,1.2,y2,-0.5,0.006);
+    }),
+    // 3 Screens: a tall screen on a stand that says BULA
+    (function(){
+      var ink = letters("BULA");
+      return make(function(i, blue){
+        if (blue) { var j = (Math.random()*ink.length/2|0)*2; return [ink[j]*1.16, -0.42 + ink[j+1]*1.16, -0.02 + rnd(0.01)]; }
+        var k = i % 20;
+        if (k < 10) return box(-0.8,-1.38,0.8,0.98,k % 2 ? 0.06 : -0.06,0.01);
+        if (k < 13) return box(-0.72,-1.3,0.72,0.9,-0.06,0.006);
+        if (k < 16) { var r = Math.random()*3|0, w = [0.5,0.38,0.44][r]; return seg(-w,0.1 + r*0.2,-0.02,w,0.1 + r*0.2,-0.02,0.014); }
+        if (k < 18) return seg(rnd(0.07),0.98,0,rnd(0.07),1.3,0,0.02);
+        var a = Math.random()*TAU, q = Math.sqrt(Math.random()); return [Math.cos(a)*q*0.55, 1.32 + rnd(0.01), Math.sin(a)*q*0.36];
+      });
+    })(),
+    // 4 Automations: a clock face (hands set to Suva time below)
+    make(function(i, blue){
+      if (blue) return i % 5 < 2 ? seg(0,0,0,-0.52,-0.3,0,0.03) : seg(0,0,0,0.8,-0.47,0,0.025);
+      if (i % 5 < 3) return ring(1.3);
+      var h = (Math.random()*12|0)/12*TAU, c = Math.cos(h), s = Math.sin(h), big = Math.round(h/TAU*12) % 3 === 0;
+      return seg(c*(big?0.92:1.05), s*(big?0.92:1.05), 0, c*1.17, s*1.17, 0, 0.018);
+    }),
     // 5 the Fiji group from above: the two main islands, outer chains in blue
     (function(){
       var isl = [[-0.7,0.25,0.74,0.5,0.1,50],[0.52,-0.62,0.7,0.17,-0.5,24],[1.2,-0.32,0.09,0.25,0.5,4],[-0.35,1.1,0.3,0.06,-0.35,5],[0.12,0.3,0.07,0.05,0,2],[-0.08,-0.1,0.05,0.08,0,2]];
@@ -1402,6 +1479,106 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
       });
     })()
   ];
+  /* Christmas: the opening shape is a flamboyant tree, which flowers red in Fiji in December, with lights in it */
+  var XMAS = document.documentElement.classList.contains("xmas");
+  /* what each point is part of: 0 to 2 leaves, 3 trunk, 4 to 6 lights, 7 to 9 gifts, 10 ribbon, 11 star, 12 words */
+  var part = new Uint8Array(N), nx = new Float32Array(N), nz = new Float32Array(N);   // nx, nz: which way a point faces, so the far side stays hidden
+  var still = new Uint8Array(N), fade = new Float32Array(N).fill(1);   // still: words, which barely turn. fade: fireworks going out
+  function treeShape(){
+    var words = ["MERRY", "CHRISTMAS"], ink = [];
+    var c = document.createElement("canvas"), g = c.getContext("2d", {willReadFrequently:true}); c.width = 1200; c.height = 440;
+    g.font = "800 200px -apple-system, Inter Tight, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillStyle = "#000";
+    var fit = Math.min(200, 200*1170/g.measureText(words[1]).width); g.font = "800 " + fit + "px -apple-system, Inter Tight, Arial, sans-serif";
+    g.fillText(words[0], 600, 190); g.fillText(words[1], 600, 190 + fit*0.98);
+    var d = g.getImageData(0, 0, 1200, 440).data, x, y; 
+    var area = 0; for (y = 3; y < d.length; y += 4) if (d[y] > 128) area++;
+    var step = Math.sqrt(area/(N*0.3));   // an even grid with about one point per spot, so the letters stay crisp
+    for (y = 0; y < 440; y += step) for (x = 0; x < 1200; x += step) if (d[((y|0)*1200 + (x|0))*4 + 3] > 128) ink.push(x, y);
+    var gifts = [[-1.1,-0.42,0.32,0.3,9],[-0.6,-0.62,0.46,0.4,7],[-0.02,-0.8,0.42,0.28,8],[0.56,-0.6,0.48,0.36,9],[1.1,-0.4,0.32,0.46,7]], FLOOR = 0.7, nw = 0, nl = 0, ng = 0, nt = 0, nr = 0, ngf = 0, LIGHTS = 46;
+    var skirt = [[-1.4,-0.76,0.42],[-1.0,-0.26,0.66],[-0.52,0.32,0.9]];
+    /* every gift is a front and two sides, each an even grid of points; what is left over makes the bow */
+    var spots = gifts.map(function(b){
+      var pitch = Math.sqrt(gifts.reduce(function(n, g){ return n + g[2]*g[3]*3; }, 0)/(N*0.225*0.7)), nxs = Math.max(4, Math.round(b[2]/pitch)), nys = Math.max(4, Math.round(b[3]/pitch)), l = [];
+      for (var f = 0; f < 3; f++) for (var r = 0; r <= nys; r++) for (var c = 0; c <= nxs; c++) { var m = c/nxs*2 - 1, y = FLOOR - b[3] + r/nys*b[3], w = b[2]/2; l.push(f ? [b[0] + (f > 1 ? w : -w), y, b[1] + m*w, m, f > 1 ? 1 : -1, 0, r] : [b[0] + m*w, y, b[1] - w, m, 0, -1, r]); }
+      return l;
+    }), all = [];
+    spots.forEach(function(l, k){ l.forEach(function(v){ v.push(gifts[k][4]); all.push(v); }); });
+    function cone(y){ var t = y < -0.8 ? 0 : y < -0.3 ? 1 : 2, k = skirt[t]; return k[2]*Math.max(0, (y - k[0])/(k[1] - k[0])); }
+    return make(function(i){
+      var u = (i*0.6180339887) % 1, a, q;
+      if (u < 0.3) { part[i] = 12; var j = (nw++ % (ink.length/2))*2; return [(ink[j] - 600)/1170*3.06, 1.42 + (ink[j+1] - 190)/1170*3.06, 0]; }
+      if (u < 0.71) {   // leaves: an even weave over three skirts, lighter at the tips
+        var n = nl++, t = n % 20 < 4 ? 0 : n % 20 < 11 ? 1 : 2, k = skirt[t], h = Math.sqrt((n*0.7548776662) % 1); a = ((n*0.5698402910) % 1)*TAU;
+        var wave = Math.cos(a*11 + t*2), rad = k[2]*h*(1 + 0.05*wave*h); part[i] = h > 0.84 ? 1 : h < 0.4 ? 2 : 0; nx[i] = Math.cos(a); nz[i] = Math.sin(a);
+        return [nx[i]*rad, k[0] + (k[1] - k[0])*h + 0.045*h*h*wave, nz[i]*rad];
+      }
+      if (u < 0.722) { part[i] = 3; a = Math.random()*TAU; nx[i] = Math.cos(a); nz[i] = Math.sin(a); return [nx[i]*0.1, 0.28 + Math.random()*0.42, nz[i]*0.1]; }
+      if (u < 0.75) {   // a garland winding down the tree, with the lights hung along it
+        var lamp = ng++ % 9 === 0 && nr < LIGHTS, v = lamp ? (nr + 0.5)/LIGHTS : Math.random(); if (lamp) nr++;
+        var y = -1.3 + 1.54*Math.pow(v, 0.72); a = Math.pow(v, 0.72)*TAU*5.5; q = cone(y)*1.03 + 0.015; part[i] = lamp ? 4 + nr % 3 : 10; nx[i] = Math.cos(a); nz[i] = Math.sin(a); return [nx[i]*q, y + 0.02, nz[i]*q];
+      }
+      if (u < 0.775) {   // star
+        part[i] = 11; var ns = nt++; a = Math.random()*TAU; var s5 = (a/TAU*5) % 1, e = Math.abs(s5*2 - 1), edge = 0.085/(1 - 0.58*Math.pow(e, 0.9)); q = Math.sqrt((ns*0.7548776662) % 1)*edge; a -= Math.PI/2;
+        return [Math.cos(a)*q, -1.53 + Math.sin(a)*q, 0];
+      }
+      var v2 = all[ngf++];
+      if (v2) { part[i] = Math.abs(v2[3]) < 0.16 ? 10 : v2[7]; nx[i] = v2[4]; nz[i] = v2[5]; return [v2[0], v2[1], v2[2]]; }
+      var b = gifts[ngf % 5], side = ngf % 2 ? 1 : -1, w = b[2]/2; a = Math.random()*TAU; q = 0.45 + 0.55*Math.sqrt(Math.random()); part[i] = 10;   // bow: two loops
+      var lx = 0.062*(1 + Math.cos(a)*q), ly = 0.036*Math.sin(a)*q; return [b[0] + side*(lx*0.94 + ly*0.3), FLOOR - b[3] - 0.035 - lx*0.3 + ly, b[1] - w];
+    });
+  }
+
+  /* ---- New Year: a countdown under the islands, then fireworks and the words ---- */
+  var NY = "", goal = null, digitN = 0, shown = "", bursts = [];
+  /* a line of type as an even grid of about n points; x0..x1 is its box, y its middle, tall its largest height */
+  function type(str, n, x0, x1, y, tall, slot){
+    var c = document.createElement("canvas"), g = c.getContext("2d", {willReadFrequently:true}), F = "px -apple-system, Inter Tight, Arial, sans-serif"; c.width = 900; c.height = 300;
+    g.font = "800 200" + F; var w = slot || g.measureText(str).width, size = Math.min(200, 200*860/w); g.font = "800 " + size + F; g.textAlign = "center"; g.textBaseline = "alphabetic"; g.fillText(str, 450, 220);
+    var d = g.getImageData(0, 0, 900, 300).data, area = 0, a, px, py, out = []; for (a = 3; a < d.length; a += 4) if (d[a] > 128) area++;
+    var step = Math.sqrt(Math.max(area, 1)/n), k = Math.min((x1 - x0)/(w*size/200), tall/(0.72*size));
+    for (py = 0; py < 300; py += step) for (px = 0; px < 900; px += step) if (d[((py|0)*900 + (px|0))*4 + 3] > 128) out.push((x0 + x1)/2 + (px - 450)*k, y + (py - 220 + 0.36*size)*k);
+    return out.length ? out : [(x0 + x1)/2, y];
+  }
+  function put(arr, list, first, n){ var L = list.length/2; for (var m = 0; m < n; m++) { var q = Math.floor(m*L/n)*2, j = (first + m)*3; arr[j] = list[q]; arr[j+1] = list[q+1]; arr[j+2] = 0; } }
+  var CELLS = [[-1.55,-1.1],[-1.1,-0.65],[-0.65,-0.45],[-0.45,0],[0,0.45],[0.45,0.65],[0.65,1.1],[1.1,1.55]];
+  function clockText(){ var l = Math.max(0, KaiSeason.left()), two = function(v){ return ("0" + v).slice(-2); }; return l <= 10 ? String(l) : two(l/3600|0) + ":" + two((l/60|0) % 60) + ":" + two(l % 60); }
+  function setDigits(now){
+    var t = clockText(); if (t === shown) return; var was = shown; shown = t;
+    if (t.length < 3) put(goal, type(t, digitN, -1.5, 1.5, 0.62, 1.15), 0, digitN);   // the last ten seconds fill the space
+    else { var per = digitN/8 | 0; for (var c = 0; c < 8; c++) if (t[c] !== was[c] || was.length < 3) put(goal, type(t[c], per, CELLS[c][0] + 0.02, CELLS[c][1] - 0.02, 0.6, 0.62, c === 2 || c === 5 ? 60 : 124), c*per, per); }
+    if (now) shapes[0].set(goal.subarray(0, digitN*3));
+  }
+  function digitEnd(){ return NY === "count" ? digitN*1.24 : N*0.44; }   // islands and fireworks are drawn finer than the words
+  function setNY(mode){
+    NY = mode; still.fill(1); fade.fill(1); nx.fill(0); nz.fill(0); shown = "";
+    var o = shapes[0] = new Float32Array(N*3), i, j, first, n;
+    if (mode === "count") {
+      digitN = (N*0.42 | 0) & ~7; goal = new Float32Array(N*3); for (i = 0; i < digitN; i++) part[i] = 12;
+      setDigits(true);
+      n = N*0.1 | 0; put(o, type("TO 2027 IN VITI", n, -1.3, 1.3, 1.52, 0.2), digitN, n); for (i = digitN; i < digitN + n; i++) part[i] = 11;
+      for (i = digitN + n; i < N; i++) { j = (i*7919 % N)*3; var isle = shapes[5]; o[i*3] = isle[j]*0.86 + 0.03; o[i*3+1] = isle[j+1]*0.72 - 0.98; o[i*3+2] = 0; part[i] = i % 170 === 0 ? 4 + i % 3 : i % 3; }
+    } else {
+      first = 0; n = N*0.2 | 0; put(o, type("HAPPY NEW YEAR", n, -1.55, 1.55, 0.62, 0.4), 0, n); for (i = 0; i < n; i++) part[i] = 12;
+      first = n; n = N*0.24 | 0; put(o, type("VITI", n, -1.3, 1.3, 1.33, 0.82), first, n); for (i = first; i < first + n; i++) part[i] = 11;
+      first += n; n = N - first; bursts = []; var B = 8, per = Math.ceil(n/B), COL = [7, 8, 9, 5, 1, 10, 6, 8];
+      for (i = first; i < N; i++) { var b = (i - first)/per | 0, m = i - first - b*per, RAY = 46, ray = m % RAY, u = 1 - 2*(ray + 0.5)/RAY, q = Math.sqrt(1 - u*u), a = ray*2.39996; part[i] = COL[b] < 7 && COL[b] > 3 ? COL[b] + 3 : COL[b]; bursts.push(i, b, Math.cos(a)*q, u, Math.sin(a)*q, m/per); }
+      fireworks(reduced ? -1 : 0);
+    }
+    label();
+  }
+  /* each firework climbs, opens, falls a little and goes out, then goes again somewhere else */
+  function fireworks(t){
+    var o = shapes[0], P = 3.6;
+    for (var k = 0; k < bursts.length; k += 6) {
+      var i = bursts[k], b = bursts[k+1], T = t < 0 ? P*0.55 : t + b*P*0.377, turn = Math.floor(T/P), p = T/P - turn, h1 = Math.abs(Math.sin((turn*8 + b)*12.9898)*43758.5453) % 1, h2 = Math.abs(Math.sin((turn*8 + b)*78.233)*12543.123) % 1;
+      if (t < 0) { h1 = (b + 0.5)/8; h2 = b % 2; }
+      var x = -1.25 + 2.5*((b*3 % 8)/8 + h1*0.13), y = -1.25 + h2*0.75, R = 0.34 + h1*0.26, s = bursts[k+5], j = i*3;
+      if (p < 0.2) { var c = p/0.2, up = Math.max(0, c - s*0.25); o[j] = x + bursts[k+2]*0.012; o[j+1] = 0.3 + (y - 0.3)*(1 - (1 - up)*(1 - up)); o[j+2] = 0; fade[i] = s < 0.12 ? 0.9 : s < 0.3 ? 0.3 : 0; }
+      else { var e = (p - 0.2)/0.8, back = Math.max(0, e - s*(0.05 + 0.2*e)), g = R*1.15*(1 - Math.pow(1 - back, 4)); o[j] = x + bursts[k+2]*g; o[j+1] = y + bursts[k+3]*g + 0.3*back*back; o[j+2] = bursts[k+4]*g; fade[i] = Math.pow(1 - e, 0.7)*(1 - 0.75*s); }
+    }
+  }
+  function label(){ var l = {tree:"A Christmas tree with gifts under it and the words Merry Christmas", count:"The islands of Fiji above a countdown to midnight in Suva on New Year's Eve", new:"Fireworks above the words Happy New Year Viti"}[NY || "tree"]; cv.setAttribute("aria-label", l + ", drawn in points. As you scroll it becomes a delivery route, a website, a display screen, a clock and the islands of Fiji."); }
+  if (XMAS) { if (KaiSeason.mode() === "tree") { shapes[0] = treeShape(); for (var s0 = 0; s0 < N; s0++) still[s0] = part[s0] === 12 ? 1 : 0; label(); } else setNY(KaiSeason.mode()); }
   var S = shapes.length;
 
   var pos = new Float32Array(shapes[0]), from = new Float32Array(N*3), dur = new Float32Array(N), lag = new Float32Array(N), bow = new Float32Array(N*3);
@@ -1410,18 +1587,34 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   function inOut(x){ return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
   // light page: the main points are navy shades, the important ones are KaiTech blue
   var palette = ["#0B1A4A", "#13245E", "#1D3274", "#0A63FF", "#0057F0", "#1450D6", "#2A78FF"];
+  var TREE = [[38,168,92],[74,206,120],[22,126,72],[168,116,72],[255,210,122],[255,92,72],[120,176,255],[236,52,40],[255,190,70],[64,132,255],[255,243,214],[255,222,120],[255,255,255]], NIGHT = [[255,255,255],[206,217,250],[166,183,232],[92,156,255],[66,136,255],[126,180,255]], mixed = -1;
+  // two runs of 13 colours: ordinary points, then the ones that turn blue in the other shapes
+  function tint(m){ if (Math.abs(m - mixed) < 0.004) return; mixed = m; for (var c = 0; c < 26; c++) { var to = NIGHT[c % 3 + (c > 12 ? 3 : 0)]; palette[c] = "rgb(" + TREE[c % 13].map(function(v, k){ return Math.round(v*m + to[k]*(1 - m)); }).join() + ")"; } }
+  if (XMAS) tint(1);
   for (var i = 0; i < N; i++) {
     bucket[i] = i >= NB ? 3 + (Math.random()*4|0) : (Math.random()*3|0); order[i] = i;
+    if (XMAS) bucket[i] = part[i] + (i >= NB ? 13 : 0);
     var b = Math.random()*TAU, v = rnd(1), w = Math.sqrt(1 - v*v); rnd3[i*3] = Math.cos(b)*w; rnd3[i*3+1] = v; rnd3[i*3+2] = Math.sin(b)*w; handT[i] = Math.random();
     dur[i] = 0.85 + Math.random()*0.75; lag[i] = Math.random()*0.22;
     var a = Math.random()*TAU, u = rnd(1), q = Math.sqrt(1 - u*u); bow[i*3] = Math.cos(a)*q*0.6; bow[i*3+1] = u*0.6; bow[i*3+2] = (Math.sin(a)*q + (i % 2 ? 1 : -1))*0.7;
   }
-  Array.prototype.sort.call(order, function(p, q){ return bucket[p] - bucket[q]; });
+  function sortPoints(){ Array.prototype.sort.call(order, function(p, q){ return XMAS ? (bucket[p] % 13)*2 + (bucket[p] > 12) - (bucket[q] % 13)*2 - (bucket[q] > 12) : bucket[p] - bucket[q]; }); }
+  sortPoints();
+  /* midday and midnight can arrive while the page is open */
+  function season(t){
+    var m = KaiSeason.mode();
+    if (m !== (NY || "tree") && (m === "count" || m === "new")) {
+      setNY(m); for (var i = 0; i < N; i++) bucket[i] = part[i] + (i >= NB ? 13 : 0); sortPoints();
+      from.set(pos); ov = {shape:null, t0:0, until:0, back:t, slow:m === "new" ? 0.8 : 1.4}; if (m === "new") burst = 0.5;
+    }
+    if (NY === "count") { setDigits(false); var o = shapes[0]; for (var k = 0; k < digitN*3; k++) o[k] += (goal[k] - o[k])*(reduced ? 1 : 0.2); }
+    else if (NY === "new" && !reduced) fireworks(t);
+  }
 
   /* the clock shows the real time in Suva */
   function fijiNow(){ try { var p = new Intl.DateTimeFormat("en-GB", {timeZone:"Pacific/Fiji", hour:"numeric", minute:"numeric", hour12:false}).formatToParts(new Date()); return {h: +p.find(function(x){ return x.type === "hour"; }).value % 24, m: +p.find(function(x){ return x.type === "minute"; }).value}; } catch (e) { var d = new Date(); return {h:d.getHours(), m:d.getMinutes()}; } }
   function setClock(){
-    var t = fijiNow(), clock = shapes[1], hourA = ((t.h % 12) + t.m/60)/12*TAU, minA = t.m/60*TAU;
+    var t = fijiNow(), clock = shapes[4], hourA = ((t.h % 12) + t.m/60)/12*TAU, minA = t.m/60*TAU;
     for (var i = NB; i < N; i++) { var hour = i % 5 < 2, a = hour ? hourA : minA, len = hour ? 0.6 : 0.95, tt = handT[i]; clock[i*3] = Math.sin(a)*len*tt + rnd(0.028); clock[i*3+1] = -Math.cos(a)*len*tt + rnd(0.028); clock[i*3+2] = rnd(0.028); }
     var el = document.getElementById("suvaNow"); if (el) el.textContent = "The clock is set to Suva time: " + ((t.h % 12) || 12) + ":" + String(t.m).padStart(2, "0") + (t.h < 12 ? " am" : " pm") + " right now.";
   }
@@ -1447,6 +1640,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   };
 
   /* view */
+  var glow = document.createElement("canvas"), gctx = glow.getContext("2d"), haze = document.createElement("canvas"), hctx = haze.getContext("2d");
   var W = 0, H = 0, dpr = 1, stride = 1, slow = 0, lastT = 0, yaw = 0, pitch = 0, uy = 0, up = 0, vy = 0, vp = 0, px = 0, py = 0, drag = null, smoothSU = 0, visible = true;
   function resize(){ dpr = Math.min(devicePixelRatio || 1, (cv.clientWidth < 720 || LOW) ? 1.5 : 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; }
   if ("ResizeObserver" in window) new ResizeObserver(resize).observe(cv); resize();
@@ -1468,6 +1662,11 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   }, true);
   if (location.hash) { var k0 = ids.indexOf(location.hash.slice(1)); if (k0 > 0) setTimeout(function(){ gotoStep(k0); }, 60); }
 
+  /* Christmas opening: every point starts on the ground and rises into the tree */
+  if (XMAS && !reduced && scrollY < 80) {
+    for (var g0 = 0; g0 < N; g0++) { var ga = Math.random()*TAU, gq = Math.sqrt(Math.random())*2.1; from[g0*3] = Math.cos(ga)*gq; from[g0*3+1] = 1.16 + rnd(0.02); from[g0*3+2] = Math.sin(ga)*gq; }
+    ov = {shape:null, t0:0, until:0, back: performance.now()/1000 + 0.35, slow:1.9};
+  }
   function frame(now){
     requestAnimationFrame(frame);
     if (!visible && !reduced) return;
@@ -1478,21 +1677,24 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     var A = shapes[si], B = shapes[si + 1], held = ov && !ov.back;
     if (!drag) { uy += vy; up += vp; vy *= 0.94; vp *= 0.94; uy *= 0.985; up *= 0.97; }
     spinAcc = spinAcc * 0.985 + Math.abs(vy); if (spinAcc > 9 && t > spinCool) { spinAcc = 0; spinCool = t + 9; dizzy(); }
-    var sway = reduced ? 0 : Math.sin(t*0.42) * 0.4 * (held ? 0.35 : 1);
-    var near = Math.round(su), ground = !ov && near === 4;
+    var sway = reduced ? 0 : Math.sin(t*0.42) * (XMAS ? 0.4 - 0.2*Math.max(0, 1 - targetSU()) : 0.4) * (held ? 0.35 : 1);
+    var near = Math.round(su), ground = !ov && near === 1;
     var ty = uy + sway + px*0.3, tp = Math.max(-1.1, Math.min(1.1, up + py*0.22 + (ground ? 0.5 : 0)));
     if (!drag) { yaw += (ty - yaw)*0.12; pitch += (tp - pitch)*0.12; }
     if (ov && !ov.back && t > ov.until) release(t);
-    if (ov && ov.back && t - ov.back > 1.7) ov = null;
+    if (ov && ov.back && t - ov.back > 1.9*(ov.slow || 1)) ov = null;
     burst *= reduced ? 0 : 0.93;
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
-    var cx = W * (narrow ? 0.5 : 0.7), cyy = H * (narrow ? 0.28 : 0.47);
-    var scale = Math.min(W/(narrow ? 3.5 : 6.4), H/(narrow ? 6.6 : 4.1)) * dpr, base = dpr * (narrow ? 1.9 : 2.1);
+    var wy = yaw*0.16, wc = Math.cos(wy), ws = Math.sin(wy);   // the words barely turn, so they can always be read
+    var cx = W * (narrow ? 0.5 : 0.7), cyy = H * (narrow ? 0.28 : 0.47) - (XMAS && !narrow ? H*0.035*Math.max(0, 1 - su) : 0);
+    var scale = Math.min(W/(narrow ? 3.5 : 6.4), H/(narrow ? 6.6 : 4.1)) * dpr * (XMAS && !narrow ? 1 - 0.1*Math.max(0, 1 - su) : 1), base = dpr * (narrow ? 1.9 : 2.1);
+    if (narrow) { var lift = Math.max(0, 1 - Math.abs(su - 1)); cyy -= H*0.075*lift; scale *= 1 - 0.16*lift; }   // keep the street grid clear of the words on a phone
     var rect = cv.getBoundingClientRect(), pmx = (mx - rect.left)*dpr, pmy = (my - rect.top)*dpr, R = (narrow ? 70 : 120)*dpr;
     if (lastT) { var dt = now - lastT; slow = dt > 28 && dt < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && stride === 1) stride = 2; }
     lastT = now;
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height);
-    var lastB = -1;
+    var lastB = -1, treeM = 0;
+    if (XMAS) { if (su < 1) season(t); treeM = ov && !ov.slow ? 0 : Math.max(0, Math.min(1, 1.15 - su*2.3)); tint(treeM); }
     for (var o = 0; o < N; o++) {
       var i = order[o], j = i*3;
       var k = reduced ? (f > 0.5 ? 1 : 0) : inOut(Math.min(1, Math.max(0, (f - 0.1 - lag[i]*2.6)/0.24)));
@@ -1500,7 +1702,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
       var arc = Math.sin(Math.PI*k) * Math.sqrt(dx*dx + dy*dy + dz*dz) * 0.18;
       var x = A[j] + dx*k + bow[j]*arc, y = A[j+1] + dy*k + bow[j+1]*arc, z = A[j+2] + dz*k + bow[j+2]*arc;
       if (ov) {
-        var tg = ov.back ? null : ov.shape, q = reduced ? 1 : inOut(Math.min(1, Math.max(0, (t - (ov.back || ov.t0) - lag[i])/dur[i])));
+        var tg = ov.back ? null : ov.shape, q = reduced ? 1 : inOut(Math.min(1, Math.max(0, (t - (ov.back || ov.t0) - lag[i]*(ov.slow || 1)*(ov.slow ? 2 : 1))/(dur[i]*(ov.slow || 1)))));
         var ex = tg ? tg[j] : x, ey = tg ? tg[j+1] : y, ez = tg ? tg[j+2] : z, ax = from[j], ay = from[j+1], az = from[j+2];
         var bend = Math.sin(Math.PI*q) * 0.25 * Math.hypot(ex-ax, ey-ay, ez-az);
         x = ax + (ex-ax)*q + bow[j]*bend; y = ay + (ey-ay)*q + bow[j+1]*bend; z = az + (ez-az)*q + bow[j+2]*bend;
@@ -1508,6 +1710,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
       pos[j] = x; pos[j+1] = y; pos[j+2] = z;
       var e = burst * (0.8 + lag[i]*4); x += rnd3[j]*e; y += rnd3[j+1]*e; z += rnd3[j+2]*e;
       var x1 = x*cy + z*sy, z1 = -x*sy + z*cy, y1 = y*cp - z1*sp, z2 = y*sp + z1*cp;
+      if (treeM > 0 && still[i]) { x1 += (x*wc + z*ws - x1)*treeM; y1 += (y - y1)*treeM; z2 += (z*wc - x*ws - z2)*treeM; }
       if (stride > 1 && o % stride) continue;
       var fz = 4/(4 + z2); if (fz <= 0) continue;
       var X = cx*dpr + x1*scale*fz, Y = cyy*dpr + y1*scale*fz;
@@ -1518,9 +1721,28 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
       var blue = i >= NB;
       ctx.globalAlpha = Math.max(0.35, Math.min(1, (blue ? 1 : 0.9) - z2*0.25));
       var sz = base * fz * fz * (blue ? 1.45 : 1);
+      if (XMAS) { sz *= stride > 1 ? 1.02 : 0.74; if (treeM > 0) {
+        sz += (base*(stride > 1 ? 1 : 0.72)*(NY && i >= digitEnd() ? 1.05 : still[i] ? 1.42 : part[i] > 6 && part[i] < 10 ? fz*1.12 : fz) - sz)*treeM;
+        if (still[i]) ctx.globalAlpha += (1 - ctx.globalAlpha)*treeM;
+        var away = -nx[i]*sy + nz[i]*cy + (part[i] > 6 && part[i] < 11 && nx[i]*nx[i] === 1 ? 0.1 : 0); if (NY) ctx.globalAlpha *= 1 - treeM*(1 - fade[i]); else ctx.globalAlpha *= 1 - treeM*(away > 0.12 ? 1 : away > -0.12 ? (away + 0.12)/0.24 : 0);
+        if (ctx.globalAlpha < 0.03) continue;
+      } }
+      if (treeM > 0 && part[i] > 3 && part[i] < 7) { var tw = Math.sin(t*2.1 + i*1.7); sz *= 1 + treeM*(1.9 + 0.8*tw); ctx.globalAlpha *= 0.75 + 0.25*tw;
+        ctx.beginPath(); ctx.arc(X, Y, sz*0.72, 0, TAU); ctx.fill(); continue; }
       ctx.fillRect(X - sz/2, Y - sz/2, sz, sz);
     }
     ctx.globalAlpha = 1;
+    if (XMAS) {   // soft glow: a small copy of the picture, spread back over itself
+      var gw = cv.width/6 | 0, gh = cv.height/6 | 0, hw = gw/3 | 0, hh = gh/3 | 0;
+      if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; haze.width = hw; haze.height = hh; }
+      gctx.clearRect(0, 0, gw, gh); hctx.clearRect(0, 0, hw, hh);
+      gctx.imageSmoothingQuality = hctx.imageSmoothingQuality = ctx.imageSmoothingQuality = "high";
+      gctx.drawImage(cv, 0, 0, gw, gh); hctx.drawImage(glow, 0, 0, hw, hh);
+      ctx.globalCompositeOperation = "lighter";
+      ctx.globalAlpha = 0.35; ctx.drawImage(glow, 0, 0, cv.width, cv.height);
+      ctx.globalAlpha = 0.6 + 0.12*Math.sin(t*0.9); ctx.drawImage(haze, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1;
+    }
+    ctx.globalCompositeOperation = "source-over";
   }
   requestAnimationFrame(frame);
 
@@ -1573,16 +1795,17 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     line("kaitech@suva:~$ rm -rf /", "cmd");
     line("warning: this will delete the entire KaiTech website.", "warn");
     line("including the 3D logo. and the chai.", "warn");
+    if (document.documentElement.classList.contains("xmas")) line({count:"and the countdown. people are watching it.", new:"and the fireworks. it is day one."}[KaiSeason.mode()] || "and the christmas tree. he only just decorated it.", "warn");
     dlg.hidden = false; requestAnimationFrame(function(){ dlg.classList.add("show"); no.focus(); });
   }
   function close(){ dlg.classList.remove("show"); setTimeout(function(){ dlg.hidden = true; }, 250); if (lastFocus) lastFocus.focus(); }
   function sayNo(){ tell("no"); close(); if (window.KaiToast) window.KaiToast("Good choice. The website thanks you, and so does Kartik."); }
 
   var LOG = [
-    ["removing /products/billzilla ... done"],
-    ["removing /products/kaiworkforce/fnpf-maths ... done"],
+    ["removing /drivo/every-road-in-fiji ... done"],
+    ["removing /websites/the-nice-ones ... done"],
     ["removing /products/drivo/fiji-roads ... done"],
-    ["removing /products/kaiinspect ... done"],
+    ["removing /screens/bula ... done"],
     ["removing /home/kartik/kava-stash ... permission denied", "err"],
     ["removing /etc/fiji-time ... still loading", "err"],
     ["removing everything else ... done"],
@@ -1599,7 +1822,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   }
 
   /* pick the top-most visible pieces of the page and let gravity have them */
-  var SEL = ".nav, .night, .mstep.on > *, #morphCv, .mnav, .client img, section h1, section h2, section .head p, section .sub, .stage, .tile, .stats > div, .spec, .together > div, .site, .offers > div, .process, .shots figure, .fcard, .stmt-text, .marquee, .portrait, .about blockquote, .about .story, .sig, .faq details, .contact h2, .contact .lead, .contact .lines > div, form, footer .cols > div, footer .legalrow, .foot-mark, .ctas, .kicker, .overseas";
+  var SEL = ".nav, .night, .mstep.on > *, #morphCv, .mnav, section h1, section h2, section .head p, section .sub, .stage, .tile, .stats > div, .spec, .together > div, .site, .offers > div, .process, .shots figure, .fcard, .stmt-text, .marquee, .portrait, .about blockquote, .about .story, .sig, .faq details, .contact h2, .contact .lead, .contact .lines > div, form, footer .cols > div, footer .legalrow, .foot-mark, .ctas, .drv-steps > li, .drv-shots img, .scr-tv, .scr-in, .scr-tabs, .scr-slots, .jobs > li, .also li, .also > .wrap > .lnk, .kicker, .overseas";
   var pieces = [];
   function destroy(){
     window.KaiFrozen = true;
@@ -1654,6 +1877,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   });
 })();
 </script>
+
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
