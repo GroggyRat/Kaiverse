@@ -1,6 +1,6 @@
 // POST /api/press — saves a press of the "Delete this website" button and emails KaiTech about it.
 // Uses the same settings as api/demo.js: SUPABASE_URL and SUPABASE_KEY to save, GMAIL_USER and
-// GMAIL_APP_PASSWORD to email. PRESS_NOTIFY_EMAIL is optional (defaults to DEMO_NOTIFY_EMAIL, then GMAIL_USER).
+// GMAIL_APP_PASSWORD to email. Alerts go to kartik@kaitechfj.com unless PRESS_NOTIFY_EMAIL is set.
 // The table and the "one email every 10 minutes" rule are in supabase/button_presses.sql.
 const ANSWERS = ['yes', 'no', 'left'];
 
@@ -58,7 +58,7 @@ module.exports = async function handler(req, res) {
     try {
       await require('nodemailer').createTransport({ service: 'gmail', auth: { user, pass: pass.replace(/\s+/g, '') },
         connectionTimeout: 5000, greetingTimeout: 5000, socketTimeout: 8000 }).sendMail({
-        from: 'KaiTech website <' + user + '>', to: process.env.PRESS_NOTIFY_EMAIL || process.env.DEMO_NOTIFY_EMAIL || user,
+        from: 'KaiTech website <' + user + '>', to: process.env.PRESS_NOTIFY_EMAIL || 'kartik@kaitechfj.com',
         subject: n.new > 1 ? n.new + ' people pressed the button (' + n.total + ' total)' : 'Somebody pressed the button (' + n.total + ' total)',
         text: ['Latest press', did, 'Near ' + place + ', on ' + (row.p_device === 'iPhone' || row.p_device === 'Android' ? row.p_device : 'a ' + row.p_device.toLowerCase()) + (row.p_came_from ? ', from ' + row.p_came_from : '') + '.', '',
           'So far', 'Today: ' + n.today, 'All time: ' + n.total, 'Pressed yes: ' + n.yes, 'Pressed no: ' + n.no, 'Left without choosing: ' + n.left, '',
