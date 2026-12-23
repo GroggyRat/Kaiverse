@@ -1767,7 +1767,7 @@ a.site{color:inherit;text-decoration:none;display:block}
       var e = burst * (0.8 + lag[i]*4); x += rnd3[j]*e; y += rnd3[j+1]*e; z += rnd3[j+2]*e;
       var x1 = x*cy + z*sy, z1 = -x*sy + z*cy, y1 = y*cp - z1*sp, z2 = y*sp + z1*cp;
       if (treeM > 0 && still[i]) { x1 += (x*wc + z*ws - x1)*treeM; y1 += (y - y1)*treeM; z2 += (z*wc - x*ws - z2)*treeM; }
-      if (stride > 1 && o % stride) continue;
+      if (stride > 1 && NY !== "bye" && o % stride) continue;   // the logo needs every point: half of them would lose a whole bar
       var fz = 4/(4 + z2); if (fz <= 0) continue;
       var X = cx*dpr + x1*scale*fz, Y = cyy*dpr + y1*scale*fz;
       var ddx = X + ox[i] - pmx, ddy = Y + oy[i] - pmy, d2 = ddx*ddx + ddy*ddy, tx = 0, tyy = 0;
