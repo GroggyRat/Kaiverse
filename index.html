@@ -687,20 +687,25 @@ a.site{color:inherit;text-decoration:none;display:block}
 .xmas .mstep[data-step="0"] .ctas{animation-delay:1.9s}
 .xmas .mnav{bottom:34px}
 .xmas .mdots button::after{background:#7385BF}
+/* 2 January: night fades to white behind the points, and the words swap over while hidden */
+.morph-stick::before{content:"";position:absolute;inset:0;z-index:0;background:#fff;opacity:0;pointer-events:none}
+.dawn .morph-stick::before{opacity:1;transition:opacity 1.4s ease-in-out}
+.dawn .mtext,.dawn .mnav{opacity:0;transition:opacity .5s}
+.dawn.day .mtext,.dawn.day .mnav{opacity:1;transition:opacity .8s .1s}
 @media (max-width:820px){.xmas .mnav{bottom:30px}.xmas .mstep{bottom:76px}.xmas .mstep h1{font-size:30px;line-height:1.06}}
 
 @media (prefers-reduced-motion: reduce){*{animation:none !important;transition:none !important;scroll-behavior:auto !important}.pre{transform:none !important}}
 </style>
 <script>
 /* Christmas and New Year opening, all in Suva time (UTC+12):
-   24 Dec 2026: Christmas tree. 31 Dec from midday: countdown. 1 Jan 2027: Happy New Year Viti. 2 Jan: the normal site.
-   To see one early, add #christmas, #countdown, #midnight (the last 15 seconds) or #newyear to the address. */
+   24 Dec 2026: Christmas tree. 31 Dec from midday: countdown. 1 Jan 2027: Happy New Year. 2 Jan: opens on Happy New Year, which turns into the normal site. 3 Jan: the normal site.
+   To see one early, add #christmas, #countdown, #midnight (the last 15 seconds), #newyear or #second to the address. */
 (function(){
-  var MIDNIGHT = Date.UTC(2026, 11, 31, 12), HOUR = 3600000, h = location.hash, at = /christmas/.test(h) ? -100*HOUR : /countdown/.test(h) ? -9*HOUR - 41*60000 : /midnight/.test(h) ? -15000 : /newyear/.test(h) ? HOUR : null;
+  var MIDNIGHT = Date.UTC(2026, 11, 31, 12), HOUR = 3600000, h = location.hash, at = /christmas/.test(h) ? -100*HOUR : /countdown/.test(h) ? -9*HOUR - 41*60000 : /midnight/.test(h) ? -15000 : /newyear/.test(h) ? HOUR : /second/.test(h) ? 33*HOUR : null;
   var shift = at === null ? 0 : MIDNIGHT + at - Date.now();
   window.KaiSeason = {
     left: function(){ return Math.ceil((MIDNIGHT - Date.now() - shift)/1000); },   // seconds to midnight in Suva
-    mode: function(){ var n = Date.now() + shift - MIDNIGHT; return n < -192*HOUR || n >= 24*HOUR ? "" : n < -12*HOUR ? "tree" : n < 0 ? "count" : "new"; }
+    mode: function(){ var n = Date.now() + shift - MIDNIGHT; return n < -192*HOUR || n >= 48*HOUR ? "" : n < -12*HOUR ? "tree" : n < 0 ? "count" : n < 24*HOUR ? "new" : "bye"; }
   };
   if (KaiSeason.mode()) document.documentElement.classList.add("xmas");
 })();
@@ -1398,6 +1403,7 @@ a.site{color:inherit;text-decoration:none;display:block}
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var LOW = (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 3 || !!(navigator.connection && navigator.connection.saveData);
   var N = Math.min(innerWidth, innerHeight) < 600 ? (LOW ? 4000 : 6500) : (LOW ? 7000 : 12000);
+  var DAYN = N;   // how many points the normal site uses
   if (document.documentElement.classList.contains("xmas")) N = Math.min(innerWidth, innerHeight) < 600 ? (LOW ? 13000 : 16000) : (LOW ? 16000 : 22000);   // the tree needs more, finer dots
   var NB = N * 0.8 | 0;
   var TAU = 6.2832;
@@ -1528,7 +1534,9 @@ a.site{color:inherit;text-decoration:none;display:block}
     });
   }
 
-  /* ---- New Year: a countdown under the islands, then fireworks and the words ---- */
+  var TREE = [[38,168,92],[74,206,120],[22,126,72],[168,116,72],[255,210,122],[255,92,72],[120,176,255],[236,52,40],[255,190,70],[64,132,255],[255,243,214],[255,222,120],[255,255,255]], NIGHT = [[255,255,255],[206,217,250],[166,183,232],[92,156,255],[66,136,255],[126,180,255]], mixed = -1;
+  /* ---- New Year: a countdown under the Fiji flag, then fireworks and the words ---- */
+  var logo = shapes[0], light = 0, dawnAt = 0;   // light: 0 is the night look, 1 the normal white site
   var NY = "", goal = null, digitN = 0, shown = "", bursts = [];
   /* a line of type as an even grid of about n points; x0..x1 is its box, y its middle, tall its largest height */
   function type(str, n, x0, x1, y, tall, slot){
@@ -1544,22 +1552,56 @@ a.site{color:inherit;text-decoration:none;display:block}
   function clockText(){ var l = Math.max(0, KaiSeason.left()), two = function(v){ return ("0" + v).slice(-2); }; return l <= 10 ? String(l) : two(l/3600|0) + ":" + two((l/60|0) % 60) + ":" + two(l % 60); }
   function setDigits(now){
     var t = clockText(); if (t === shown) return; var was = shown; shown = t;
-    if (t.length < 3) put(goal, type(t, digitN, -1.5, 1.5, 0.62, 1.15), 0, digitN);   // the last ten seconds fill the space
+    if (t.length < 3) put(goal, type(t, digitN, -1.5, 1.5, 0.68, 1.04), 0, digitN);   // the last ten seconds fill the space
     else { var per = digitN/8 | 0; for (var c = 0; c < 8; c++) if (t[c] !== was[c] || was.length < 3) put(goal, type(t[c], per, CELLS[c][0] + 0.02, CELLS[c][1] - 0.02, 0.6, 0.62, c === 2 || c === 5 ? 60 : 124), c*per, per); }
     if (now) shapes[0].set(goal.subarray(0, digitN*3));
   }
-  function digitEnd(){ return NY === "count" ? digitN*1.24 : N*0.44; }   // islands and fireworks are drawn finer than the words
+  /* the Fiji flag, drawn once and read back as an even grid of points: x, y and which colour */
+  var FLAG = [[0,"#62B5E5",98,181,229],[2,"#1F3FA8",31,63,168],[7,"#E8202E",232,32,46],[12,"#FFFFFF",255,255,255],[11,"#FFD23F",255,210,63],[1,"#2FA35A",47,163,90]];
+  function flagPoints(n){
+    var c = document.createElement("canvas"), g = c.getContext("2d", {willReadFrequently:true}), k; c.width = 1200; c.height = 600;
+    function box(col, x, y, w, h){ g.fillStyle = FLAG[col][1]; g.fillRect(x, y, w, h); }
+    function line(col, w, x0, y0, x1, y1){ g.strokeStyle = FLAG[col][1]; g.lineWidth = w; g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); }
+    function oval(col, x, y, rx, ry, a){ g.fillStyle = FLAG[col][1]; g.beginPath(); g.ellipse(x, y, rx, ry, a || 0, 0, TAU); g.fill(); }
+    box(0, 0, 0, 1200, 600);
+    g.save(); g.beginPath(); g.rect(0, 0, 600, 300); g.clip();   // the Union Flag in the corner
+    box(1, 0, 0, 600, 300); line(3, 60, 0, 0, 600, 300); line(3, 60, 600, 0, 0, 300);
+    [[0,0,-1],[600,300,1],[600,0,1],[0,300,-1]].forEach(function(p, q){ var dx = 300 - p[0], dy = 150 - p[1], l = Math.hypot(dx, dy), ox = -dy/l*10, oy = dx/l*10; line(2, 20, p[0] - ox, p[1] - oy, 300 - ox, 150 - oy); });
+    box(3, 250, 0, 100, 300); box(3, 0, 100, 600, 100); box(2, 270, 0, 60, 300); box(2, 0, 120, 600, 60); g.restore();
+    /* the shield: a lion holding a cocoa pod, then sugar cane, a coconut palm, a dove and bananas around a red cross */
+    g.save(); g.translate(900, 300); g.beginPath(); g.moveTo(-135, -165); g.lineTo(135, -165); g.lineTo(135, 20); g.bezierCurveTo(135, 105, 60, 150, 0, 178); g.bezierCurveTo(-60, 150, -135, 105, -135, 20); g.closePath(); g.fillStyle = "#FFFFFF"; g.fill(); g.clip();
+    box(2, -135, -165, 270, 86); box(2, -14, -79, 28, 260); box(2, -135, 14, 270, 28);
+    oval(4, -4, -118, 48, 15); oval(4, 48, -134, 19, 17); line(4, 11, -38, -112, -46, -86); line(4, 11, -8, -112, -8, -86); line(4, 11, 26, -112, 34, -86); line(4, 8, -50, -122, -72, -146); oval(4, 78, -118, 9, 15);
+    for (k = 0; k < 3; k++) line(5, 11, -104 + k*28, 6, -98 + k*28, -68);
+    line(5, 10, 74, 8, 74, -40); for (k = 0; k < 5; k++) line(5, 9, 74, -42, 74 + Math.cos(-0.3 - k*0.64)*38, -42 + Math.sin(-0.3 - k*0.64)*22 + 5);
+    oval(0, -66, 76, 34, 12, 0.3); oval(0, -92, 62, 12, 10); line(0, 11, -64, 74, -40, 54); 
+    for (k = 0; k < 3; k++) oval(4, 50 + k*20, 74 - k*5, 9, 27, 0.35);
+    g.restore();
+    var d = g.getImageData(0, 0, 1200, 600).data, step = Math.sqrt(720000/n), out = [];
+    for (var y = step/2; y < 600; y += step) for (var x = step/2; x < 1200; x += step) {
+      var j = ((y|0)*1200 + (x|0))*4, best = 0, near = 1e9; for (k = 0; k < 6; k++) { var F = FLAG[k], e = Math.pow(d[j]-F[2],2) + Math.pow(d[j+1]-F[3],2) + Math.pow(d[j+2]-F[4],2); if (e < near) { near = e; best = F[0]; } }
+      out.push(x/1200*2.96 - 1.48, y/600*1.48 - 1.6, best);
+    }
+    return out;
+  }
+  var flag = null, flagAt = 0;
+  function wave(t){   // the cloth moves more the further it is from the pole; the folds catch the light
+    var o = shapes[0]; for (var i = flagAt; i < N; i++) { var q = (i - flagAt)*3, x = flag[q]; if (x === undefined) { fade[i] = 0; continue; }
+      var a = (x + 1.48)/2.96, p = x*2.7 - t*2.1 + flag[q+1]*0.5; o[i*3] = x; o[i*3+1] = flag[q+1] + 0.055*a*Math.sin(p); o[i*3+2] = 0.16*a*Math.cos(p); fade[i] = 0.8 + 0.2*Math.sin(p + 0.9)*Math.min(1, a*2); }
+  }
+  function digitEnd(){ return NY === "count" ? flagAt : N*0.44; }   // islands and fireworks are drawn finer than the words
   function setNY(mode){
     NY = mode; still.fill(1); fade.fill(1); nx.fill(0); nz.fill(0); shown = "";
     var o = shapes[0] = new Float32Array(N*3), i, j, first, n;
     if (mode === "count") {
-      digitN = (N*0.42 | 0) & ~7; goal = new Float32Array(N*3); for (i = 0; i < digitN; i++) part[i] = 12;
+      digitN = (N*0.36 | 0) & ~7; goal = new Float32Array(N*3); for (i = 0; i < digitN; i++) part[i] = 12;
       setDigits(true);
-      n = N*0.1 | 0; put(o, type("TO 2027 IN VITI", n, -1.3, 1.3, 1.52, 0.2), digitN, n); for (i = digitN; i < digitN + n; i++) part[i] = 11;
-      for (i = digitN + n; i < N; i++) { j = (i*7919 % N)*3; var isle = shapes[5]; o[i*3] = isle[j]*0.86 + 0.03; o[i*3+1] = isle[j+1]*0.72 - 0.98; o[i*3+2] = 0; part[i] = i % 170 === 0 ? 4 + i % 3 : i % 3; }
+      n = N*0.1 | 0; put(o, type("TO 2027", n, -1.3, 1.3, 1.52, 0.24), digitN, n); for (i = digitN; i < digitN + n; i++) part[i] = 11;
+      flagAt = digitN + n; flag = flagPoints(N - flagAt - 200); for (i = flagAt; i < N; i++) part[i] = flag[(i - flagAt)*3 + 2] || 0;
+      TREE[0] = [112,202,250]; TREE[2] = FLAG[1].slice(2); TREE[1] = FLAG[5].slice(2); TREE[7] = FLAG[2].slice(2); mixed = -1; wave(0);
     } else {
-      first = 0; n = N*0.2 | 0; put(o, type("HAPPY NEW YEAR", n, -1.55, 1.55, 0.62, 0.4), 0, n); for (i = 0; i < n; i++) part[i] = 12;
-      first = n; n = N*0.24 | 0; put(o, type("VITI", n, -1.3, 1.3, 1.33, 0.82), first, n); for (i = first; i < first + n; i++) part[i] = 11;
+      first = 0; n = N*0.2 | 0; put(o, type("HAPPY", n, -1.5, 1.5, 0.6, 0.56), 0, n); for (i = 0; i < n; i++) part[i] = 12;
+      first = n; n = N*0.24 | 0; put(o, type("NEW YEAR", n, -1.55, 1.55, 1.3, 0.6), first, n); for (i = first; i < first + n; i++) part[i] = 11;
       first += n; n = N - first; bursts = []; var B = 8, per = Math.ceil(n/B), COL = [7, 8, 9, 5, 1, 10, 6, 8];
       for (i = first; i < N; i++) { var b = (i - first)/per | 0, m = i - first - b*per, RAY = 46, ray = m % RAY, u = 1 - 2*(ray + 0.5)/RAY, q = Math.sqrt(1 - u*u), a = ray*2.39996; part[i] = COL[b] < 7 && COL[b] > 3 ? COL[b] + 3 : COL[b]; bursts.push(i, b, Math.cos(a)*q, u, Math.sin(a)*q, m/per); }
       fireworks(reduced ? -1 : 0);
@@ -1577,8 +1619,8 @@ a.site{color:inherit;text-decoration:none;display:block}
       else { var e = (p - 0.2)/0.8, back = Math.max(0, e - s*(0.05 + 0.2*e)), g = R*1.15*(1 - Math.pow(1 - back, 4)); o[j] = x + bursts[k+2]*g; o[j+1] = y + bursts[k+3]*g + 0.3*back*back; o[j+2] = bursts[k+4]*g; fade[i] = Math.pow(1 - e, 0.7)*(1 - 0.75*s); }
     }
   }
-  function label(){ var l = {tree:"A Christmas tree with gifts under it and the words Merry Christmas", count:"The islands of Fiji above a countdown to midnight in Suva on New Year's Eve", new:"Fireworks above the words Happy New Year Viti"}[NY || "tree"]; cv.setAttribute("aria-label", l + ", drawn in points. As you scroll it becomes a delivery route, a website, a display screen, a clock and the islands of Fiji."); }
-  if (XMAS) { if (KaiSeason.mode() === "tree") { shapes[0] = treeShape(); for (var s0 = 0; s0 < N; s0++) still[s0] = part[s0] === 12 ? 1 : 0; label(); } else setNY(KaiSeason.mode()); }
+  function label(){ var l = {tree:"A Christmas tree with gifts under it and the words Merry Christmas", count:"The Fiji flag waving above a countdown to midnight in Suva on New Year's Eve", new:"Fireworks above the words Happy New Year"}[NY || "tree"]; cv.setAttribute("aria-label", l + ", drawn in points. As you scroll it becomes a delivery route, a website, a display screen, a clock and the islands of Fiji."); }
+  if (XMAS) { if (KaiSeason.mode() === "tree") { shapes[0] = treeShape(); for (var s0 = 0; s0 < N; s0++) still[s0] = part[s0] === 12 ? 1 : 0; label(); } else setNY(KaiSeason.mode() === "count" ? "count" : "new"); }
   var S = shapes.length;
 
   var pos = new Float32Array(shapes[0]), from = new Float32Array(N*3), dur = new Float32Array(N), lag = new Float32Array(N), bow = new Float32Array(N*3);
@@ -1587,9 +1629,9 @@ a.site{color:inherit;text-decoration:none;display:block}
   function inOut(x){ return x < 0.5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; }
   // light page: the main points are navy shades, the important ones are KaiTech blue
   var palette = ["#0B1A4A", "#13245E", "#1D3274", "#0A63FF", "#0057F0", "#1450D6", "#2A78FF"];
-  var TREE = [[38,168,92],[74,206,120],[22,126,72],[168,116,72],[255,210,122],[255,92,72],[120,176,255],[236,52,40],[255,190,70],[64,132,255],[255,243,214],[255,222,120],[255,255,255]], NIGHT = [[255,255,255],[206,217,250],[166,183,232],[92,156,255],[66,136,255],[126,180,255]], mixed = -1;
   // two runs of 13 colours: ordinary points, then the ones that turn blue in the other shapes
-  function tint(m){ if (Math.abs(m - mixed) < 0.004) return; mixed = m; for (var c = 0; c < 26; c++) { var to = NIGHT[c % 3 + (c > 12 ? 3 : 0)]; palette[c] = "rgb(" + TREE[c % 13].map(function(v, k){ return Math.round(v*m + to[k]*(1 - m)); }).join() + ")"; } }
+  var DAY = [[11,26,74],[19,36,94],[29,50,116],[10,99,255],[0,87,240],[42,120,255]];
+  function tint(m){ if (Math.abs(m + light*10 - mixed) < 0.004) return; mixed = m + light*10; for (var c = 0; c < 26; c++) { var to = NIGHT[c % 3 + (c > 12 ? 3 : 0)], day = DAY[c % 3 + (c > 12 ? 3 : 0)]; palette[c] = "rgb(" + TREE[c % 13].map(function(v, k){ return Math.round(v*m + (to[k] + (day[k] - to[k])*light)*(1 - m)); }).join() + ")"; } }
   if (XMAS) tint(1);
   for (var i = 0; i < N; i++) {
     bucket[i] = i >= NB ? 3 + (Math.random()*4|0) : (Math.random()*3|0); order[i] = i;
@@ -1603,11 +1645,23 @@ a.site{color:inherit;text-decoration:none;display:block}
   /* midday and midnight can arrive while the page is open */
   function season(t){
     var m = KaiSeason.mode();
+    /* 2 January: hold Happy New Year for a moment, then the points fly into the logo and the night turns white */
+    if (m === "bye" && NY !== "bye") {
+      if (!dawnAt) dawnAt = t + (reduced ? 0 : 2.8);
+      if (t >= dawnAt) {
+        NY = "bye"; dawnAt = t; shapes[0] = logo; from.set(pos); if (!reduced) ov = {shape:null, t0:0, until:0, back:t, slow:1.15};
+        var root = document.documentElement; root.classList.add("dawn");
+        setTimeout(function(){ root.classList.remove("xmas"); root.classList.add("day"); }, reduced ? 0 : 1450);
+        cv.setAttribute("aria-label", "A 3D cloud of points that changes shape as you scroll: the KaiTech logo, a delivery route, a website, a display screen, a clock and the islands of Fiji. Drag to turn it, tap to scatter it.");
+      } else if (!reduced) fireworks(t);
+      return;
+    }
+    if (m === "bye") return;
     if (m !== (NY || "tree") && (m === "count" || m === "new")) {
       setNY(m); for (var i = 0; i < N; i++) bucket[i] = part[i] + (i >= NB ? 13 : 0); sortPoints();
       from.set(pos); ov = {shape:null, t0:0, until:0, back:t, slow:m === "new" ? 0.8 : 1.4}; if (m === "new") burst = 0.5;
     }
-    if (NY === "count") { setDigits(false); var o = shapes[0]; for (var k = 0; k < digitN*3; k++) o[k] += (goal[k] - o[k])*(reduced ? 1 : 0.2); }
+    if (NY === "count") { setDigits(false); var o = shapes[0]; for (var k = 0; k < digitN*3; k++) o[k] += (goal[k] - o[k])*(reduced ? 1 : 0.2); if (!reduced) wave(t); }
     else if (NY === "new" && !reduced) fireworks(t);
   }
 
@@ -1663,7 +1717,7 @@ a.site{color:inherit;text-decoration:none;display:block}
   if (location.hash) { var k0 = ids.indexOf(location.hash.slice(1)); if (k0 > 0) setTimeout(function(){ gotoStep(k0); }, 60); }
 
   /* Christmas opening: every point starts on the ground and rises into the tree */
-  if (XMAS && !reduced && scrollY < 80) {
+  if (XMAS && !reduced && scrollY < 80 && KaiSeason.mode() !== "bye") {
     for (var g0 = 0; g0 < N; g0++) { var ga = Math.random()*TAU, gq = Math.sqrt(Math.random())*2.1; from[g0*3] = Math.cos(ga)*gq; from[g0*3+1] = 1.16 + rnd(0.02); from[g0*3+2] = Math.sin(ga)*gq; }
     ov = {shape:null, t0:0, until:0, back: performance.now()/1000 + 0.35, slow:1.9};
   }
@@ -1677,7 +1731,7 @@ a.site{color:inherit;text-decoration:none;display:block}
     var A = shapes[si], B = shapes[si + 1], held = ov && !ov.back;
     if (!drag) { uy += vy; up += vp; vy *= 0.94; vp *= 0.94; uy *= 0.985; up *= 0.97; }
     spinAcc = spinAcc * 0.985 + Math.abs(vy); if (spinAcc > 9 && t > spinCool) { spinAcc = 0; spinCool = t + 9; dizzy(); }
-    var sway = reduced ? 0 : Math.sin(t*0.42) * (XMAS ? 0.4 - 0.2*Math.max(0, 1 - targetSU()) : 0.4) * (held ? 0.35 : 1);
+    var sway = reduced ? 0 : Math.sin(t*0.42) * (XMAS ? 0.4 - 0.2*(1 - light)*Math.max(0, 1 - targetSU()) : 0.4) * (held ? 0.35 : 1);
     var near = Math.round(su), ground = !ov && near === 1;
     var ty = uy + sway + px*0.3, tp = Math.max(-1.1, Math.min(1.1, up + py*0.22 + (ground ? 0.5 : 0)));
     if (!drag) { yaw += (ty - yaw)*0.12; pitch += (tp - pitch)*0.12; }
@@ -1686,15 +1740,17 @@ a.site{color:inherit;text-decoration:none;display:block}
     burst *= reduced ? 0 : 0.93;
     var cy = Math.cos(yaw), sy = Math.sin(yaw), cp = Math.cos(pitch), sp = Math.sin(pitch);
     var wy = yaw*0.16, wc = Math.cos(wy), ws = Math.sin(wy);   // the words barely turn, so they can always be read
-    var cx = W * (narrow ? 0.5 : 0.7), cyy = H * (narrow ? 0.28 : 0.47) - (XMAS && !narrow ? H*0.035*Math.max(0, 1 - su) : 0);
-    var scale = Math.min(W/(narrow ? 3.5 : 6.4), H/(narrow ? 6.6 : 4.1)) * dpr * (XMAS && !narrow ? 1 - 0.1*Math.max(0, 1 - su) : 1), base = dpr * (narrow ? 1.9 : 2.1);
+    var cx = W * (narrow ? 0.5 : 0.7), cyy = H * (narrow ? 0.28 : 0.47) - (XMAS && !narrow ? H*0.035*(1 - light)*Math.max(0, 1 - su) : 0);
+    var scale = Math.min(W/(narrow ? 3.5 : 6.4), H/(narrow ? 6.6 : 4.1)) * dpr * (XMAS && !narrow ? 1 - 0.1*(1 - light)*Math.max(0, 1 - su) : 1), base = dpr * (narrow ? 1.9 : 2.1);
     if (narrow) { var lift = Math.max(0, 1 - Math.abs(su - 1)); cyy -= H*0.075*lift; scale *= 1 - 0.16*lift; }   // keep the street grid clear of the words on a phone
     var rect = cv.getBoundingClientRect(), pmx = (mx - rect.left)*dpr, pmy = (my - rect.top)*dpr, R = (narrow ? 70 : 120)*dpr;
     if (lastT) { var dt = now - lastT; slow = dt > 28 && dt < 200 ? slow + 1 : Math.max(0, slow - 1); if (slow > 45 && stride === 1) stride = 2; }
     lastT = now;
     ctx.setTransform(1,0,0,1,0,0); ctx.clearRect(0, 0, cv.width, cv.height);
     var lastB = -1, treeM = 0;
-    if (XMAS) { if (su < 1) season(t); treeM = ov && !ov.slow ? 0 : Math.max(0, Math.min(1, 1.15 - su*2.3)); tint(treeM); }
+    if (XMAS) { if (su < 1) season(t); treeM = ov && !ov.slow ? 0 : Math.max(0, Math.min(1, 1.15 - su*2.3));
+      if (NY === "bye") { var go = reduced ? 1 : Math.min(1, (t - dawnAt)/1.5); light = go*go*(3 - 2*go); treeM *= Math.max(0, 1 - go*1.6); }
+      tint(treeM); }
     for (var o = 0; o < N; o++) {
       var i = order[o], j = i*3;
       var k = reduced ? (f > 0.5 ? 1 : 0) : inOut(Math.min(1, Math.max(0, (f - 0.1 - lag[i]*2.6)/0.24)));
@@ -1721,8 +1777,9 @@ a.site{color:inherit;text-decoration:none;display:block}
       var blue = i >= NB;
       ctx.globalAlpha = Math.max(0.35, Math.min(1, (blue ? 1 : 0.9) - z2*0.25));
       var sz = base * fz * fz * (blue ? 1.45 : 1);
-      if (XMAS) { sz *= stride > 1 ? 1.02 : 0.74; if (treeM > 0) {
-        sz += (base*(stride > 1 ? 1 : 0.72)*(NY && i >= digitEnd() ? 1.05 : still[i] ? 1.42 : part[i] > 6 && part[i] < 10 ? fz*1.12 : fz) - sz)*treeM;
+      if (XMAS) { var dim = stride > 1 ? 1.02 : 0.74; sz *= dim + (1 - dim)*light;
+        if (light > 0 && (i*0.6180339887) % 1 > DAYN/N) { ctx.globalAlpha *= 1 - light; if (light > 0.98) continue; } if (treeM > 0) {
+        sz += (base*(stride > 1 ? 1 : 0.72)*(NY && i >= digitEnd() ? (NY === "count" ? 1.8 : 1.05) : still[i] ? 1.42 : part[i] > 6 && part[i] < 10 ? fz*1.12 : fz) - sz)*treeM;
         if (still[i]) ctx.globalAlpha += (1 - ctx.globalAlpha)*treeM;
         var away = -nx[i]*sy + nz[i]*cy + (part[i] > 6 && part[i] < 11 && nx[i]*nx[i] === 1 ? 0.1 : 0); if (NY) ctx.globalAlpha *= 1 - treeM*(1 - fade[i]); else ctx.globalAlpha *= 1 - treeM*(away > 0.12 ? 1 : away > -0.12 ? (away + 0.12)/0.24 : 0);
         if (ctx.globalAlpha < 0.03) continue;
@@ -1732,15 +1789,16 @@ a.site{color:inherit;text-decoration:none;display:block}
       ctx.fillRect(X - sz/2, Y - sz/2, sz, sz);
     }
     ctx.globalAlpha = 1;
-    if (XMAS) {   // soft glow: a small copy of the picture, spread back over itself
+    if (XMAS && light < 1) {   // soft glow: a small copy of the picture, spread back over itself
       var gw = cv.width/6 | 0, gh = cv.height/6 | 0, hw = gw/3 | 0, hh = gh/3 | 0;
       if (glow.width !== gw || glow.height !== gh) { glow.width = gw; glow.height = gh; haze.width = hw; haze.height = hh; }
       gctx.clearRect(0, 0, gw, gh); hctx.clearRect(0, 0, hw, hh);
       gctx.imageSmoothingQuality = hctx.imageSmoothingQuality = ctx.imageSmoothingQuality = "high";
       gctx.drawImage(cv, 0, 0, gw, gh); hctx.drawImage(glow, 0, 0, hw, hh);
       ctx.globalCompositeOperation = "lighter";
-      ctx.globalAlpha = 0.35; ctx.drawImage(glow, 0, 0, cv.width, cv.height);
-      ctx.globalAlpha = 0.6 + 0.12*Math.sin(t*0.9); ctx.drawImage(haze, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1;
+      var soft = (NY === "count" ? 1 - 0.62*treeM : 1)*(1 - light);   // the flag is solid colour, so it needs less glow
+      ctx.globalAlpha = 0.35*soft; ctx.drawImage(glow, 0, 0, cv.width, cv.height);
+      ctx.globalAlpha = (0.6 + 0.12*Math.sin(t*0.9))*soft; ctx.drawImage(haze, 0, 0, cv.width, cv.height); ctx.globalAlpha = 1;
     }
     ctx.globalCompositeOperation = "source-over";
   }
@@ -1795,7 +1853,7 @@ a.site{color:inherit;text-decoration:none;display:block}
     line("kaitech@suva:~$ rm -rf /", "cmd");
     line("warning: this will delete the entire KaiTech website.", "warn");
     line("including the 3D logo. and the chai.", "warn");
-    if (document.documentElement.classList.contains("xmas")) line({count:"and the countdown. people are watching it.", new:"and the fireworks. it is day one."}[KaiSeason.mode()] || "and the christmas tree. he only just decorated it.", "warn");
+    if (document.documentElement.classList.contains("xmas")) line({count:"and the countdown. people are watching it.", new:"and the fireworks. it is day one.", bye:"and it only just went back to normal."}[KaiSeason.mode()] || "and the christmas tree. he only just decorated it.", "warn");
     dlg.hidden = false; requestAnimationFrame(function(){ dlg.classList.add("show"); no.focus(); });
   }
   function close(){ dlg.classList.remove("show"); setTimeout(function(){ dlg.hidden = true; }, 250); if (lastFocus) lastFocus.focus(); }
