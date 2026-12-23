@@ -1554,11 +1554,21 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
   var btn = document.getElementById("nukeBtn"), dlg = document.getElementById("term"), out = document.getElementById("termOut"), ask = document.getElementById("termAsk");
   var yes = document.getElementById("termYes"), no = document.getElementById("termNo"), restore = document.getElementById("restore"), bar = document.getElementById("restoreBar"), pct = document.getElementById("restorePct");
   if (!btn) return;
-  var busy = false, lastFocus = null;
+  var busy = false, lastFocus = null, waiting = false;
+
+  /* tell KaiTech how a press ended: once per press, with no names or cookies (api/press.js) */
+  function tell(answer){
+    if (!waiting) return; waiting = false;
+    try {
+      var body = new Blob([JSON.stringify({answer: answer, from: document.referrer})], {type: "application/json"});
+      if (!navigator.sendBeacon || !navigator.sendBeacon("/api/press", body)) fetch("/api/press", {method: "POST", body: body, keepalive: true}).catch(function(){});
+    } catch (e) {}
+  }
+  addEventListener("pagehide", function(){ tell("left"); });
 
   function line(text, cls){ var d = document.createElement("div"); if (cls) d.className = cls; d.textContent = text; out.appendChild(d); out.scrollTop = out.scrollHeight; }
   function open(){
-    if (busy) return; lastFocus = document.activeElement;
+    if (busy) return; lastFocus = document.activeElement; waiting = true;
     out.textContent = ""; ask.hidden = false;
     line("kaitech@suva:~$ rm -rf /", "cmd");
     line("warning: this will delete the entire KaiTech website.", "warn");
@@ -1566,7 +1576,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     dlg.hidden = false; requestAnimationFrame(function(){ dlg.classList.add("show"); no.focus(); });
   }
   function close(){ dlg.classList.remove("show"); setTimeout(function(){ dlg.hidden = true; }, 250); if (lastFocus) lastFocus.focus(); }
-  function sayNo(){ close(); if (window.KaiToast) window.KaiToast("Good choice. The website thanks you, and so does Kartik."); }
+  function sayNo(){ tell("no"); close(); if (window.KaiToast) window.KaiToast("Good choice. The website thanks you, and so does Kartik."); }
 
   var LOG = [
     ["removing /products/billzilla ... done"],
@@ -1579,7 +1589,7 @@ form input[aria-invalid="true"]{border-color:#B42318;box-shadow:0 0 0 4px rgba(1
     ["website deleted. goodbye.", "warn"]
   ];
   function sayYes(){
-    if (busy) return; busy = true; ask.hidden = true;
+    if (busy) return; tell("yes"); busy = true; ask.hidden = true;
     line("> y", "cmd");
     var i = 0;
     (function next(){

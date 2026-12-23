@@ -18,6 +18,8 @@ The live site is the light design in `index.html`. Edit that file directly; ther
 | `assets/founder.webp` | The photo on the About section. |
 | `assets/og.jpg` | The link preview image (1200 × 630). |
 | `api/demo.js` | Unchanged. The demo form posts to it: name, business and email are required, plus one product. |
+| `api/press.js` | Saves each press of the "Delete this website" button and emails KaiTech, at most once every 10 minutes. Uses the same settings as `api/demo.js`; `PRESS_NOTIFY_EMAIL` optionally sends the alerts elsewhere. Presses on preview addresses are saved as tests and send no email. |
+| `supabase/button_presses.sql` | The table the presses are saved in, and the function that adds them. |
 | `vercel.json` | Clean addresses, security headers, and redirects from the old product pages (`/billzilla`, `/workforce`, `/inspect`, `/drivo`, `/about`) to their sections on the home page. |
 
 The site lives at https://kaitechfj.com (verified in Google Search Console). The address appears in `index.html`, `privacy.html`, `terms.html` (canonical and preview tags), `robots.txt`, `sitemap.xml` and `llms.txt`. Update `<lastmod>` in `sitemap.xml` when a page changes, and keep `llms.txt` (the plain summary of the site for AI assistants) in step with the products and FAQ.
